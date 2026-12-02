@@ -704,7 +704,7 @@ export default function App() {
       />
       <header className="zv-header">
         <div className="zv-brand">
-          <div className="zv-crest" aria-hidden="true">Z</div>
+          <img src="/images/logo-zv-zeevanna.svg" alt="Logo ZV Zeevanna" style={{ width: 42, height: 42, borderRadius: 11, objectFit: "cover", boxShadow: "0 4px 12px rgba(128,0,32,0.35)", flexShrink: 0 }} />
           <div>
             <div className="zv-brand-title">Zeevanna</div>
             <div className="zv-brand-sub">Digital & Service • Kab. Pandeglang, Banten</div>
