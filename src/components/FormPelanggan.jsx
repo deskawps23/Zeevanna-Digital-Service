@@ -1,3 +1,4 @@
+import UploadFotoHasil from "./UploadFotoHasil";
 import { kirimFormPelangganZeevanna } from "../config/kirimSpreadsheetZeevanna";
 import { useEffect, useState } from "react";
 import { SAFETY_KIT_ZONA_1, hitungEstimasiZona1 } from "../config/operasionalFormUi";
@@ -22,6 +23,7 @@ export default function FormPelanggan({
   const [pesanValidasi, setPesanValidasi] = useState("");
   const [sedangMemproses, setSedangMemproses] = useState(false);
   const [jarakKm, setJarakKm] = useState(3);
+  const [fotoHasil, setFotoHasil] = useState(null);
   useEffect(()=>{if(!sedangMemproses)return;const t=setTimeout(()=>setSedangMemproses(false),280);return()=>clearTimeout(t);},[sedangMemproses]);
 
   function handleTambahChip(teksChip) {
@@ -43,6 +45,7 @@ export default function FormPelanggan({
       nama,
       kontak,
       isianUtama: kebutuhan,
+      fotoHasil,
     });
 
     if (!hasil.ok) {
@@ -231,7 +234,9 @@ export default function FormPelanggan({
         </button>
         {sedangMemproses && <div aria-live="polite" className="zv-shimmer-muat mt-2 rounded-xl px-3 py-2 text-xs">Memperbarui pratinjau...</div>}
         <div className="zv-kartu-mewah mt-3 rounded-xl p-3 text-xs space-y-1"><div><strong>Estimasi Zona 1:</strong> {hitungEstimasiZona1({ jarakKm }).patokan} • {jarakKm} km (~{hitungEstimasiZona1({ jarakKm }).estimasiMenit} mnt)</div><div>Safety Kit: {SAFETY_KIT_ZONA_1.join(" • ")}</div></div>
-      </form>
+      
+      <UploadFotoHasil label="Upload Foto Pakaian / Hasil Layanan (Opsional)" onChangeFoto={setFotoHasil} />
+    </form>
     </section>
   );
 }
