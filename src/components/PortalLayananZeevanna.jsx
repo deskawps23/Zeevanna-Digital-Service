@@ -98,20 +98,10 @@ export default function PortalLayananZeevanna({
           >
             PILOT ZONA 1 • KABUPATEN PANDEGLANG
           </span>
-          <h2
-            style={{
-              margin: 0,
-              fontSize: '22px',
-              fontWeight: 800,
-              color: '#4a0416',
-            }}
-          >
-            Layanan Terpadu Zeevanna Digital &amp; Service
-          </h2>
-      <div className="zv-marquee-wrap" aria-label="Informasi Berjalan Zeevanna">
+          <div className="zv-marquee-wrap" aria-label="Zeevanna Digital & Service">
         <div className="zv-marquee-track">
-          <span className="zv-marquee-item">✦ Layanan Terpadu Zeevanna Digital &amp; Service</span>
-          <span className="zv-marquee-item">✦ Layanan Terpadu Zeevanna Digital &amp; Service</span>
+          <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
+          <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
         </div>
       </div>
           <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>

@@ -286,3 +286,25 @@ body {
 .zv-marquee-track {
   animation-duration: 12s;
 }
+
+
+/* Penyesuaian Running Text Menonjol Zeevanna Digital & Service */
+.zv-marquee-wrap {
+  max-width: 460px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 10px auto 14px;
+  padding: 10px 16px;
+  background: linear-gradient(90deg, rgba(128, 0, 32, 0.14), rgba(255, 183, 197, 0.28), rgba(168, 85, 247, 0.18));
+  border: 1.5px solid rgba(128, 0, 32, 0.35);
+  box-shadow: 0 6px 18px rgba(128, 0, 32, 0.12);
+}
+
+.zv-marquee-item {
+  font-size: 1.28rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em;
+  color: #800020 !important;
+  text-shadow: 0 1px 0 #fcfaf2;
+  padding-right: 44px;
+}
