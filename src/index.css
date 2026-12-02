@@ -308,3 +308,57 @@ body {
   text-shadow: 0 1px 0 #fcfaf2;
   padding-right: 44px;
 }
+
+
+/* === PERBAIKAN TAMPILAN RESPONSIF HP (MOBILE) & KONTRAS TAJAM === */
+.zv-brand-title {
+  background: linear-gradient(
+    90deg,
+    #800020 0%,
+    #b31237 25%,
+    #d6336c 50%,
+    #7e22ce 75%,
+    #800020 100%
+  ) !important;
+  background-size: 240% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 2px 10px rgba(128, 0, 32, 0.18) !important;
+  transform-origin: center center !important;
+}
+
+.zv-marquee-wrap {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  padding: 8px 10px !important;
+  margin: 8px 0 12px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.zv-marquee-item {
+  font-size: clamp(0.95rem, 3.8vw, 1.22rem) !important;
+  padding-right: 28px !important;
+}
+
+@media (max-width: 640px) {
+  header {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .zv-brand-title {
+    font-size: 1.25rem !important;
+    line-height: 1.15 !important;
+  }
+  .zv-marquee-wrap {
+    padding: 7px 6px !important;
+    border-radius: 14px !important;
+  }
+  .zv-marquee-track {
+    animation-duration: 9s !important;
+  }
+}
