@@ -117,6 +117,7 @@ export function susunPayloadPratinjau({ mode, peran, nama, kontak, isianUtama })
       nama: namaBersih,
       kontak: kontakBersih,
       ...bidangKhusus,
+      fotoHasil: input?.fotoHasil || null,
       mode_penyimpanan: "pratinjau_lokal",
     },
   };
