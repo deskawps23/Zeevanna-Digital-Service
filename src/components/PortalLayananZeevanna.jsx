@@ -110,8 +110,8 @@ export default function PortalLayananZeevanna({
           </h2>
       <div className="zv-marquee-wrap" aria-label="Informasi Berjalan Zeevanna">
         <div className="zv-marquee-track">
-          <span className="zv-marquee-item">✦ Layanan Terpadu Zeevanna Digital &amp; Service • Pilot Zona 1 Kab. Pandeglang • Jasa Setrika Rp 5.000/kg &amp; Zeevanna Jek Tarif Per Jarak</span>
-          <span className="zv-marquee-item">✦ Layanan Terpadu Zeevanna Digital &amp; Service • Pilot Zona 1 Kab. Pandeglang • Jasa Setrika Rp 5.000/kg &amp; Zeevanna Jek Tarif Per Jarak</span>
+          <span className="zv-marquee-item">✦ Layanan Terpadu Zeevanna Digital &amp; Service</span>
+          <span className="zv-marquee-item">✦ Layanan Terpadu Zeevanna Digital &amp; Service</span>
         </div>
       </div>
           <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>

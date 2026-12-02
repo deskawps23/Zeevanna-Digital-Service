@@ -274,3 +274,15 @@ body {
   font-weight: 700;
   color: #800020;
 }
+
+
+.zv-marquee-wrap {
+  max-width: 440px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px auto 12px;
+  padding: 5px 12px;
+}
+.zv-marquee-track {
+  animation-duration: 12s;
+}
