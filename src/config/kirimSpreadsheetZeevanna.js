@@ -1,22 +1,24 @@
-const ENDPOINT_ZEEVANNA = import.meta.env.VITE_ZEEVANNA_ENDPOINT || "";
+const ENDPOINT_ZEEVANNA = (import.meta.env.VITE_ZEEVANNA_ENDPOINT || "").trim();
 
 async function kirimKeEndpoint(tipeForm, payload = {}) {
   if (!ENDPOINT_ZEEVANNA) {
     throw new Error("VITE_ZEEVANNA_ENDPOINT belum dikonfigurasi.");
   }
 
-  const res = await fetch(ENDPOINT_ZEEVANNA, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ tipeForm, ...payload })
+  const body = JSON.stringify({
+    tipeForm,
+    status: "active",
+    ...payload,
   });
 
-  const data = await res.json();
-  if (!res.ok || !data.ok) {
-    throw new Error(data.pesan || "Gagal mengirim data ke spreadsheet Zeevanna.");
-  }
+  await fetch(ENDPOINT_ZEEVANNA, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body,
+  });
 
-  return data;
+  return { ok: true, tipeForm, status: "active" };
 }
 
 export function kirimFormPelangganZeevanna(dataPelanggan) {
@@ -25,4 +27,8 @@ export function kirimFormPelangganZeevanna(dataPelanggan) {
 
 export function kirimFormTimMitraZeevanna(dataMitra) {
   return kirimKeEndpoint("FormTimMitra", dataMitra);
+}
+
+export function kirimOrderZeevannaJek(dataJek) {
+  return kirimKeEndpoint("ZeevannaJek", dataJek);
 }

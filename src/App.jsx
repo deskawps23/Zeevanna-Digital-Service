@@ -425,25 +425,40 @@ export default function App() {
   const kirimKeGas = async (payload) => {
     if (!payload) return;
     setSedangKirim(true);
-    setStatusKirim('');
+    setStatusKirim("");
     try {
-      if (!GAS_ENDPOINT) {
+      const targetUrl = (import.meta.env.VITE_ZEEVANNA_ENDPOINT || (typeof GAS_ENDPOINT !== "undefined" ? GAS_ENDPOINT : "")).trim();
+      if (!targetUrl) {
         setStatusKirim(
           `Pratinjau (${payload.referensi}) siap dengan status active (endpoint belum diatur). Lanjutkan pengiriman via tombol WhatsApp di bawah.`
         );
         return;
       }
-      await fetch(GAS_ENDPOINT, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      const normalizedPayload = {
+        ...payload,
+        id: payload.id || payload.referensi || `ZV-${Date.now()}`,
+        nama: payload.nama || payload.namaPemesan || payload.pelanggan || "",
+        kontak: payload.kontak || payload.noWa || payload.whatsapp || "",
+        kecamatan: payload.kecamatan || "Kab. Pandeglang",
+        alamat: payload.alamat || "",
+        kebutuhan: payload.kebutuhan || payload.catatan || payload.layanan || "",
+        jemput: payload.jemput || payload.koordJemput || "",
+        tujuan: payload.tujuan || payload.koordTujuan || "",
+        jarak: payload.jarak || "",
+        estimasi: payload.estimasi || payload.estimasiTarif || "",
+        status: "active",
+      };
+      await fetch(targetUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(normalizedPayload),
       });
       setStatusKirim(
-        `Permintaan kirim (${payload.referensi}) berstatus active telah dikirim ke endpoint. Konfirmasi juga via tombol WhatsApp di bawah.`
+        `Permintaan kirim (${normalizedPayload.id}) berstatus active telah dikirim ke endpoint. Konfirmasi juga via tombol WhatsApp di bawah.`
       );
     } catch {
-      setStatusKirim('Koneksi server tertunda. Gunakan tombol WhatsApp di bawah.');
+      setStatusKirim("Koneksi server tertunda. Gunakan tombol WhatsApp di bawah.");
     } finally {
       setSedangKirim(false);
     }
