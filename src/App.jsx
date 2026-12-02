@@ -1262,7 +1262,10 @@ export default function App() {
         </ul>
       </section>
       <footer className="mt-10 bg-[#280D15] text-[#EADCE0] border-t border-[#451926] py-8 px-4 text-center">
-        <p className="text-xs sm:text-sm font-medium tracking-wide text-[#F4C2CF]">created design &amp; development by deskawps Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</p>
+        <p className="text-xs sm:text-sm font-medium tracking-wide text-[#F4C2CF]"><div style={{ lineHeight: 1.5 }}>
+  <div>Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</div>
+  <div style={{ fontSize: '0.88em', opacity: 0.9 }}>created design &amp; development by deskawps</div>
+</div></p>
       </footer>
     </div>
   );

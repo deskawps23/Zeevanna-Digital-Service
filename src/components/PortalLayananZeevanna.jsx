@@ -1,1 +1,328 @@
-import React,{useState}from"react";export default function PortalLayananZeevanna({onBukaFormPelanggan,onBukaFormMitra,onBukaRuangSantai}){const[cat,setCat]=useState("all");return(<div className="bg-[#FAF7F5] text-[#241218] border-b border-[#EADCE0]"><header className="sticky top-0 z-40 bg-[#FAF7F5]/95 border-b border-[#EADCE0]"><div className="max-w-[1200px] mx-auto px-4 h-16 flex items-center justify-between gap-3"><a href="#top" className="font-bold text-lg text-[#7A1C33] anim-float-brand shrink-0">Zeevanna <span className="hidden sm:inline text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#F6E8EC] border border-[#DFCCD2]">Zona 1 Pandeglang</span></a><div className="flex items-center gap-2 shrink-0"><button type="button" onClick={onBukaRuangSantai} className="px-3 py-1.5 text-xs font-semibold text-[#5D434B] hover:text-[#7A1C33] whitespace-nowrap">Ruang Santai</button><button type="button" onClick={onBukaFormMitra} className="px-3 py-1.5 text-xs font-semibold text-[#7A1C33] bg-[#FBF2F4] border border-[#DFCCD2] rounded-lg whitespace-nowrap">Gabung Mitra</button><button type="button" onClick={onBukaFormPelanggan} className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#7A1C33] hover:bg-[#5E1326] rounded-lg whitespace-nowrap">Pesan Jasa Setrika</button></div></div></header><section id="zvn-layanan" className="py-8 bg-[#FFFEFC]"><div className="max-w-[1200px] mx-auto px-4"><div className="flex flex-wrap items-end justify-between gap-4 mb-6"><div><p className="text-xs font-semibold text-[#7A1C33]">Pola Layanan Lama · Pilot Zona 1 Kab. Pandeglang</p><h1 className="text-2xl sm:text-3xl font-bold text-[#241218]">Zeevanna Digital &amp; Service</h1></div><div className="inline-flex gap-1 p-1 bg-[#F6E8EC] border border-[#EADCE0] rounded-lg">{[["all","Semua"],["setrika","Jasa Setrika"],["preview","Preview"]].map(([k,l])=>(<button key={k} type="button" onClick={()=>setCat(k)} className={"px-3 py-1.5 text-xs font-semibold rounded-md "+(cat===k?"bg-[#7A1C33] text-white":"text-[#5D434B]")}>{l}</button>))}</div></div><div className="grid grid-cols-1 md:grid-cols-3 gap-5">{(cat==="all"||cat==="setrika")&&(<article className="md:col-span-2 bg-[#FBF2F4] border-2 border-[#7A1C33]/30 rounded-xl p-5 flex flex-col justify-between"><div><span className="inline-block text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-[#7A1C33] text-white mb-2">AKTIF ZONA 1 · jasa setrika</span><h2 className="text-lg font-bold">Jasa Setrika (Pola Lama)</h2><p className="text-xs sm:text-sm text-[#5D434B] mt-1">Pola pemesanan dan layanan setrika lama yang kini difokuskan pada jasa setrika rapi &amp; wangi untuk Pilot Zona 1 Kabupaten Pandeglang.</p></div><div className="mt-4 pt-3 border-t border-[#EADCE0] flex justify-between items-center text-xs"><span className="font-mono font-semibold text-[#7A1C33]">Jasa Setrika · Rp 5.000/kg</span><button type="button" onClick={onBukaFormPelanggan} className="font-semibold text-[#7A1C33]">Pesan Jasa Setrika →</button></div></article>)}{(cat==="all"||cat==="preview")&&(<article className="bg-[#FAF7F5] border border-[#EADCE0] rounded-xl p-5 flex flex-col justify-between"><div><span className="inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-[#EFE7EA] text-[#5D434B] mb-2">PREVIEW · ZEEVANNA JEK &amp; LAUNDRY</span><h2 className="text-lg font-bold">Layanan Terpadu &amp; Ruang Santai</h2><p className="text-xs sm:text-sm text-[#5D434B] mt-1">Preview Zeevanna Jek (tarif jarak &amp; harian), laundry, PPOB, serta akses langsung ke Radio &amp; Ruang Santai.</p></div><div className="mt-4 pt-3 border-t border-[#EADCE0] flex justify-between items-center text-xs"><button type="button" onClick={onBukaRuangSantai} className="font-semibold text-[#7A1C33]">Buka Ruang Santai →</button><button type="button" onClick={onBukaFormPelanggan} className="font-semibold text-[#7A1C33]">Form Pelanggan →</button></div></article>)}</div></div></section></div>);}
+import React, { useState } from 'react';
+
+export default function PortalLayananZeevanna({
+  onSelectLayanan,
+  onBukaTab,
+  onCatatMinat,
+}) {
+  const [filter, setFilter] = useState('semua');
+
+  const layananList = [
+    {
+      id: 'jasa-setrika',
+      badge: 'AKTIF • PILOT ZONA 1',
+      judul: 'Jasa Setrika',
+      subjudul: 'Kabupaten Pandeglang • Rp 5.000/kg',
+      deskripsi:
+        'Pola pemesanan & format isian cepat layanan setrika rapi, higienis, lipat rapi atau gantung, serta antar-jemput tepat waktu di Pilot Zona 1 Kab. Pandeglang.',
+      gambar: '/images/service_laundry_setrika_1796214732360.jpg',
+      status: 'aktif',
+      tombol: 'Pesan Jasa Setrika →',
+      aksi: () => {
+        if (onSelectLayanan) onSelectLayanan('Jasa Setrika');
+        if (onBukaTab) onBukaTab('kebutuhan');
+        const el = document.getElementById('form-kebutuhan-pelanggan');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+    {
+      id: 'zeevanna-jek',
+      badge: 'OJEK ONLINE • KAB. PANDEGLANG',
+      judul: 'Zeevanna Jek',
+      subjudul: 'Tarif Per Jarak/Koordinat • Settlement Harian',
+      deskripsi:
+        'Layanan ojek & antar-jemput lokal Kabupaten Pandeglang dengan perhitungan tarif transparan berbasis titik koordinat/jarak serta settlement harian untuk mitra.',
+      gambar: '/images/service_jek_burgundy_1796215031023.jpg',
+      status: 'aktif',
+      tombol: 'Buka Zeevanna Jek →',
+      aksi: () => {
+        if (onBukaTab) onBukaTab('jek');
+      },
+    },
+    {
+      id: 'digital-ruang-santai',
+      badge: 'EKOSISTEM DIGITAL & PRATINJAU',
+      judul: 'Digital Desk, Laundry & Ruang Santai',
+      subjudul: 'Layanan Bertahap & Radio Komunitas',
+      deskripsi:
+        'Akses layanan digital, pendaftaran mitra, Ruang Santai & Deskawps Radio, serta pratinjau persiapan operasional Laundry & Cleaning Service.',
+      gambar: '/images/service_digital_desk_1796214733792.jpg',
+      status: 'preview',
+      tombol: 'Buka Ruang Santai →',
+      aksi: () => {
+        if (onBukaTab) onBukaTab('santai');
+      },
+    },
+  ];
+
+  const filtered =
+    filter === 'semua'
+      ? layananList
+      : layananList.filter((item) => item.status === filter);
+
+  return (
+    <section
+      style={{
+        background:
+          'linear-gradient(145deg, #fcfaf2 0%, #f8eef4 55%, #f3edf7 100%)',
+        border: '1px solid #e5d4dc',
+        borderRadius: '20px',
+        padding: '20px',
+        marginBottom: '20px',
+        boxShadow: '0 10px 28px rgba(128, 0, 32, 0.08)',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '12px',
+          marginBottom: '16px',
+        }}
+      >
+        <div>
+          <span
+            style={{
+              display: 'inline-block',
+              background: '#800020',
+              color: '#fcfaf2',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.06em',
+              padding: '4px 10px',
+              borderRadius: '999px',
+              marginBottom: '6px',
+            }}
+          >
+            PILOT ZONA 1 • KABUPATEN PANDEGLANG
+          </span>
+          <h2
+            style={{
+              margin: 0,
+              fontSize: '22px',
+              fontWeight: 800,
+              color: '#4a0416',
+            }}
+          >
+            Layanan Terpadu Zeevanna Digital &amp; Service
+          </h2>
+          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>
+            Fokus peluncuran publik Jasa Setrika &amp; Zeevanna Jek, lengkap dengan
+            format isian pelanggan terintegrasi.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {[
+            { key: 'semua', label: 'Semua Layanan' },
+            { key: 'aktif', label: 'Aktif Berjalan' },
+            { key: 'preview', label: 'Ekosistem & Pratinjau' },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setFilter(tab.key)}
+              style={{
+                padding: '7px 14px',
+                borderRadius: '999px',
+                border:
+                  filter === tab.key
+                    ? '1px solid #800020'
+                    : '1px solid #d8c6cf',
+                background: filter === tab.key ? '#800020' : '#fcfaf2',
+                color: filter === tab.key ? '#fcfaf2' : '#4a0416',
+                fontSize: '12px',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: '16px',
+        }}
+      >
+        {filtered.map((item) => (
+          <article
+            key={item.id}
+            style={{
+              background: '#ffffff',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              border: '1px solid #eadbe2',
+              display: 'flex',
+              flexDirection: 'column',
+              boxShadow: '0 4px 14px rgba(74, 4, 22, 0.05)',
+            }}
+          >
+            <div
+              style={{
+                position: 'relative',
+                height: '168px',
+                background: '#f3e8ee',
+              }}
+            >
+              <img
+                src={item.gambar}
+                alt={item.judul}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  display: 'block',
+                }}
+              />
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '10px',
+                  left: '10px',
+                  background:
+                    item.status === 'aktif'
+                      ? 'rgba(128, 0, 32, 0.92)'
+                      : 'rgba(88, 66, 94, 0.92)',
+                  color: '#fcfaf2',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  padding: '4px 9px',
+                  borderRadius: '999px',
+                }}
+              >
+                {item.badge}
+              </span>
+            </div>
+
+            <div
+              style={{
+                padding: '14px 16px 16px',
+                display: 'flex',
+                flexDirection: 'column',
+                flexGrow: 1,
+                justifyContent: 'space-between',
+              }}
+            >
+              <div>
+                <h3
+                  style={{
+                    margin: '0 0 4px',
+                    fontSize: '17px',
+                    fontWeight: 800,
+                    color: '#4a0416',
+                  }}
+                >
+                  {item.judul}
+                </h3>
+                <div
+                  style={{
+                    fontSize: '12px',
+                    fontWeight: 700,
+                    color: '#9c2747',
+                    marginBottom: '8px',
+                  }}
+                >
+                  {item.subjudul}
+                </div>
+                <p
+                  style={{
+                    margin: '0 0 14px',
+                    fontSize: '13px',
+                    lineHeight: 1.45,
+                    color: '#4f4a54',
+                  }}
+                >
+                  {item.deskripsi}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={item.aksi}
+                style={{
+                  width: '100%',
+                  padding: '10px 14px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  background:
+                    item.status === 'aktif'
+                      ? 'linear-gradient(90deg, #800020 0%, #a31638 100%)'
+                      : '#f7dbe3',
+                  color: item.status === 'aktif' ? '#fcfaf2' : '#6b0822',
+                  fontWeight: 700,
+                  fontSize: '13px',
+                  cursor: 'pointer',
+                }}
+              >
+                {item.tombol}
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {onCatatMinat && (
+        <div
+          style={{
+            marginTop: '14px',
+            paddingTop: '12px',
+            borderTop: '1px dashed #dfcad4',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+            fontSize: '12px',
+            color: '#5c5560',
+          }}
+        >
+          <span>
+            <strong>Tahap Persiapan:</strong> Laundry &amp; Cleaning Service
+            segera menyusul setelah Pilot Zona 1 stabil.
+          </span>
+          <div style={{ display: 'flex', gap: '8px' }}>
+            <button
+              type="button"
+              onClick={() => onCatatMinat('Laundry')}
+              style={{
+                background: '#fcfaf2',
+                border: '1px solid #c99fb0',
+                color: '#800020',
+                borderRadius: '999px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              + Minat Laundry
+            </button>
+            <button
+              type="button"
+              onClick={() => onCatatMinat('Cleaning Service')}
+              style={{
+                background: '#fcfaf2',
+                border: '1px solid #c99fb0',
+                color: '#800020',
+                borderRadius: '999px',
+                padding: '4px 10px',
+                fontSize: '11px',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              + Minat Cleaning Service
+            </button>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
