@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo Monogram ZV Zeevanna">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#800020"/>
+      <stop offset="65%" stop-color="#5e0018"/>
+      <stop offset="100%" stop-color="#3c0926"/>
+    </linearGradient>
+    <linearGradient id="zvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf2"/>
+      <stop offset="55%" stop-color="#ffb7c5"/>
+      <stop offset="100%" stop-color="#d8b4fe"/>
+    </linearGradient>
+    <linearGradient id="accentV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffb7c5"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Perisai / Bingkai Bulat Modern -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bgGrad)"/>
+  <rect x="40" y="40" width="432" height="432" rx="98" fill="none" stroke="#ffb7c5" stroke-opacity="0.35" stroke-width="4"/>
+
+  <!-- Huruf Z (Atas & Diagonal Utama dalam Putih Tulang) -->
+  <path d="M126 144 H386 L218 336 H376" fill="none" stroke="url(#zvGrad)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Huruf V Menyatu (Menukik dari Tengah ke Bawah dalam Pink-Ungu) -->
+  <path d="M148 198 L256 392 L364 198" fill="none" stroke="url(#accentV)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Titik Aksen Digital di Puncak -->
+  <circle cx="256" cy="96" r="10" fill="#fcfaf2"/>
+</svg>
