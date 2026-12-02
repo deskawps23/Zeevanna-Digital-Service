@@ -423,3 +423,42 @@ body,
     padding-right: 22px !important;
   }
 }
+
+
+/* === SIMETRI & BATAS KARTU RUNNING TEXT ZEEVANNA === */
+.zv-marquee-wrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  margin: 8px 0 12px !important;
+  padding: 8px 12px !important;
+  border-radius: 14px !important;
+  position: relative !important;
+}
+
+.zv-marquee-track {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  width: max-content !important;
+  max-width: none !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  animation: zvRunningText 12s linear infinite !important;
+}
+
+.zv-marquee-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  padding: 0 28px 0 0 !important;
+  margin: 0 !important;
+  font-size: clamp(0.88rem, 3.4vw, 1.05rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
