@@ -1,0 +1,902 @@
+[
+  {
+    "albumId": 1,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 2,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 3,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 4,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 5,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 6,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 7,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 8,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 9,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 10,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 11,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 12,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 13,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 14,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 15,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 16,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 17,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 18,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 19,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 20,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 21,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 22,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 23,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 24,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 25,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 26,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 27,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 28,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 29,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 30,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 31,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 32,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 33,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 34,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 35,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 36,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 37,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 38,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 39,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 40,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 41,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 42,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 43,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 44,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 45,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 46,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 47,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 48,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 49,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 50,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 51,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 52,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 53,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 54,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 55,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 56,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 57,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 58,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 59,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 60,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 61,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 62,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 63,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 64,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 65,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 66,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 67,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 68,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 69,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 70,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 71,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 72,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 73,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 74,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 75,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 76,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 77,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 78,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 79,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 80,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 81,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 82,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 83,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 84,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 85,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 86,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 87,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 88,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 89,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 90,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 91,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 92,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 93,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 94,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 95,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  },
+  {
+    "albumId": 96,
+    "title": "Tremble",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  },
+  {
+    "albumId": 97,
+    "title": "Digital Live Retro",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-02.mp3"
+  },
+  {
+    "albumId": 98,
+    "title": "None Public Stop",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 1",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-03.mp3"
+  },
+  {
+    "albumId": 99,
+    "title": "Paterson",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-04.mp3"
+  },
+  {
+    "albumId": 100,
+    "title": "Search For The Trumpetman",
+    "band": "Adrian Diaz Project",
+    "album": "Free Royalty Sessions Vol. 2",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-05.mp3"
+  }
+]

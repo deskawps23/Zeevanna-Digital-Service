@@ -1,0 +1,40 @@
+:root {
+  --bg-tulang: #faf6f2;
+  --permukaan-kartu: #fffdfb;
+  --burgundy-utama: #5b142c;
+  --burgundy-gelap: #420b1f;
+  --pink-lembut: #f7e4ea;
+  --pink-aksen: #d97c96;
+  --ungu-lembut: #ede6f2;
+  --ungu-aksen: #6b4c7b;
+  --abu-netral: #e5e2e0;
+  --garis-halus: #dfd8d3;
+  --teks-utama: #2c2227;
+  --teks-redup: #7a7276;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-tulang);
+  color: var(--teks-utama);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@keyframes masukLembut {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animasi-masuk-lembut {
+  animation: masukLembut 200ms ease-out both;
+}

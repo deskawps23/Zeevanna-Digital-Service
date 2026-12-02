@@ -126,3 +126,44 @@ body {
   background-color: var(--zv-ivory);
   color: var(--zv-text-main);
 }
+
+/* === TEMA BARU ZEEVANNA DIGITAL & SERVICE (BURGUNDY - PINK MUDA - PUTIH TULANG) === */
+:root {
+  --zvn-burgundy: #7A1C33;
+  --zvn-burgundy-dark: #5E1326;
+  --zvn-pink-soft: #FBF2F4;
+  --zvn-pink-chip: #F6E8EC;
+  --zvn-offwhite: #FAF7F5;
+  --zvn-border: #EADCE0;
+  --zvn-text: #241218;
+  --zvn-muted: #5D434B;
+}
+
+body {
+  background-color: #FAF7F5 !important;
+  color: #241218 !important;
+}
+
+@keyframes zvn-float-gentle {
+  0%, 100% { transform: translateY(0px) scale(1.01); }
+  50% { transform: translateY(-7px) scale(1.03); }
+}
+
+@keyframes zvn-float-brand {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.anim-float-brand {
+  animation: zvn-float-brand 3.6s ease-in-out infinite;
+}
+
+.anim-float-card {
+  animation: zvn-float-gentle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float-brand, .anim-float-card {
+    animation: none !important;
+  }
+}
