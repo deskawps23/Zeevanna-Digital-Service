@@ -697,11 +697,6 @@ export default function App() {
 
   return (
     <div className="zv-shell">
-      <PortalLayananZeevanna
-        onBukaFormPelanggan={() => bukaFormDanScroll("pelanggan")}
-        onBukaFormMitra={() => bukaFormDanScroll("mitra")}
-        onBukaRuangSantai={() => { setTabAktif("ruang-santai"); setTimeout(() => document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100); }}
-      />
       <header className="zv-header">
         <div className="zv-brand">
           <img src="/images/logo-zv-zeevanna.svg" alt="Logo ZV Zeevanna" style={{ width: 42, height: 42, borderRadius: 11, objectFit: "cover", boxShadow: "0 4px 12px rgba(128,0,32,0.35)", flexShrink: 0 }} />
@@ -724,6 +719,13 @@ export default function App() {
           </svg>
         </button>
       </header>
+
+        <PortalLayananZeevanna
+        onBukaFormPelanggan={() => bukaFormDanScroll("pelanggan")}
+        onBukaFormMitra={() => bukaFormDanScroll("mitra")}
+        onBukaRuangSantai={() => { setTabAktif("ruang-santai"); setTimeout(() => document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100); }}
+      />
+      
 
       <nav className="zv-tabs" aria-label="Navigasi Utama">
         <button
