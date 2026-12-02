@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo 3D Bevel Monogram ZV Zeevanna Dominan Burgundy dan Putih Tulang">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo 3D Bevel Monogram ZV Zeevanna Flash Bergantian 4 Warna">
   <defs>
-    <!-- Dominan 1: Latar Medali Burgundy Gelap-Mewah -->
+    <!-- Dominan 1: Latar Medali Burgundy Mewah -->
     <radialGradient id="baseBurgundy" cx="34%" cy="26%" r="78%">
-      <stop offset="0%" stop-color="#96082c"/>
+      <stop offset="0%" stop-color="#9e0b30"/>
       <stop offset="52%" stop-color="#800020"/>
-      <stop offset="100%" stop-color="#420010"/>
+      <stop offset="100%" stop-color="#3d000f"/>
     </radialGradient>
 
     <!-- Bingkai Bevel Luar: Dominan Putih Tulang & Burgundy dengan Aksen Pink-Ungu -->
@@ -16,25 +16,37 @@
       <stop offset="100%" stop-color="#9b6bce"/>
     </linearGradient>
 
-    <!-- Dominan 2: Huruf Z 3D Putih Tulang (Ivory) -->
+    <!-- Dominan 2: Huruf Z 3D Putih Tulang -->
     <linearGradient id="zPutihTulang" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="55%" stop-color="#fcfaf2"/>
       <stop offset="100%" stop-color="#e8dec8"/>
     </linearGradient>
 
-    <!-- Huruf V 3D Putih Tulang beraksen Pink Lembut & Ungu -->
+    <!-- Huruf V 3D Putih Tulang beraksen Pink & Ungu -->
     <linearGradient id="vAksen" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fcfaf2"/>
       <stop offset="45%" stop-color="#f7b2c4"/>
       <stop offset="100%" stop-color="#9d65c9"/>
     </linearGradient>
 
-    <!-- Kilau Cahaya Atas -->
-    <linearGradient id="topGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fcfaf2" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#fcfaf2" stop-opacity="0"/>
+    <!-- Berkas Cahaya Flash Menyapu dengan Warna Bergantian (Putih Tulang -> Burgundy -> Pink -> Ungu) -->
+    <linearGradient id="flashMultiWarna" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf2" stop-opacity="0"/>
+      <stop offset="42%" stop-color="#fcfaf2" stop-opacity="0.78">
+        <animate attributeName="stop-color" values="#fcfaf2;#b31237;#ff8fb1;#a855f7;#fcfaf2" dur="4.8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="52%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="62%" stop-color="#f7b2c4" stop-opacity="0.78">
+        <animate attributeName="stop-color" values="#f7b2c4;#fcfaf2;#800020;#c084fc;#f7b2c4" dur="4.8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+
+    <!-- Masking Area Dalam Medali -->
+    <clipPath id="medaliClip">
+      <rect x="34" y="34" width="444" height="444" rx="102"/>
+    </clipPath>
 
     <!-- Filter 3D Bevel Menonjol & Hidup -->
     <filter id="bevel3D" x="-20%" y="-20%" width="140%" height="140%">
@@ -43,7 +55,8 @@
       <feFlood flood-color="#240009" flood-opacity="0.78" result="shadowColor"/>
       <feComposite in="shadowColor" in2="offsetShadow" operator="in" result="dropShadow"/>
 
-      <feSpecularLighting in="blur" surfaceScale="7" specularConstant="1.15" specularExponent="28" lighting-color="#fcfaf2" result="specOut">
+      <feSpecularLighting in="blur" surfaceScale="7" specularConstant="1.25" specularExponent="26" lighting-color="#fcfaf2" result="specOut">
+        <animate attributeName="lighting-color" values="#fcfaf2;#ffccd9;#d8b4fe;#fcfaf2" dur="4.8s" repeatCount="indefinite"/>
         <fePointLight x="135" y="90" z="225"/>
       </feSpecularLighting>
       <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClip"/>
@@ -59,13 +72,13 @@
   <!-- Ring Bevel Luar & Dasar Medali Burgundy -->
   <rect x="20" y="20" width="472" height="472" rx="116" fill="url(#rimBevel)"/>
   <rect x="34" y="34" width="444" height="444" rx="102" fill="url(#baseBurgundy)"/>
-  <!-- Garis Dalam Putih Tulang -->
-  <rect x="46" y="46" width="420" height="420" rx="92" fill="none" stroke="#fcfaf2" stroke-opacity="0.45" stroke-width="3"/>
 
-  <!-- Refleksi Cahaya Kaca di Bagian Atas -->
-  <path d="M54 126 C54 76, 88 54, 138 54 H374 C424 54, 458 76, 458 126 C358 162, 154 162, 54 126 Z" fill="url(#topGloss)" opacity="0.2"/>
+  <!-- Bingkai Dalam Berdenyut Flash Bergantian: Putih Tulang -> Burgundy -> Pink -> Ungu -->
+  <rect x="46" y="46" width="420" height="420" rx="92" fill="none" stroke="#fcfaf2" stroke-width="4.5" stroke-opacity="0.85">
+    <animate attributeName="stroke" values="#fcfaf2;#c9184a;#ff85a1;#a855f7;#fcfaf2" dur="4.8s" repeatCount="indefinite"/>
+  </rect>
 
-  <!-- Ekstrusi Ketebalan 3D Gelap (Burgundy Tua) -->
+  <!-- Ekstrusi Ketebalan 3D Gelap -->
   <g transform="translate(0, 11)" opacity="0.9">
     <path d="M126 144 H386 L218 336 H376" fill="none" stroke="#36000d" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M148 198 L256 392 L364 198" fill="none" stroke="#2e0424" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
@@ -73,15 +86,23 @@
 
   <!-- Monogram Z & V Utama dengan Bevel 3D Menonjol -->
   <g filter="url(#bevel3D)">
-    <!-- Huruf Z Dominan Putih Tulang -->
     <path d="M126 144 H386 L218 336 H376" fill="none" stroke="url(#zPutihTulang)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M126 136 H386 L218 328 H376" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M126 136 H386 L218 328 H376" fill="none" stroke="#ffffff" stroke-opacity="0.82" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Huruf V Menyatu (Putih Tulang beraksen Pink & Ungu) -->
     <path d="M148 198 L256 392 L364 198" fill="none" stroke="url(#vAksen)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M153 196 L256 382 L359 196" fill="none" stroke="#fcfaf2" stroke-opacity="0.78" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <!-- Permata Puncak Putih Tulang -->
-  <circle cx="256" cy="96" r="12" fill="url(#zPutihTulang)" filter="url(#bevel3D)"/>
+  <!-- Permata Puncak Menyala Flash Bergantian 4 Warna -->
+  <circle cx="256" cy="96" r="13" fill="#fcfaf2" filter="url(#bevel3D)">
+    <animate attributeName="fill" values="#fcfaf2;#b31237;#ff85a1;#a855f7;#fcfaf2" dur="4.8s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="11.5;15;11.5" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Sapuan Cahaya Flash Bergantian Warna Melintasi Logo -->
+  <g clip-path="url(#medaliClip)">
+    <rect x="-320" y="-120" width="170" height="760" transform="rotate(24 256 256)" fill="url(#flashMultiWarna)" opacity="0.82">
+      <animateTransform attributeName="transform" type="translate" from="-260 0" to="760 0" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 </svg>
