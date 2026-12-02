@@ -232,3 +232,45 @@ body {
   animation: zvNeonZoomSweep 4.2s ease-in-out infinite;
   will-change: transform, background-position, text-shadow;
 }
+
+
+/* Running Text Banner Layanan Terpadu Zeevanna */
+@keyframes zvRunningText {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.zv-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 6px 0;
+  margin: 6px 0 12px;
+  background: linear-gradient(90deg, rgba(128, 0, 32, 0.10), rgba(255, 183, 197, 0.22), rgba(168, 85, 247, 0.14));
+  border: 1px solid rgba(128, 0, 32, 0.22);
+}
+
+.zv-marquee-track {
+  display: inline-flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: zvRunningText 20s linear infinite;
+}
+
+.zv-marquee-wrap:hover .zv-marquee-track {
+  animation-play-state: paused;
+}
+
+.zv-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 36px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #800020;
+}
