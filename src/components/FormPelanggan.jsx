@@ -4,7 +4,7 @@ import { SAFETY_KIT_ZONA_1, hitungEstimasiZona1 } from "../config/operasionalFor
 import { susunPayloadPratinjau } from "../config/strukturPeran";
 
 const CHIP_KEBUTUHAN = [
-  "Setrika Uap",
+  "Setrika Pakaian",
   "Housekeeping Harian",
   "Beres-Beres Rumah",
   "Layanan Rutin Mingguan",

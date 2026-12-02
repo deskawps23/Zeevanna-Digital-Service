@@ -237,8 +237,6 @@ export default function App() {
 
   const [sedangKirim, setSedangKirim] = useState(false);
   const [statusKirim, setStatusKirim] = useState('');
-  const [fotoPelangganNama, setFotoPelangganNama] = useState('');
-  const [fotoPelangganPreview, setFotoPelangganPreview] = useState('');
   const [menuTerbuka, setMenuTerbuka] = useState(false);
   const [minatVote, setMinatVote] = useState({
     cleaning: false,
@@ -449,12 +447,6 @@ export default function App() {
         tujuan: payload.tujuan || payload.koordTujuan || "",
         jarak: payload.jarak || "",
         estimasi: payload.estimasi || payload.estimasiTarif || "",
-          fotoNama: payload.fotoNama || (typeof fotoPelangganNama !== "undefined" ? fotoPelangganNama : ""),
-          koordJemput: payload.koordJemput || payload.jemput || (typeof jekKoordJemput !== "undefined" ? jekKoordJemput : ""),
-          koordTujuan: payload.koordTujuan || payload.tujuan || (typeof jekKoordTujuan !== "undefined" ? jekKoordTujuan : ""),
-          minatLaundry: typeof payload.minatLaundry === "boolean" ? payload.minatLaundry : (typeof minatVote !== "undefined" && minatVote && typeof minatVote.laundry === "boolean" ? minatVote.laundry : false),
-          minatCleaningService: typeof payload.minatCleaningService === "boolean" ? payload.minatCleaningService : (typeof minatVote !== "undefined" && minatVote && typeof minatVote.cleaning === "boolean" ? minatVote.cleaning : false),
-          minatLayananPersiapan: [((typeof payload.minatLaundry === "boolean" ? payload.minatLaundry : (typeof minatVote !== "undefined" && minatVote && typeof minatVote.laundry === "boolean" ? minatVote.laundry : false)) ? "Laundry" : ""), ((typeof payload.minatCleaningService === "boolean" ? payload.minatCleaningService : (typeof minatVote !== "undefined" && minatVote && typeof minatVote.cleaning === "boolean" ? minatVote.cleaning : false)) ? "Cleaning Service" : "")].filter(Boolean).join(", ") || "-",
         status: "active",
       };
       await fetch(targetUrl, {
@@ -689,30 +681,26 @@ export default function App() {
   const toggleMinat = (kunci) => {
     setMinatVote((prev) => ({ ...prev, [kunci]: !prev[kunci] }));
   };
-  
-  const bukaTabDanScroll = (kataKunciTab, fallbackSelector) => {
-    const tombolList = Array.from(document.querySelectorAll(".zv-shell button, .zv-shell [role=\"tab\"]"));
-    const targetTab = tombolList.find((el) =>
-      kataKunciTab.some((k) => (el.textContent || "").toLowerCase().includes(k))
-    );
-    if (targetTab) targetTab.click();
+  const bukaFormDanScroll = (mode) => {
+    const btns = Array.from(document.querySelectorAll("button,[role=\"tab\"],a"));
+    const pat = mode === "mitra" ? /mitra|tim|gabung/i : /pelanggan|pesan|setrika|order/i;
+    const tab = btns.find((el) => pat.test(el.textContent || "") && !el.closest("#zvn-layanan") && !el.closest("header"));
+    if (tab) tab.click();
     setTimeout(() => {
-      const formTarget =
-        document.querySelector(fallbackSelector) ||
-        document.querySelector(".zv-shell form") ||
-        document.querySelector(".zv-header");
-      if (formTarget) formTarget.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 120);
+      const forms = Array.from(document.querySelectorAll(".zv-shell form,form"));
+      const target = (mode === "mitra"
+        ? forms.find((f) => /mitra|tim|gabung|keahlian|pengalaman/i.test(f.textContent || ""))
+        : forms.find((f) => /pelanggan|setrika|kecamatan|alamat|jemput/i.test(f.textContent || ""))) || forms[0] || document.querySelector(".zv-shell");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
   };
 
-  const bukaRuangSantaiDanScroll=()=>{const btns=Array.from(document.querySelectorAll("button,[role=\"tab\"],a"));const tab=btns.find((el)=>/ruang\s*santai|santai|radio/i.test(el.textContent||"")&&!el.closest("#zvn-layanan")&&!el.closest("header"));if(tab)tab.click();setTimeout(()=>{const target=document.querySelector("[data-ruang-santai],#ruang-santai,#deskawps-radio,.ruang-santai,.zv-radio-santai")||Array.from(document.querySelectorAll("section,div,article")).find((el)=>/ruang santai/i.test(el.querySelector("h1,h2,h3,header,label")?.textContent||""))||document.querySelector(".zv-shell");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});},150);};
-  const bukaFormDanScroll=(mode)=>{const btns=Array.from(document.querySelectorAll("button,[role=\"tab\"],a"));const pat=mode==="mitra"?/mitra|tim|gabung/i:/pelanggan|pesan|setrika|order/i;const tab=btns.find((el)=>pat.test(el.textContent||"")&&!el.closest("#zvn-layanan")&&!el.closest("header"));if(tab)tab.click();setTimeout(()=>{const forms=Array.from(document.querySelectorAll(".zv-shell form,form"));const target=(mode==="mitra"?forms.find((f)=>/mitra|tim|gabung|keahlian|pengalaman/i.test(f.textContent||"")):forms.find((f)=>/pelanggan|setrika|kecamatan|alamat|jemput/i.test(f.textContent||"")))||forms[0]||document.querySelector(".zv-shell");if(target)target.scrollIntoView({behavior:"smooth",block:"start"});},150);};
   return (
     <div className="zv-shell">
       <PortalLayananZeevanna
-        onBukaFormPelanggan={()=>bukaFormDanScroll("pelanggan")}
-        onBukaFormMitra={()=>bukaFormDanScroll("mitra")}
-        onBukaRuangSantai={()=>{setTabAktif("ruang-santai");setTimeout(()=>document.querySelector("main")?.scrollIntoView({behavior:"smooth",block:"start"}),100);}}
+        onBukaFormPelanggan={() => bukaFormDanScroll("pelanggan")}
+        onBukaFormMitra={() => bukaFormDanScroll("mitra")}
+        onBukaRuangSantai={() => { setTabAktif("ruang-santai"); setTimeout(() => document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100); }}
       />
       <header className="zv-header">
         <div className="zv-brand">
@@ -909,8 +897,7 @@ export default function App() {
               />
             </div>
 
-            <div style={{marginTop:10}}><label style={{display:"block",fontSize:12,fontWeight:600,marginBottom:4}}>Upload Foto Cucian / Lokasi (Opsional)</label><input type="file" accept="image/*" onChange={(e)=>{const f=e.target.files&&e.target.files[0];if(!f){setFotoPelangganNama("");setFotoPelangganPreview("");return;}setFotoPelangganNama(f.name);const r=new FileReader();r.onload=()=>setFotoPelangganPreview(typeof r.result==="string"?r.result:"");r.readAsDataURL(f);}} />{fotoPelangganNama&&<div style={{fontSize:12,marginTop:4}}>File: <strong>{fotoPelangganNama}</strong></div>}{fotoPelangganPreview&&<img src={fotoPelangganPreview} alt="Pratinjau foto pelanggan" style={{marginTop:6,maxWidth:180,maxHeight:140,borderRadius:8,objectFit:"cover"}} />}</div>
-              <button type="submit" className="zv-cta">
+            <button type="submit" className="zv-cta">
               Perbarui Pratinjau Kebutuhan
             </button>
 
@@ -1264,15 +1251,19 @@ export default function App() {
           <PromoInfoPanel />
         </div>
       )}
-      
-    
-      <section id="segera-hadir" style={{margin:"18px 0",padding:"14px 16px",borderRadius:12,background:"#FBF2F4",border:"1px solid #DFCCD2"}}><div style={{fontSize:11,fontWeight:700,letterSpacing:"0.04em",color:"#7A1C33"}}>TAHAP PERSIAPAN • AKAN SEGERA BERJALAN</div><h3 style={{margin:"4px 0 6px",fontSize:16,fontWeight:700,color:"#241218"}}>Layanan Belum Siap &amp; Akan Segera Berjalan</h3><p style={{margin:"0 0 10px",fontSize:13,color:"#5D434B"}}>Saat ini layanan publik yang berjalan difokuskan pada <strong>Jasa Setrika (Pilot Zona 1 Kab. Pandeglang)</strong> dan <strong>Zeevanna Jek (Kab. Pandeglang, tarif per koordinat/jarak &amp; settlement harian)</strong>. Layanan berikut masih dalam persiapan dan akan dibuka bertahap:</p><ul style={{margin:0,paddingLeft:18,fontSize:13,color:"#241218",lineHeight:1.6}}><li><strong>Laundry</strong> — Masih dalam persiapan operasional (belum dibuka penuh). <button type="button" onClick={()=>typeof toggleMinat==="function"?toggleMinat("laundry"):null} style={{marginLeft:6,padding:"2px 8px",borderRadius:999,border:"1px solid #7A1C33",background:(typeof minatVote!=="undefined"&&minatVote.laundry)?"#7A1C33":"#FFFFFF",color:(typeof minatVote!=="undefined"&&minatVote.laundry)?"#FFFFFF":"#7A1C33",fontSize:11,fontWeight:600,cursor:"pointer"}}>{(typeof minatVote!=="undefined"&&minatVote.laundry)?"✓ Diminati":"+ Minat"}</button></li><li><strong>Cleaning Service</strong> — Masih dalam persiapan tim &amp; SOP (belum dibuka penuh). <button type="button" onClick={()=>typeof toggleMinat==="function"?toggleMinat("cleaning"):null} style={{marginLeft:6,padding:"2px 8px",borderRadius:999,border:"1px solid #7A1C33",background:(typeof minatVote!=="undefined"&&minatVote.cleaning)?"#7A1C33":"#FFFFFF",color:(typeof minatVote!=="undefined"&&minatVote.cleaning)?"#FFFFFF":"#7A1C33",fontSize:11,fontWeight:600,cursor:"pointer"}}>{(typeof minatVote!=="undefined"&&minatVote.cleaning)?"✓ Diminati":"+ Minat"}</button></li><li><strong>Layanan Lanjutan Lainnya (PPOB, Titip Beli &amp; Pendukung)</strong> — Disiapkan bertahap setelah Zona 1 stabil.</li></ul></section>
-      <footer className="mt-10 bg-[#280D15] text-[#EADCE0] border-t border-[#451926] py-8 px-4 text-center"><p className="text-xs sm:text-sm font-medium tracking-wide text-[#F4C2CF]">created design &amp; development by deskawps Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</p></footer>
-        
-    
-        
-      
-        
-      </div>
-    );
-  }
+            <section id="segera-hadir" style={{margin:"18px 0",padding:"14px 16px",borderRadius:12,background:"#FBF2F4",border:"1px solid #DFCCD2"}}>
+        <div style={{fontSize:11,fontWeight:700,letterSpacing:"0.04em",color:"#7A1C33"}}>TAHAP PERSIAPAN • AKAN SEGERA BERJALAN</div>
+        <h3 style={{margin:"4px 0 6px",fontSize:16,fontWeight:700,color:"#241218"}}>Layanan Belum Siap &amp; Akan Segera Berjalan</h3>
+        <p style={{margin:"0 0 10px",fontSize:13,color:"#5D434B"}}>Saat ini layanan publik yang berjalan difokuskan pada <strong>Jasa Setrika (Pilot Zona 1 Kab. Pandeglang)</strong> dan <strong>Zeevanna Jek (Kab. Pandeglang, tarif per koordinat/jarak &amp; settlement harian)</strong>. Layanan berikut masih dalam persiapan dan akan dibuka bertahap:</p>
+        <ul style={{margin:0,paddingLeft:18,fontSize:13,color:"#241218",lineHeight:1.6}}>
+          <li><strong>Laundry</strong> — Masih dalam persiapan operasional (belum dibuka penuh). <button type="button" onClick={() => typeof toggleMinat === "function" ? toggleMinat("laundry") : null} style={{marginLeft:6,padding:"2px 8px",borderRadius:999,border:"1px solid #7A1C33",background:(typeof minatVote !== "undefined" && minatVote.laundry) ? "#7A1C33" : "#FFFFFF",color:(typeof minatVote !== "undefined" && minatVote.laundry) ? "#FFFFFF" : "#7A1C33",fontSize:11,fontWeight:600,cursor:"pointer"}}>{(typeof minatVote !== "undefined" && minatVote.laundry) ? "✓ Diminati" : "+ Minat"}</button></li>
+          <li><strong>Cleaning Service</strong> — Masih dalam persiapan tim &amp; SOP (belum dibuka penuh). <button type="button" onClick={() => typeof toggleMinat === "function" ? toggleMinat("cleaning") : null} style={{marginLeft:6,padding:"2px 8px",borderRadius:999,border:"1px solid #7A1C33",background:(typeof minatVote !== "undefined" && minatVote.cleaning) ? "#7A1C33" : "#FFFFFF",color:(typeof minatVote !== "undefined" && minatVote.cleaning) ? "#FFFFFF" : "#7A1C33",fontSize:11,fontWeight:600,cursor:"pointer"}}>{(typeof minatVote !== "undefined" && minatVote.cleaning) ? "✓ Diminati" : "+ Minat"}</button></li>
+          <li><strong>Layanan Lanjutan Lainnya (PPOB, Titip Beli &amp; Pendukung)</strong> — Disiapkan bertahap setelah Zona 1 stabil.</li>
+        </ul>
+      </section>
+      <footer className="mt-10 bg-[#280D15] text-[#EADCE0] border-t border-[#451926] py-8 px-4 text-center">
+        <p className="text-xs sm:text-sm font-medium tracking-wide text-[#F4C2CF]">created design &amp; development by deskawps Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</p>
+      </footer>
+    </div>
+  );
+}
