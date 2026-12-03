@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import {
+  auth,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
   setPersistence,
@@ -52,10 +53,25 @@ export default function CustomerAccount() {
       setReady(true);
       return undefined;
     }
-    return onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+
+    try {
+      return onAuthStateChanged(
+        auth,
+        (currentUser) => {
+          setUser(currentUser);
+          setReady(true);
+        },
+        () => {
+          // Auth failure must not hide or replace the Zeevanna portal.
+          setUser(null);
+          setReady(true);
+        }
+      );
+    } catch {
+      setUser(null);
       setReady(true);
-    });
+      return undefined;
+    }
   }, []);
 
   const bukaModal = (nextMode) => {
@@ -76,7 +92,7 @@ export default function CustomerAccount() {
     setError("");
 
     if (!auth) {
-      setError("Konfigurasi Firebase Authentication belum lengkap. Admin perlu memasang API key Web Firebase untuk project Zeevanna.");
+      setError("Konfigurasi Firebase Authentication belum lengkap. Portal layanan Zeevanna tetap dapat digunakan.");
       return;
     }
     if (mode === "register" && !name.trim()) {
