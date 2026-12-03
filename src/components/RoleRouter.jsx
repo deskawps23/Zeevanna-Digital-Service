@@ -1,0 +1,29 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { auth, browserLocalPersistence, createUserWithEmailAndPassword, onAuthStateChanged, setPersistence, signInWithEmailAndPassword, signOut } from "../firebaseAuth.js";
+import PublicLanding from "./PublicLanding.jsx";
+import CustomerApp from "./CustomerApp.jsx";
+import PartnerApp, { PartnerPendingScreen } from "./PartnerApp.jsx";
+import { resolveUserRole } from "../services/roleProfile.js";
+import "../styles/role-apps.css";
+
+function AuthDialog({ open, onClose, onAuthed }) {
+ const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
+ if (!open) return null;
+ const submit = async (event) => { event.preventDefault(); setBusy(true); setError(""); try { if (!auth) throw new Error("Firebase Authentication belum dikonfigurasi."); await setPersistence(auth, browserLocalPersistence); const result = await signInWithEmailAndPassword(auth, email.trim(), password); onAuthed(result.user); onClose(); } catch { setError("Email/password tidak sesuai atau Firebase Authentication tidak tersedia."); } finally { setBusy(false); } };
+ return <div className="zv-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}><section className="zv-dialog" role="dialog" aria-modal="true"><button className="zv-close" onClick={onClose} aria-label="Tutup">×</button><span className="zv-kicker">AKUN ZEEVANNA</span><h2>Masuk</h2><form onSubmit={submit}><label className="zv-field">Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label><label className="zv-field">Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>{error && <p className="zv-form-error" role="alert">{error}</p>}<button className="zv-button full" disabled={busy}>{busy ? "Memeriksa…" : "Masuk"}</button></form></section></div>;
+}
+function SafeRoleScreen({ title, message, onLogout }) { return <main className="zv-safe-screen"><section className="zv-panel"><span className="zv-kicker">AKSES AMAN ZEEVANNA</span><h1>{title}</h1><p>{message}</p><button className="zv-button danger" onClick={onLogout}>Keluar</button></section></main>; }
+export default function RoleRouter() {
+ const [user, setUser] = useState(null); const [authReady, setAuthReady] = useState(false); const [profileState, setProfileState] = useState({ state: "loading" }); const [authOpen, setAuthOpen] = useState(false); const userRef = useRef(null); const requestRef = useRef(null);
+ const loadRole = useCallback(async (currentUser) => { userRef.current = currentUser; setUser(currentUser); if (!currentUser) { setProfileState({ state: "guest" }); return; } setProfileState({ state: "loading" }); const result = await resolveUserRole(currentUser); if (userRef.current?.uid === currentUser.uid) setProfileState(result); }, []);
+ useEffect(() => { if (!auth) { setAuthReady(true); return undefined; } return onAuthStateChanged(auth, (next) => { setAuthReady(true); loadRole(next); }, () => { userRef.current = null; setUser(null); setProfileState({ state: "unavailable", reason: "Sesi Authentication tidak dapat diverifikasi." }); setAuthReady(true); }); }, [loadRole]);
+ requestRef.current = (nextUser) => loadRole(nextUser);
+ const logout = async () => { try { await signOut(auth); userRef.current = null; setUser(null); setProfileState({ state: "guest" }); } catch { setProfileState({ state: "unavailable", reason: "Logout belum berhasil. Coba lagi." }); } };
+ if (!authReady) return <div className="zv-auth-loading" role="status">Memeriksa sesi Zeevanna…</div>;
+ if (!user) return <><PublicLanding onAuthenticated={(next) => requestRef.current?.(next)} /><AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} onAuthed={(next) => requestRef.current?.(next)} /></>;
+ if (profileState.state === "loading") return <div className="zv-auth-loading" role="status">Memeriksa profil akses…</div>;
+ if (profileState.state !== "ready") return <SafeRoleScreen title="Akses personal belum tersedia" message={profileState.reason || "Role akun belum dapat diverifikasi dari backend."} onLogout={logout} />;
+ if (profileState.role === "customer") return <CustomerApp user={user} profile={profileState.profile} onLogout={logout} />;
+ if (profileState.role === "partner") return profileState.profile.verificationStatus === "verified" ? <PartnerApp user={user} profile={profileState.profile} onLogout={logout} /> : <PartnerPendingScreen profile={profileState.profile} onLogout={logout} />;
+ return <SafeRoleScreen title="Akses belum tersedia" message="Role akun ini tidak memiliki aplikasi pelanggan atau mitra pada Phase 1." onLogout={logout} />;
+}
