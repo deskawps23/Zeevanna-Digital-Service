@@ -1,0 +1,203 @@
+/* Final narrow-screen safeguards for the active React site. */
+@media (max-width: 640px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  #root {
+    align-items: stretch;
+    overflow-x: clip;
+    border-inline: 0;
+  }
+
+  .zv-shell,
+  .zv-shell > *,
+  .zv-shell main,
+  .zv-shell form,
+  .zv-shell section,
+  .zv-shell article,
+  .zv-shell header,
+  .zv-shell footer,
+  .zv-shell .zv-card,
+  .zv-shell .zv-info-block,
+  .zv-shell .zv-route-card,
+  .zv-shell .zv-preview-box {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .zv-shell {
+    width: 100%;
+    align-self: stretch;
+    padding-inline: 12px;
+  }
+
+  .zv-header,
+  .zv-brand,
+  .zv-brand > div {
+    min-width: 0;
+  }
+
+  .zv-brand {
+    flex: 1 1 0;
+  }
+
+  .zv-brand-title,
+  .zv-brand-sub,
+  .zv-heading,
+  .zv-section-label,
+  .zv-section-hint,
+  .zv-service-name,
+  .zv-service-desc,
+  .zv-preview-title,
+  .zv-info-block,
+  .zv-route-point,
+  .zv-fare-note,
+  .zv-gov-row,
+  .zv-roadmap-step,
+  .zv-footer,
+  .zv-drawer {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .zv-heading {
+    font-size: clamp(23px, 7vw, 27px);
+    line-height: 1.15;
+  }
+
+  .zv-card-top {
+    min-width: 0;
+  }
+
+  .zv-badge-pilot,
+  .zv-badge-zone {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .zv-service-grid,
+  .zv-roadmap,
+  .zv-jek-modes,
+  .zv-coord-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zv-service-item,
+  .zv-jek-mode,
+  .zv-roadmap-step,
+  .zv-gov-row,
+  .zv-poll-row,
+  .zv-preview-row,
+  .zv-fare-top {
+    min-width: 0;
+  }
+
+  .zv-preview-row,
+  .zv-gov-row,
+  .zv-poll-row,
+  .zv-fare-top {
+    flex-wrap: wrap;
+  }
+
+  .zv-preview-row > *,
+  .zv-gov-row > *,
+  .zv-poll-row > *,
+  .zv-fare-top > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .zv-preview-row strong {
+    text-align: left;
+  }
+
+  .zv-input,
+  .zv-select,
+  .zv-textarea,
+  .zv-cta,
+  .zv-cta-secondary,
+  .zv-cta-wa,
+  .zv-map-canvas {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .zv-drawer-backdrop {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .zv-drawer {
+    width: 100%;
+    max-width: 450px;
+    max-height: calc(100dvh - 20px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* Keep the complete brand line readable instead of clipping the animated marquee. */
+  .zv-marquee-wrap {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .zv-marquee-track {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    transform: none;
+    animation: none;
+  }
+
+  .zv-marquee-item {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .zv-marquee-item + .zv-marquee-item {
+    display: none;
+  }
+
+  .zv-shell :where(img, video, canvas, iframe, svg) {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .zv-shell {
+    padding-inline: 10px;
+  }
+
+  .zv-card {
+    padding-inline: 12px;
+  }
+
+  .zv-service-grid,
+  .zv-roadmap,
+  .zv-jek-modes,
+  .zv-coord-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
