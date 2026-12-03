@@ -24,6 +24,7 @@ jobs:
       - name: Build aplikasi Vite React
         env:
           VITE_ZEEVANNA_ENDPOINT: ${{ secrets.VITE_ZEEVANNA_ENDPOINT }}
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
         run: npm run build
 
       - name: Deploy ke Firebase Hosting
