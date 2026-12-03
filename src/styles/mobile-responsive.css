@@ -290,39 +290,3 @@ body,
     margin-inline: auto !important;
   }
 }
-
-/* The duplicated moving marquee was being caught mid-scroll, cutting the first words.
-   Show a single centered line on phones so it cannot make the page appear shifted. */
-@media (max-width: 640px) {
-  .zv-marquee-wrap {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-inline: 0 !important;
-    overflow: hidden !important;
-  }
-
-  .zv-marquee-track {
-    display: flex !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    justify-content: center !important;
-    transform: none !important;
-    animation: none !important;
-  }
-
-  .zv-marquee-item {
-    display: none !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-  }
-
-  .zv-marquee-item:first-child {
-    display: inline-flex !important;
-  }
-}
