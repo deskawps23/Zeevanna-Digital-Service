@@ -22,35 +22,35 @@ export default function CustomerApp({ user, profile, onLogout }) {
         {active === "home" && (
           <>
             <section className="zv-welcome customer-welcome">
-              <span className="zv-kicker">BERANDA PELANGGAN</span>
+              <span className="zv-kicker">RUANG PELANGGAN</span>
               <h1>Halo, {name} 👋</h1>
-              <p>Temukan layanan yang sesuai kebutuhan Anda.</p>
-              <button className="zv-button" type="button" onClick={() => setActive("message")}>Buat Pesanan</button>
+              <p>Senang bertemu kembali. Pilih layanan yang sesuai dengan kebutuhan Anda.</p>
+              <button className="zv-button" type="button" onClick={() => setActive("message")}>Buat pratinjau kebutuhan</button>
             </section>
-            <h2 className="zv-section-title">Layanan Zeevanna</h2>
+            <h2 className="zv-section-title">Layanan untuk Anda</h2>
             <div className="zv-service-grid">
-              <article className="zv-service-card">
+              <article className="zv-service-card customer-service-card">
                 <span className="zv-service-status active">AKTIF • PILOT ZONA 1</span>
                 <h3>Jasa Setrika</h3>
-                <p>Rapi dan higienis untuk kebutuhan pakaian Anda.</p>
+                <p>Layanan setrika yang rapi dan higienis untuk kebutuhan pakaian Anda.</p>
                 <strong>Rp 5.000/kg</strong>
-                <button className="zv-button light" type="button" onClick={() => setActive("message")}>Mulai</button>
+                <button className="zv-button light" type="button" onClick={() => setActive("message")}>Lihat form kebutuhan</button>
               </article>
-              <article className="zv-service-card">
-                <span className="zv-service-status preview">PRATINJAU</span>
+              <article className="zv-service-card customer-service-card">
+                <span className="zv-service-status active">AKTIF • KAB. PANDEGLANG</span>
                 <h3>Zeevanna Jek</h3>
-                <p>Informasi layanan tersedia; pemesanan belum diaktifkan.</p>
-                <strong>Belum tersedia untuk order</strong>
+                <p>Isi titik penjemputan dan tujuan untuk melihat pratinjau kebutuhan perjalanan.</p>
+                <button className="zv-button light" type="button" onClick={() => setActive("message")}>Lihat form kebutuhan</button>
               </article>
             </div>
-            <EmptyCard title="Pesanan Anda" text="Riwayat pesanan tersedia setelah backend order dan aturan kepemilikan diuji." action="Buat Pesanan" onAction={() => setActive("message")} />
+            <EmptyCard title="Pesanan Anda" text="Riwayat pesanan akan tersedia setelah backend order dan aturan kepemilikan akun siap." action="Buat pratinjau" onAction={() => setActive("message")} />
           </>
         )}
         {active === "message" && <CustomerOrderPreview />}
-        {active === "orders" && <EmptyCard title="Pesanan" text="Belum ada riwayat yang dapat ditampilkan. Akses order per customerUid menunggu Firestore Rules dan backend terverifikasi." />}
-        {active === "chat" && <EmptyCard title="Chat" text="Percakapan bantuan/order belum tersedia. Chat realtime memerlukan Firestore Rules teruji dan layanan percakapan." />}
+        {active === "orders" && <EmptyCard title="Pesanan" text="Belum ada riwayat yang dapat ditampilkan. Riwayat per akun menunggu backend order dan aturan akses yang terverifikasi." />}
+        {active === "chat" && <EmptyCard title="Chat" text="Chat pelanggan belum tersedia. Fitur ini menunggu backend percakapan dan aturan akses yang siap." />}
         {active === "account" && (
-          <section className="zv-panel">
+          <section className="zv-panel customer-account-panel">
             <span className="zv-kicker">AKUN PELANGGAN</span>
             <h1>Akun</h1>
             <Profile user={user} profile={profile} />
