@@ -268,3 +268,25 @@ body,
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Remove the old fixed 1126px root width on phones; the CSS cascade otherwise leaves a desktop-sized canvas. */
+@media (max-width: 640px) {
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100vw !important;
+  }
+
+  #root {
+    align-items: stretch !important;
+    border-inline: 0 !important;
+  }
+
+  .zv-shell {
+    width: 100% !important;
+    max-width: 540px !important;
+    margin-inline: auto !important;
+  }
+}
