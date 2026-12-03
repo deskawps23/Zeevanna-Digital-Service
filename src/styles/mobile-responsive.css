@@ -1,0 +1,196 @@
+/* Mobile layout fixes for 320–430px screens. */
+@media (max-width: 430px) {
+  .zv-shell {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px 12px 30px;
+  }
+
+  .zv-header {
+    gap: 10px;
+    padding: 12px;
+    min-width: 0;
+  }
+
+  .zv-brand {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .zv-brand > div {
+    min-width: 0;
+  }
+
+  .zv-brand-title {
+    font-size: clamp(19px, 6vw, 23px);
+    overflow-wrap: anywhere;
+  }
+
+  .zv-brand-sub {
+    font-size: 11px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .zv-menu-btn {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .zv-shell > section {
+    min-width: 0;
+    padding: clamp(12px, 4vw, 18px) !important;
+  }
+
+  /* The service cards use an inline 260px minimum; lower it for narrow phones. */
+  .zv-shell > section > div[style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-width: 0;
+  }
+
+  .zv-shell > section article,
+  .zv-shell > section article > div {
+    min-width: 0;
+  }
+
+  .zv-shell > section article img {
+    max-width: 100%;
+  }
+
+  .zv-tabs,
+  nav.zv-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100%;
+    min-width: 0;
+    gap: 7px !important;
+    padding: 6px;
+  }
+
+  .zv-tab,
+  button.zv-tab {
+    min-width: 0 !important;
+    width: 100%;
+    padding: 9px 6px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .zv-card {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(14px, 4vw, 18px);
+  }
+
+  .zv-heading {
+    font-size: clamp(23px, 7vw, 27px);
+    overflow-wrap: anywhere;
+  }
+
+  .zv-service-grid,
+  .zv-roadmap,
+  .zv-jek-modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zv-service-item,
+  .zv-jek-mode {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .zv-input,
+  .zv-select,
+  .zv-textarea,
+  .zv-cta,
+  .zv-cta-secondary,
+  .zv-cta-wa {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .zv-preview-row,
+  .zv-gov-row,
+  .zv-poll-row,
+  .zv-fare-top {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .zv-preview-row > *,
+  .zv-gov-row > *,
+  .zv-poll-row > *,
+  .zv-fare-top > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .zv-map-canvas {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .zv-drawer-backdrop {
+    padding: 10px;
+  }
+
+  .zv-drawer {
+    width: 100%;
+    max-width: 450px;
+    max-height: calc(100dvh - 20px);
+    min-width: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+  }
+
+  /* Keep the marquee on one line; only its clipped viewport hides the moving track. */
+  .zv-marquee-wrap {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .zv-marquee-track {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    white-space: nowrap;
+  }
+
+  .zv-marquee-item {
+    display: inline-flex;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .zv-shell {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .zv-card {
+    padding: 13px 11px;
+  }
+
+  .zv-service-grid,
+  .zv-roadmap,
+  .zv-jek-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zv-marquee-track {
+    animation-duration: 60s !important;
+  }
+}
