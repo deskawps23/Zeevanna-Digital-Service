@@ -150,36 +150,6 @@
     overscroll-behavior: contain;
   }
 
-  /* Keep the complete brand line readable instead of clipping the animated marquee. */
-  .zv-marquee-wrap {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    overflow: hidden;
-  }
-
-  .zv-marquee-track {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    justify-content: center;
-    transform: none;
-    animation: none;
-  }
-
-  .zv-marquee-item {
-    display: block;
-    max-width: 100%;
-    padding: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-align: center;
-  }
-
-  .zv-marquee-item + .zv-marquee-item {
-    display: none;
-  }
-
   .zv-shell :where(img, video, canvas, iframe, svg) {
     max-width: 100%;
   }

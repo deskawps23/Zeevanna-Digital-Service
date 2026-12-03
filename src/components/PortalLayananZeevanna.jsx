@@ -82,8 +82,9 @@ export default function PortalLayananZeevanna({
           marginBottom: '16px',
         }}
       >
-        <div>
+        <div className="zv-portal-intro">
           <span
+            className="zv-portal-pilot-badge"
             style={{
               display: 'inline-block',
               background: '#800020',
@@ -99,18 +100,18 @@ export default function PortalLayananZeevanna({
             PILOT ZONA 1 • KABUPATEN PANDEGLANG
           </span>
           <div className="zv-marquee-wrap" aria-label="Zeevanna Digital & Service">
-        <div className="zv-marquee-track">
-          <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
-          <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
-        </div>
-      </div>
+            <div className="zv-marquee-track">
+              <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
+              <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
+            </div>
+          </div>
           <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>
             Fokus peluncuran publik Jasa Setrika &amp; Zeevanna Jek, lengkap dengan
             format isian pelanggan terintegrasi.
           </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', width: '100%', justifyContent: 'center' }}>
           {[
             { key: 'semua', label: 'Semua Layanan' },
             { key: 'aktif', label: 'Aktif Berjalan' },
