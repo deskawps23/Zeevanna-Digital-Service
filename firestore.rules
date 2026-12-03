@@ -118,15 +118,34 @@ service cloud.firestore {
       allow read: if isAdmin() || (isCustomer() && ownsOrder());
       allow create, update, delete: if isAdmin();
     }
+    function validPartnerTaskTransition() {
+      return isVerifiedPartner() && assignedTask()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status != resource.data.status
+        && (
+          (resource.data.serviceType == 'setrika'
+            && ((resource.data.status == 'assigned' && request.resource.data.status == 'accepted')
+              || (resource.data.status == 'accepted' && request.resource.data.status == 'heading_to_pickup')
+              || (resource.data.status == 'heading_to_pickup' && request.resource.data.status == 'picked_up')
+              || (resource.data.status == 'picked_up' && request.resource.data.status == 'in_service')
+              || (resource.data.status == 'in_service' && request.resource.data.status == 'heading_to_delivery')
+              || (resource.data.status == 'heading_to_delivery' && request.resource.data.status == 'completed')))
+          || (resource.data.serviceType == 'jek'
+            && ((resource.data.status == 'assigned' && request.resource.data.status == 'accepted')
+              || (resource.data.status == 'accepted' && request.resource.data.status == 'heading_to_pickup')
+              || (resource.data.status == 'heading_to_pickup' && request.resource.data.status == 'picked_up')
+              || (resource.data.status == 'picked_up' && request.resource.data.status == 'completed')))
+        );
+    }
     match /tasks/{taskId} {
-      allow read: if isAdmin() || (isCustomer() && resource.data.customerUid == request.auth.uid) || (isVerifiedPartner() && assignedTask());
+      allow read: if isAdmin()
+        || (isCustomer() && resource.data.customerUid == request.auth.uid)
+        || (isVerifiedPartner() && resource.data.partnerUid == request.auth.uid);
+      // Only trusted admin/backend assignment can create or delete tasks.
       allow create, delete: if isAdmin();
-      allow update: if isAdmin() || (isVerifiedPartner() && assignedTask()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','timestamps.updatedAt','timestamps.startedAt','timestamps.completedAt'])
-        && request.resource.data.partnerUid == resource.data.partnerUid
-        && request.resource.data.customerUid == resource.data.customerUid
-        && request.resource.data.orderId == resource.data.orderId
-        && request.resource.data.assignment == resource.data.assignment);
+      // Customers cannot update task status. Partners may only advance their own
+      // assigned task through the service-specific transition graph above.
+      allow update: if isAdmin() || validPartnerTaskTransition();
     }
     match /conversations/{conversationId} {
       // Only a participant or an admin can read a conversation. Customers and
