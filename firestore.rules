@@ -6,11 +6,87 @@ service cloud.firestore {
     function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
     function profileExists(uid) { return exists(userPath(uid)); }
     function profile(uid) { return get(userPath(uid)).data; }
-    function isCustomer() { return signedIn() && profileExists(request.auth.uid) && profile(request.auth.uid).role == 'customer' && profile(request.auth.uid).accountStatus == 'active'; }
-    function isVerifiedPartner() { return signedIn() && profileExists(request.auth.uid) && profile(request.auth.uid).role == 'partner' && profile(request.auth.uid).verificationStatus == 'verified' && profile(request.auth.uid).accountStatus == 'active'; }
+    function isCustomer() {
+      return signedIn() && profileExists(request.auth.uid)
+        && profile(request.auth.uid).role == 'customer'
+        && profile(request.auth.uid).accountStatus == 'active';
+    }
+    function isVerifiedPartner() {
+      return signedIn() && profileExists(request.auth.uid)
+        && profile(request.auth.uid).role == 'partner'
+        && profile(request.auth.uid).verificationStatus == 'verified'
+        && profile(request.auth.uid).accountStatus == 'active';
+    }
     function ownsOrder() { return signedIn() && resource.data.customerUid == request.auth.uid; }
     function assignedTask() { return signedIn() && resource.data.partnerUid == request.auth.uid; }
-    function isConversationParticipant() { return signedIn() && request.auth.uid in resource.data.participantIds; }
+    function isConversationParticipant() {
+      return signedIn() && request.auth.uid in resource.data.participantIds;
+    }
+    function validConversation(data) {
+      return data.keys().hasAll([
+          'type', 'participantIds', 'status', 'createdAt', 'updatedAt', 'lastMessageAt'
+        ])
+        && data.keys().hasOnly([
+          'type', 'participantIds', 'customerUid', 'partnerUid', 'orderId', 'taskId',
+          'status', 'createdAt', 'updatedAt', 'lastMessageAt'
+        ])
+        && data.type in ['support', 'order', 'task']
+        && data.participantIds is list
+        && data.participantIds.size() >= 1
+        && data.participantIds.size() <= 10
+        && data.participantIds.toSet().size() == data.participantIds.size()
+        && data.status in ['open', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (data.lastMessageAt == null || data.lastMessageAt is timestamp)
+        && (!('customerUid' in data) || data.customerUid is string)
+        && (!('partnerUid' in data) || data.partnerUid is string)
+        && (!('orderId' in data) || data.orderId is string)
+        && (!('taskId' in data) || data.taskId is string);
+    }
+    function canReadConversation(data) {
+      return signedIn() && request.auth.uid in data.participantIds
+        && ((isCustomer() && data.customerUid == request.auth.uid)
+          || (isVerifiedPartner() && data.type == 'task'
+            && data.taskId is string
+            && exists(/databases/$(database)/documents/tasks/$(data.taskId))
+            && get(/databases/$(database)/documents/tasks/$(data.taskId)).data.partnerUid == request.auth.uid));
+    }
+    function isAssignedTaskConversation(data) {
+      return isVerifiedPartner() && data.type == 'task'
+        && data.taskId is string
+        && exists(/databases/$(database)/documents/tasks/$(data.taskId))
+        && get(/databases/$(database)/documents/tasks/$(data.taskId)).data.partnerUid == request.auth.uid;
+    }
+    function canUseConversation(data) {
+      return signedIn() && request.auth.uid in data.participantIds
+        && ((isCustomer() && data.customerUid == request.auth.uid)
+          || isAssignedTaskConversation(data));
+    }
+    function validTextMessage(data) {
+      return data.keys().hasAll(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.keys().hasOnly(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.senderUid == request.auth.uid
+        && data.type == 'text'
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 2000
+        && data.createdAt == request.time
+        && data.readBy is list
+        && data.readBy.size() == 0;
+    }
+    function validAdminMessage(data) {
+      return data.keys().hasAll(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.keys().hasOnly(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.senderUid == request.auth.uid
+        && data.type in ['text', 'system']
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 2000
+        && data.createdAt == request.time
+        && data.readBy is list
+        && data.readBy.size() == 0;
+    }
     function validCustomerProfile(uid) {
       return request.resource.data.keys().hasAll(['role','displayName','email','phone','accountStatus','createdAt','updatedAt','partnerType','verificationStatus','operatingDistrict','vehicleSummary'])
         && request.resource.data.keys().hasOnly(['role','displayName','email','phone','accountStatus','createdAt','updatedAt','partnerType','verificationStatus','operatingDistrict','vehicleSummary'])
@@ -19,6 +95,7 @@ service cloud.firestore {
         && request.resource.data.partnerType == null && request.resource.data.verificationStatus == null
         && request.resource.data.operatingDistrict == null && request.resource.data.vehicleSummary == null;
     }
+
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create: if signedIn() && request.auth.uid == uid && validCustomerProfile(uid);
@@ -52,22 +129,42 @@ service cloud.firestore {
         && request.resource.data.assignment == resource.data.assignment);
     }
     match /conversations/{conversationId} {
-      allow read: if isAdmin() || isConversationParticipant();
-      allow create: if signedIn() && isCustomer() && request.resource.data.type == 'support'
-        && request.resource.data.participantIds.size() >= 1
-        && request.auth.uid in request.resource.data.participantIds
-        && request.resource.data.status == 'open';
-      allow update, delete: if isAdmin();
+      // Only a participant or an admin can read a conversation. Customers and
+      // verified partners cannot modify/delete it or alter its participants.
+      allow read: if isAdmin() || canReadConversation(resource.data);
+      // Customers may start only a self-only support thread. Order/task threads
+      // require trusted admin/backend creation; no participant may invite others.
+      allow create: if isAdmin()
+        ? validConversation(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+        : isCustomer()
+          && validConversation(request.resource.data)
+          && request.resource.data.type == 'support'
+          && request.resource.data.status == 'open'
+          && request.resource.data.customerUid == request.auth.uid
+          && request.resource.data.participantIds.size() == 1
+          && request.resource.data.participantIds[0] == request.auth.uid
+          && !('partnerUid' in request.resource.data)
+          && !('orderId' in request.resource.data)
+          && !('taskId' in request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.lastMessageAt == null;
+      allow update, delete: if isAdmin() && validConversation(request.resource.data);
+
       match /messages/{messageId} {
-        function parentConversation() { return get(/databases/$(database)/documents/conversations/$(conversationId)).data; }
-        allow read: if signedIn() && (request.auth.uid in parentConversation().participantIds || isAdmin());
-        allow create: if signedIn() && request.auth.uid in parentConversation().participantIds
-          && request.resource.data.senderUid == request.auth.uid
-          && request.resource.data.senderRole in ['customer','partner','admin']
-          && request.resource.data.type == 'text'
-          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000;
-        allow update: if signedIn() && request.auth.uid == resource.data.senderUid
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readBy','editedAt','text']);
+        function parentConversation() {
+          return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+        }
+        allow read: if isAdmin() || canReadConversation(parentConversation());
+        // Client messages are text-only, immutable after creation, and attributed
+        // to auth.uid. senderRole is intentionally neither accepted nor trusted.
+        allow create: if (isAdmin() && validAdminMessage(request.resource.data))
+          || (canUseConversation(parentConversation())
+            && parentConversation().status == 'open'
+            && validTextMessage(request.resource.data));
+        allow update: if isAdmin();
         allow delete: if isAdmin();
       }
     }
