@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CustomerOrderPreview from "../CustomerOrderPreview.jsx";
+import AppFooter from "./AppFooter.jsx";
 import "../styles/role-apps.css";
 
 const NAV = [
@@ -117,6 +118,7 @@ export default function CustomerApp({ user, profile, onLogout }) {
         )}
       </main>
       <RoleNav mobile items={NAV} active={active} onSelect={setActive} />
+      <AppFooter />
     </div>
   );
 }

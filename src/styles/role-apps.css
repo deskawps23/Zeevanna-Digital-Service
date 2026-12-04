@@ -220,8 +220,7 @@
 }
 
 .zv-public-header,
-.zv-public-main,
-.zv-public-footer {
+.zv-public-main {
   width: min(1120px, 100%);
   margin-inline: auto;
 }
@@ -285,7 +284,10 @@
 .zv-partner-invite { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; padding: 22px; border: 1px solid #e6c3cf; border-radius: 22px; background: #fff0f5; }
 .zv-partner-invite h2 { margin: 6px 0; color: #64172f; }
 .zv-partner-invite p { color: #765d67; }
-.zv-public-footer { padding: 24px clamp(16px, 4vw, 42px); border-top: 1px solid #f0dfe4; color: #806873; font-size: 12px; text-align: center; }
+.zv-app-footer { width: min(1120px, 100%); margin: 18px auto 0; padding: 24px clamp(16px, 4vw, 42px) 28px; border-top: 1px solid rgba(128, 0, 32, .12); color: #806873; font-size: 11px; line-height: 1.7; text-align: center; }
+.zv-app-footer-attribution { margin-top: 4px; color: #9b7e88; font-size: 10px; letter-spacing: .02em; }
+.zv-role-app .zv-app-footer { margin-top: 24px; }
+.zv-safe-screen .zv-app-footer { margin-top: auto; }
 
 .zv-button {
   display: inline-flex;
@@ -358,7 +360,8 @@
 .zv-profile > div:last-child { display: grid; min-width: 0; gap: 4px; }
 .zv-profile strong { color: #64172f; }
 .zv-profile span { color: #765d67; font-size: 13px; overflow-wrap: anywhere; }
-.zv-safe-screen { display: grid; min-height: 100svh; place-items: center; padding: 20px; background: #faf7f5; }
+.zv-safe-screen { display: flex; min-height: 100svh; flex-direction: column; padding: 20px; background: #faf7f5; }
+.zv-safe-screen > main { display: flex; width: 100%; flex: 1 0 auto; align-items: center; justify-content: center; }
 .zv-safe-screen .zv-panel { width: min(100%, 560px); }
 .zv-auth-loading { display: grid; min-height: 100svh; place-items: center; padding: 20px; color: #64172f; background: #faf7f5; }
 

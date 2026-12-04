@@ -13,4 +13,5 @@ const firebaseConfig = {
 const firebaseApp = firebaseConfig.apiKey ? (getApps().find((app) => app.name === "zeevanna-customer-auth") || initializeApp(firebaseConfig, "zeevanna-customer-auth")) : null;
 export const auth = firebaseApp ? getAuth(firebaseApp) : null;
 export const db = firebaseApp ? getFirestore(firebaseApp) : null;
-export { createUserWithEmailAndPassword, onAuthStateChanged, setPersistence, signInWithEmailAndPassword, signOut, updateProfile, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+export { createUserWithEmailAndPassword,
+  getIdTokenResult, onAuthStateChanged, setPersistence, signInWithEmailAndPassword, signOut, updateProfile, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";

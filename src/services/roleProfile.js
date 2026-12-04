@@ -1,5 +1,5 @@
 import { doc, getDoc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { db } from "../firebaseAuth.js";
+import { db, getIdTokenResult } from "../firebaseAuth.js";
 
 // Must only be enabled after restrictive Firestore Rules for user role documents
 // have been deployed and reviewed. Default is fail-closed.
@@ -7,6 +7,19 @@ const ROLE_BACKEND_VERIFIED = import.meta.env.VITE_ROLE_BACKEND_VERIFIED === "tr
 
 export async function resolveUserRole(user) {
   if (!user?.uid) return { state: "unavailable", reason: "Sesi Firebase tidak valid." };
+
+  const tokenResult = await getIdTokenResult(user);
+  if (tokenResult?.claims?.role === "admin") {
+    return {
+      state: "ready",
+      role: "admin",
+      profile: {
+        role: "admin",
+        accountStatus: "active",
+        authority: "firebase-claim",
+      },
+    };
+  }
   if (!ROLE_BACKEND_VERIFIED || !db) return { state: "unavailable", reason: "Backend profil role belum diverifikasi. Aplikasi personal tetap terkunci." };
   try {
     const snapshot = await getDoc(doc(db, "users", user.uid));

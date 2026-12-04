@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { EmptyCard, Profile, RoleHeader, RoleNav } from "./CustomerApp.jsx";
+import AppFooter from "./AppFooter.jsx";
 import "../styles/role-apps.css";
 
 const NAV = [
@@ -31,6 +32,7 @@ export function PartnerPendingScreen({ profile, onLogout }) {
           <button className="zv-button danger" type="button" onClick={onLogout}>Keluar</button>
         </section>
       </main>
+      <AppFooter />
     </div>
   );
 }
@@ -81,6 +83,7 @@ export default function PartnerApp({ user, profile, onLogout }) {
         )}
       </main>
       <RoleNav mobile items={NAV} active={active} onSelect={setActive} />
+      <AppFooter />
     </div>
   );
 }
