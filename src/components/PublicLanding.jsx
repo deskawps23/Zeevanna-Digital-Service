@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence, auth } from "../firebaseAuth.js";
 import { submitCustomerProfile } from "../services/roleProfile.js";
 import "../styles/role-apps.css";
@@ -15,6 +15,18 @@ export default function PublicLanding({ onAuthenticated }) {
   const [error, setError] = useState("");
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", confirm: "", district: "", partnerType: "jek", vehicleType: "", vehicleBrand: "", plateNumber: "", notes: "", consent: false });
   const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value }));
+
+  useEffect(() => {
+    if (!dialog) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const previousTouchAction = document.body.style.touchAction;
+    document.body.style.overflow = "hidden";
+    document.body.style.touchAction = "none";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.touchAction = previousTouchAction;
+    };
+  }, [dialog]);
 
   const submit = async (event) => {
     event.preventDefault();
@@ -51,7 +63,7 @@ export default function PublicLanding({ onAuthenticated }) {
   return <div className="zv-public">
     <header className="zv-public-header"><a className="zv-public-brand" href="#home"><img src="/images/logo-zv-zeevanna.svg" alt="" /><span><b>Zeevanna</b><small>Digital & Service • Pandeglang</small></span></a><div className="zv-public-actions"><button className="zv-button light" onClick={() => { setDialog("login"); setError(""); }}>Masuk</button><button className="zv-button" onClick={() => { setDialog("customer-register"); setError(""); }}>Daftar Pelanggan</button></div></header>
     <main className="zv-public-main" id="home">
-      <section className="zv-public-hero"><span className="zv-kicker">PILOT ZONA 1 • KABUPATEN PANDEGLANG</span><div className="zv-marquee-wrap" aria-label="Zeevanna Digital & Service"><div className="zv-marquee-track"><span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span><span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span></div></div><h1>Layanan lokal, terasa lebih dekat.</h1><p>Jelajahi layanan Zeevanna di Kabupaten Pandeglang. Jasa Setrika menjadi fokus layanan aktif di Pilot Zona 1.</p><div className="zv-public-actions"><button className="zv-button" onClick={() => { setDialog("customer-register"); setError(""); }}>Daftar Pelanggan</button><button className="zv-button outline" onClick={() => { setDialog("partner-application"); setError(""); }}>Daftar Mitra</button></div></section>
+      <section className="zv-public-hero"><span className="zv-kicker">PILOT ZONA 1 • KABUPATEN PANDEGLANG</span><div className="zv-hero-badge" aria-label="Zeevanna Digital & Service">✦ Zeevanna Digital &amp; Service</div><h1>Layanan lokal, terasa lebih dekat.</h1><p>Jelajahi layanan Zeevanna di Kabupaten Pandeglang. Jasa Setrika menjadi fokus layanan aktif di Pilot Zona 1.</p><div className="zv-public-actions"><button className="zv-button" onClick={() => { setDialog("customer-register"); setError(""); }}>Daftar Pelanggan</button><button className="zv-button outline" onClick={() => { setDialog("partner-application"); setError(""); }}>Daftar Mitra</button></div></section>
       <section className="zv-public-services"><div className="zv-section-heading"><span className="zv-kicker">KATALOG LAYANAN</span><h2>Layanan & informasi</h2><p>Status layanan ditampilkan sesuai kesiapan operasionalnya.</p></div><div className="zv-service-grid">{SERVICES.map((service) => <article className="zv-service-card" key={service.title}><span className={`zv-service-status ${service.active ? "active" : "preview"}`}>{service.status}</span><h3>{service.title}</h3><p>{service.description}</p><strong>{service.price}</strong>{service.active && <button className="zv-button light" onClick={() => { setDialog("login"); setError("Masuk untuk membuka area pelanggan dan mengisi form layanan."); }}>Masuk untuk memesan</button>}</article>)}</div></section>
       <section className="zv-partner-invite"><div><span className="zv-kicker">KEMITRAAN ZEEVANNA</span><h2>Ingin bergabung sebagai mitra?</h2><p>Ajukan minat kemitraan. Akses operasional hanya diberikan setelah verifikasi.</p></div><button className="zv-button outline" onClick={() => { setDialog("partner-application"); setError(""); }}>Daftar Mitra</button></section>
     </main>
