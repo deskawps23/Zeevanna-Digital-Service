@@ -8,3 +8,5 @@ dist/
 !.env.example
 
 Code Key.txt
+
+node_modules/
