@@ -1,3 +1,4 @@
+import { db } from "../firebaseAuth";
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 
 export function buildDefaultProfile(user, overrides = {}) {
@@ -83,4 +84,35 @@ export async function ensureUserProfile(db, user, overrides = {}) {
       profile: null,
     };
   }
+}
+export async function submitCustomerProfile(user, overrides = {}) {
+  const merged = {
+    role: "customer",
+    accountStatus: "active",
+    ...overrides,
+  };
+  return ensureUserProfile(db, user, merged);
+}
+export async function resolveUserRole(dbOrProfile, maybeUser, overrides = {}) {
+  if (dbOrProfile && typeof dbOrProfile === "object" && !maybeUser && ("role" in dbOrProfile || "profile" in dbOrProfile)) {
+    const rawProfile = dbOrProfile.profile ?? dbOrProfile;
+    const rawRole = String(rawProfile?.role || "customer").trim().toLowerCase();
+    return rawRole || "customer";
+  }
+
+  const merged = {
+    role: "customer",
+    accountStatus: "active",
+    ...overrides,
+  };
+
+  const result = await ensureUserProfile(dbOrProfile, maybeUser, merged);
+  if (result && typeof result === "object") {
+    const resolvedRole = String(result.profile?.role || result.role || "customer").trim().toLowerCase() || "customer";
+    return {
+      ...result,
+      role: resolvedRole,
+    };
+  }
+  return "customer";
 }
