@@ -43,12 +43,15 @@ jobs:
         run: npm run build
 
       - name: Deploy Firestore Rules
-        uses: w9j341/firebase-action@master
-        with:
-          args: deploy --only firestore:rules --project deskawps-70537
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           GCP_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DESKAWPS_70537 }}
+        run: |
+          if [ -n "$GCP_SA_KEY" ]; then
+            echo "$GCP_SA_KEY" > /tmp/sa-key.json
+            export GOOGLE_APPLICATION_CREDENTIALS="/tmp/sa-key.json"
+          fi
+          npx --yes firebase-tools@latest deploy --only firestore:rules --project deskawps-70537
 
       - name: Deploy ke Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
