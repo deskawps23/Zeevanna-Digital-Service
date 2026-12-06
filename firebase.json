@@ -11,7 +11,7 @@
     }
   ],
   "firestore": {
-    "rules": "firestore.rules",
+    "rules": "firestore.asas.unified.rules",
     "port": 8080
   },
   "emulators": {

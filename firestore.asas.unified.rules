@@ -10,8 +10,7 @@ service cloud.firestore {
     function isSuperAdmin() {
       return signedIn()
         && (
-          request.auth.token.admin == true
-          || request.auth.token.role == "admin"
+          request.auth.token.role == 'admin'
           || (
             exists(/databases/$(database)/documents/hubAdmins/$(request.auth.uid))
             && get(/databases/$(database)/documents/hubAdmins/$(request.auth.uid)).data.active == true
@@ -20,11 +19,57 @@ service cloud.firestore {
         );
     }
 
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function profileExists(uid) {
+      return exists(userPath(uid));
+    }
+
+    function profile(uid) {
+      return get(userPath(uid)).data;
+    }
+
+    function isCustomer() {
+      return signedIn() && profileExists(request.auth.uid)
+        && profile(request.auth.uid).role == 'customer'
+        && profile(request.auth.uid).accountStatus == 'active';
+    }
+
+    function isVerifiedPartner() {
+      return signedIn() && profileExists(request.auth.uid)
+        && profile(request.auth.uid).role == 'partner'
+        && profile(request.auth.uid).verificationStatus == 'verified'
+        && profile(request.auth.uid).accountStatus == 'active';
+    }
+
+    function validCustomerProfile(uid) {
+      return request.resource.data.keys().hasAll(['role','displayName','email','phone','accountStatus','createdAt','updatedAt','partnerType','verificationStatus','operatingDistrict','vehicleSummary'])
+        && request.resource.data.keys().hasOnly(['role','displayName','email','phone','accountStatus','createdAt','updatedAt','partnerType','verificationStatus','operatingDistrict','vehicleSummary'])
+        && request.resource.data.role == 'customer' && request.resource.data.accountStatus == 'active'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.partnerType == null && request.resource.data.verificationStatus == null
+        && request.resource.data.operatingDistrict == null && request.resource.data.vehicleSummary == null;
+    }
+
     match /users/{userId} {
       allow read: if signedIn()
         && (request.auth.uid == userId || isSuperAdmin());
 
-      allow write: if false;
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && validCustomerProfile(userId);
+
+      allow update: if isSuperAdmin()
+        || (signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','phone','updatedAt'])
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.accountStatus == resource.data.accountStatus
+          && request.resource.data.email == resource.data.email);
+
+      allow delete: if isSuperAdmin();
     }
 
     match /hubAdmins/{userId} {
@@ -32,6 +77,136 @@ service cloud.firestore {
         || (signedIn() && request.auth.uid == userId);
 
       allow write: if false;
+    }
+
+    match /auditLogs/{auditId} {
+      allow read: if isSuperAdmin();
+      allow create: if isSuperAdmin();
+      allow update, delete: if false;
+    }
+
+    match /leadershipProfiles/{userId} {
+      allow read: if isSuperAdmin()
+        || (signedIn() && request.auth.uid == userId);
+
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.status in ['draft', 'pending'];
+
+      allow update: if isSuperAdmin()
+        || (
+          signedIn()
+          && request.auth.uid == userId
+          && resource.data.status in ['draft', 'pending']
+          && request.resource.data.status in ['draft', 'pending']
+        );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    match /publicLeadership/{profileId} {
+      allow read: if isSuperAdmin();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /serviceOrders/{orderId} {
+      function isOrderOwner() {
+        return request.auth != null
+          && resource.data.ownerUid == request.auth.uid;
+      }
+
+      function isLaundryOrderCreate() {
+        let data = request.resource.data;
+        let pickup = data.pickup;
+
+        return request.auth != null
+
+          && data.keys().hasAll([
+            "ownerUid",
+            "serviceCategory",
+            "serviceType",
+            "orderMode",
+            "engagementType",
+            "fulfillmentMode",
+            "marketArea",
+            "serviceZone",
+            "pickup",
+            "customerNotes",
+            "status",
+            "createdAt",
+            "updatedAt"
+          ])
+
+          && data.keys().hasOnly([
+            "ownerUid",
+            "serviceCategory",
+            "serviceType",
+            "orderMode",
+            "engagementType",
+            "fulfillmentMode",
+            "marketArea",
+            "serviceZone",
+            "pickup",
+            "customerNotes",
+            "status",
+            "createdAt",
+            "updatedAt"
+          ])
+
+          && data.ownerUid == request.auth.uid
+          && data.serviceCategory == "LAUNDRY_GARMENT_CARE"
+          && data.marketArea == "PANDEGLANG"
+          && data.serviceZone == "ZONE_1"
+
+          && data.serviceType == "IRONING"
+
+          && data.orderMode == "ONE_TIME"
+          && data.engagementType == "SAS_NON_CONTRACT"
+          && data.fulfillmentMode == "PICKUP_DELIVERY"
+          && data.status == "REQUESTED"
+
+          && data.createdAt == request.time
+          && data.updatedAt == request.time
+
+          && data.customerNotes is string
+          && data.customerNotes.size() <= 1000
+
+          && pickup is map
+
+          && pickup.keys().hasAll([
+            "address",
+            "requestedAt"
+          ])
+
+          && pickup.keys().hasOnly([
+            "address",
+            "requestedAt",
+            "latitude",
+            "longitude"
+          ])
+
+          && pickup.address is string
+          && pickup.address.size() >= 5
+          && pickup.address.size() <= 500
+
+          && pickup.requestedAt is timestamp
+
+          && (
+            !("latitude" in pickup)
+            || pickup.latitude is number
+          )
+
+          && (
+            !("longitude" in pickup)
+            || pickup.longitude is number
+          );
+      }
+
+      allow create: if isLaundryOrderCreate();
+
+      allow get, list: if isOrderOwner() || isSuperAdmin();
+
+      allow update, delete: if false;
     }
 
     match /{document=**} {
