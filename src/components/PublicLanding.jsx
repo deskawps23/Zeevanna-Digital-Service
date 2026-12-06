@@ -57,7 +57,7 @@ export default function PublicLanding({ onAuthenticated }) {
       }
       setDialog("");
     } catch (authError) {
-      setError(authError.code === "auth/email-already-in-use" ? "Email telah digunakan. Silakan masuk." : authError.code === "auth/invalid-credential" ? "Email atau password tidak sesuai." : "Proses belum berhasil. Periksa input dan koneksi Firebase.");
+      setError(authError.code === "auth/email-already-in-use" ? "Email telah digunakan. Silakan masuk." : authError.code === "auth/invalid-credential" ? "Email atau password tidak sesuai." : `Proses belum berhasil (${authError.code || "unknown"}). Periksa input dan koneksi Firebase.`);
     } finally { setBusy(false); }
   };
 
