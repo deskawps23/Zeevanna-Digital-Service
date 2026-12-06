@@ -37,5 +37,12 @@ export default function RoleRouter() {
 if (profileState.role === "customer") return <CustomerApp user={user} profile={profileState.profile} onLogout={logout} />;
  if (profileState.role === "partner") return profileState.profile.verificationStatus === "verified" ? <PartnerApp user={user} profile={profileState.profile} onLogout={logout} /> : <PartnerPendingScreen profile={profileState.profile} onLogout={logout} />;
  if (profileState.role === "admin") return <AdminApp user={user} profile={profileState.profile} onLogout={logout} />;
- return <SafeRoleScreen title="Akses belum tersedia" message="Role akun ini tidak memiliki aplikasi pelanggan atau mitra pada Phase 1." onLogout={logout} />;
+ const defaultCustomer = {
+    ...(profileState.profile || {}),
+    uid: user?.uid || profileState.profile?.uid || "",
+    email: user?.email || profileState.profile?.email || "",
+    role: "customer",
+    accountStatus: "active"
+  };
+  return <CustomerApp user={user} profile={defaultCustomer} logout={logout} onRefreshProfile={refreshProfile} />;
 }
