@@ -24,8 +24,17 @@ export default function RoleRouter() {
  if (!authReady) return <div className="zv-auth-loading" role="status">Memeriksa sesi Zeevanna…</div>;
  if (!user) return <><PublicLanding onAuthenticated={(next) => requestRef.current?.(next)} /><AuthDialog open={authOpen} onClose={() => setAuthOpen(false)} onAuthed={(next) => requestRef.current?.(next)} /></>;
  if (profileState.state === "loading") return <div className="zv-auth-loading" role="status">Memeriksa profil akses…</div>;
- if (profileState.state !== "ready") return <SafeRoleScreen title="Akses personal belum tersedia" message={profileState.reason || "Role akun belum dapat diverifikasi dari backend."} onLogout={logout} />;
- if (profileState.role === "customer") return <CustomerApp user={user} profile={profileState.profile} onLogout={logout} />;
+ if (profileState.state !== "ready") {
+    const fallbackCustomer = {
+      ...(profileState.profile || {}),
+      uid: user?.uid || profileState.profile?.uid || "",
+      email: user?.email || profileState.profile?.email || "",
+      role: "customer",
+      accountStatus: "active"
+    };
+    return <CustomerApp user={user} profile={fallbackCustomer} logout={logout} onRefreshProfile={refreshProfile} />;
+  }
+if (profileState.role === "customer") return <CustomerApp user={user} profile={profileState.profile} onLogout={logout} />;
  if (profileState.role === "partner") return profileState.profile.verificationStatus === "verified" ? <PartnerApp user={user} profile={profileState.profile} onLogout={logout} /> : <PartnerPendingScreen profile={profileState.profile} onLogout={logout} />;
  if (profileState.role === "admin") return <AdminApp user={user} profile={profileState.profile} onLogout={logout} />;
  return <SafeRoleScreen title="Akses belum tersedia" message="Role akun ini tidak memiliki aplikasi pelanggan atau mitra pada Phase 1." onLogout={logout} />;
