@@ -1,9 +1,8 @@
 export default function AppFooter() {
   return (
     <footer className="zv-app-footer">
-      <div>Zeevanna Digital &amp; Service + ASAS, Inc.</div>
-      <div>ASAS Group Global World + WebApp ASAS</div>
-      <div className="zv-app-footer-attribution">created design &amp; development by deskawps</div>
+      <div>Zeevanna digital & service - ASAS, inc. - ASAS group global world</div>
+      <div className="zv-app-footer-attribution">created design & development by deskawps</div>
     </footer>
   );
 }
