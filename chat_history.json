@@ -1,0 +1,98 @@
+[
+  {
+    "role": "user",
+    "text": "export GEMINI_API_KEY=\"API_KEY_ANDA\""
+  },
+  {
+    "role": "model",
+    "text": "[Mode lokal - API key belum diset] Pesan: export GEMINI_API_KEY=\"API_KEY_ANDA\""
+  },
+  {
+    "role": "user",
+    "text": "python3 chat.py"
+  },
+  {
+    "role": "model",
+    "text": "[Mode lokal - API key belum diset] Pesan: python3 chat.py"
+  },
+  {
+    "role": "user",
+    "text": "grep -rn -n -C 8 \"Akses personal belum tersedia\" src/"
+  },
+  {
+    "role": "model",
+    "text": "[Mode lokal - API key belum diset] Pesan: grep -rn -n -C 8 \"Akses personal belum tersedia\" src/"
+  },
+  {
+    "role": "user",
+    "text": "export GEMINI_API_KEY=\"API_KEY_ANDA\""
+  },
+  {
+    "role": "model",
+    "text": "[Mode lokal - API key belum diset] Pesan: export GEMINI_API_KEY=\"API_KEY_ANDA\""
+  },
+  {
+    "role": "user",
+    "text": "python3 chat.py"
+  },
+  {
+    "role": "model",
+    "text": "[Mode lokal - API key belum diset] Pesan: python3 chat.py"
+  },
+  {
+    "role": "user",
+    "text": "grep -rn -n -C 8 \"Akses personal belum tersedia\" src/"
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "role": "user",
+    "text": "export GEMINI_API_KEY=\"AIzaSy...API_KEY_ASLI_ANDA\""
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "role": "user",
+    "text": "python3 chat.py"
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "role": "user",
+    "text": "export GEMINI_API_KEY=\"AIzaSy...API_KEY_ASLI_ANDA\""
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "role": "user",
+    "text": "python3 chat.py"
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "role": "user",
+    "text": "GEMINI_API_KEY=\"AIzaSy...API_KEY_ASLI_ANDA\" python3 chat.py"
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  },
+  {
+    "role": "user",
+    "text": "\u0018"
+  },
+  {
+    "role": "model",
+    "text": "[HTTP 400] {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\": \"INVALID_ARGUMENT\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n        \"reason\": \"API_KEY_INVALID\",\n        \"domain\": \"googleapis.com\",\n        \"metadata\": {\n          \"service\": \"generativelanguage.googleapis.com\"\n        }\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.LocalizedMessage\",\n        \"locale\": \"en-US\",\n        \"message\": \"API key not valid. Please pass a valid API key.\"\n      }\n    ]\n  }\n}\n"
+  }
+]
