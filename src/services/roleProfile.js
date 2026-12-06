@@ -13,18 +13,17 @@ export function buildDefaultProfile(user, overrides = {}) {
   const phone = String(overrides.phone ?? user?.phoneNumber ?? "").trim();
 
   return {
-    uid: user.uid,
-    email,
-    displayName,
-    phone,
     role: "customer",
+    displayName,
+    email,
+    phone,
     accountStatus: "active",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
     partnerType: null,
     verificationStatus: null,
     operatingDistrict: null,
     vehicleSummary: null,
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
   };
 }
 
@@ -94,25 +93,53 @@ export async function submitCustomerProfile(user, overrides = {}) {
   return ensureUserProfile(db, user, merged);
 }
 export async function resolveUserRole(dbOrProfile, maybeUser, overrides = {}) {
-  if (dbOrProfile && typeof dbOrProfile === "object" && !maybeUser && ("role" in dbOrProfile || "profile" in dbOrProfile)) {
-    const rawProfile = dbOrProfile.profile ?? dbOrProfile;
-    const rawRole = String(rawProfile?.role || "customer").trim().toLowerCase();
-    return rawRole || "customer";
-  }
-
   const merged = {
     role: "customer",
     accountStatus: "active",
     ...overrides,
   };
 
-  const result = await ensureUserProfile(dbOrProfile, maybeUser, merged);
+  let result;
+  if (dbOrProfile && typeof dbOrProfile === "object" && !maybeUser) {
+    if ("uid" in dbOrProfile) {
+      result = await ensureUserProfile(db, dbOrProfile, merged);
+    } else if ("role" in dbOrProfile || "profile" in dbOrProfile) {
+      const rawProfile = dbOrProfile.profile ?? dbOrProfile;
+      const rawRole = String(rawProfile?.role || "customer").trim().toLowerCase() || "customer";
+      return {
+        ok: true,
+        state: "ready",
+        role: rawRole,
+        profile: {
+          ...rawProfile,
+          role: rawRole,
+          accountStatus: rawProfile?.accountStatus || "active",
+        },
+      };
+    }
+  } else {
+    result = await ensureUserProfile(dbOrProfile || db, maybeUser, merged);
+  }
+
   if (result && typeof result === "object") {
     const resolvedRole = String(result.profile?.role || result.role || "customer").trim().toLowerCase() || "customer";
     return {
       ...result,
       role: resolvedRole,
+      profile: result.profile
+        ? {
+            ...result.profile,
+            role: resolvedRole,
+            accountStatus: result.profile.accountStatus || "active",
+          }
+        : null,
     };
   }
-  return "customer";
+
+  return {
+    ok: false,
+    state: "unavailable",
+    role: "customer",
+    profile: null,
+  };
 }
