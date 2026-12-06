@@ -1,13 +1,23 @@
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 
 export function buildDefaultProfile(user, overrides = {}) {
+  const rawName =
+    overrides.displayName ??
+    user?.displayName ??
+    (user?.email ? user.email.split("@")[0] : "") ??
+    "Pelanggan Zeevanna";
+  const displayName = String(rawName).trim() || "Pelanggan Zeevanna";
+
+  const email = String(user?.email || overrides.email || "").trim();
+  const phone = String(overrides.phone ?? user?.phoneNumber ?? "").trim();
+
   return {
     uid: user.uid,
+    email,
+    displayName,
+    phone,
     role: "customer",
     accountStatus: "active",
-    displayName: overrides.displayName ?? user.displayName ?? "",
-    email: user.email ?? "",
-    phone: overrides.phone ?? "",
     partnerType: null,
     verificationStatus: null,
     operatingDistrict: null,
@@ -18,11 +28,12 @@ export function buildDefaultProfile(user, overrides = {}) {
 }
 
 export async function ensureUserProfile(db, user, overrides = {}) {
-  if (!user?.uid) {
+  if (!db || !user?.uid) {
     return {
       ok: false,
       state: "unavailable",
-      reason: "Sesi pengguna tidak valid.",
+      reason: "Sesi autentikasi atau koneksi Firestore belum siap.",
+      profile: null,
     };
   }
 
@@ -45,6 +56,7 @@ export async function ensureUserProfile(db, user, overrides = {}) {
         ok: false,
         state: "unavailable",
         reason: "Profil akun belum tersedia di Firestore.",
+        profile: null,
       };
     }
 
@@ -68,6 +80,7 @@ export async function ensureUserProfile(db, user, overrides = {}) {
           ? "Akses tulis profil ditolak oleh aturan Firestore (validCustomerProfile)."
           : "Profil akun belum tersedia di Firestore.",
       error: err,
+      profile: null,
     };
   }
 }

@@ -35,7 +35,20 @@ jobs:
         env:
           VITE_ZEEVANNA_ENDPOINT: ${{ secrets.VITE_ZEEVANNA_ENDPOINT }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
         run: npm run build
+
+      - name: Deploy Firestore Rules
+        uses: w9j341/firebase-action@master
+        with:
+          args: deploy --only firestore:rules --project deskawps-70537
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          GCP_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DESKAWPS_70537 }}
 
       - name: Deploy ke Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
