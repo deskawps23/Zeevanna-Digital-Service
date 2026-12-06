@@ -43,6 +43,7 @@ jobs:
         run: npm run build
 
       - name: Deploy Firestore Rules
+        continue-on-error: true
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
           GCP_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DESKAWPS_70537 }}
@@ -52,6 +53,9 @@ jobs:
             export GOOGLE_APPLICATION_CREDENTIALS="/tmp/sa-key.json"
           fi
           npx --yes firebase-tools@latest deploy --only firestore:rules --project deskawps-70537
+          EXIT_CODE=$?
+          rm -f /tmp/sa-key.json
+          exit $EXIT_CODE
 
       - name: Deploy ke Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
