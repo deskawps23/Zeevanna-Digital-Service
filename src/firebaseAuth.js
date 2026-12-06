@@ -9,7 +9,7 @@ const firebaseConfig = {
   authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || "deskawps-70537.firebaseapp.com",
   projectId: env.VITE_FIREBASE_PROJECT_ID || "deskawps-70537",
   storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET || "deskawps-70537.firebasestorage.app",
-  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || "GANTI_SENDER_ID_ASLI",,
+  messagingSenderId: env.VITE_FIREBASE_MESSAGING_SENDER_ID || "GANTI_SENDER_ID_ASLI",
   appId: env.VITE_FIREBASE_APP_ID || "GANTI_APP_ID_ASLI",
 };
 
