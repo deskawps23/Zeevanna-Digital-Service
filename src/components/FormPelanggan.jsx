@@ -1,7 +1,7 @@
 import UploadFotoHasil from "./UploadFotoHasil";
 import { kirimFormPelangganZeevanna } from "../config/kirimSpreadsheetZeevanna";
 import { useEffect, useState } from "react";
-import { SAFETY_KIT_ZONA_1, hitungEstimasiZona1 } from "../config/operasionalFormUi";
+import { SAFETY_KIT_ZONA_1, hitungEstimasiOperasional } from "../config/operasionalFormUi";
 import { susunPayloadPratinjau } from "../config/strukturPeran";
 
 const CHIP_KEBUTUHAN = [
@@ -233,7 +233,7 @@ export default function FormPelanggan({
           Perbarui Pratinjau Kebutuhan
         </button>
         {sedangMemproses && <div aria-live="polite" className="zv-shimmer-muat mt-2 rounded-xl px-3 py-2 text-xs">Memperbarui pratinjau...</div>}
-        <div className="zv-kartu-mewah mt-3 rounded-xl p-3 text-xs space-y-1"><div><strong>Estimasi Zona 1:</strong> {hitungEstimasiZona1({ jarakKm }).patokan} • {jarakKm} km (~{hitungEstimasiZona1({ jarakKm }).estimasiMenit} mnt)</div><div>Safety Kit: {SAFETY_KIT_ZONA_1.join(" • ")}</div></div>
+        <div className="zv-kartu-mewah mt-3 rounded-xl p-3 text-xs space-y-1"><div><strong>Estimasi Zona 1:</strong> {hitungEstimasiOperasional({ kecamatan: typeof kecamatan !== 'undefined' ? kecamatan : 'pandeglang', layanan: typeof layanan !== 'undefined' ? layanan : 'setrika', jarakJemputKm: 1.5, jarakAntarKm: jarakKm }).titikKoordinat.label + ' (' + hitungEstimasiOperasional({ kecamatan: typeof kecamatan !== 'undefined' ? kecamatan : 'pandeglang', layanan: typeof layanan !== 'undefined' ? layanan : 'setrika', jarakJemputKm: 1.5, jarakAntarKm: jarakKm }).titikKoordinat.lat + ', ' + hitungEstimasiOperasional({ kecamatan: typeof kecamatan !== 'undefined' ? kecamatan : 'pandeglang', layanan: typeof layanan !== 'undefined' ? layanan : 'setrika', jarakJemputKm: 1.5, jarakAntarKm: jarakKm }).titikKoordinat.lng + ')'} • {jarakKm} km (~{hitungEstimasiOperasional({ kecamatan: typeof kecamatan !== 'undefined' ? kecamatan : 'pandeglang', layanan: typeof layanan !== 'undefined' ? layanan : 'setrika', jarakJemputKm: 1.5, jarakAntarKm: jarakKm }).estimasiMenit} mnt)</div><div>Safety Kit: {SAFETY_KIT_ZONA_1.join(" • ")}</div></div>
       
       <UploadFotoHasil label="Upload Foto Pakaian / Hasil Layanan (Opsional)" onChangeFoto={setFotoHasil} />
     </form>
