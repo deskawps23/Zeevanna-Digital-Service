@@ -1,29 +1,62 @@
-export default function AppFooter({ onOpenAsas }) {
-  const asasGroupGlobalUrl = "https://deskawps23.github.io/asas-group/";
+import React from "react";
+
+export default function AppFooter({
+  onOpenZeevannaAdmin,
+  onOpenAsasPortal,
+}) {
+  const handleZeevannaClick = (e) => {
+    e.preventDefault();
+    if (typeof onOpenZeevannaAdmin === "function") {
+      onOpenZeevannaAdmin();
+    }
+  };
 
   const handleAsasClick = (e) => {
-    if (typeof onOpenAsas === "function") {
-      e.preventDefault();
-      onOpenAsas();
+    e.preventDefault();
+    if (typeof onOpenAsasPortal === "function") {
+      onOpenAsasPortal();
     }
   };
 
   return (
     <footer className="zv-site-footer" aria-label="Footer Zeevanna dan ASAS, Inc.">
       <p className="zv-footer-brand">
-        <a
-          href={asasGroupGlobalUrl}
-          className="zv-footer-link"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={handleAsasClick}
+        <button
+          type="button"
+          className="zv-footer-action"
+          onClick={handleZeevannaClick}
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            color: "inherit",
+            font: "inherit",
+            cursor: "pointer",
+            textDecoration: "underline",
+          }}
         >
-          zeevanna digital &amp; service - ASAS, Inc. ASAS group global world
-        </a>
+          Zeevanna digital &amp; service
+        </button>
+        {" - "}
+        <button
+          type="button"
+          className="zv-footer-action"
+          onClick={handleAsasClick}
+          style={{
+            background: "none",
+            border: "none",
+            padding: 0,
+            color: "inherit",
+            font: "inherit",
+            cursor: "pointer",
+            textDecoration: "underline",
+          }}
+        >
+          ASAS, inc.
+        </button>
+        {" - ASAS group global world"}
       </p>
-      <p className="zv-footer-credit">
-        created design &amp; development by deskawps
-      </p>
+      <p className="zv-footer-credit">created design &amp; development by deskawps</p>
     </footer>
   );
 }

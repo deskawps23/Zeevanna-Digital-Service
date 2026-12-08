@@ -1274,7 +1274,15 @@ export default function App() {
       <footer className="mt-10 bg-[#280D15] text-[#EADCE0] border-t border-[#451926] py-8 px-4 text-center">
         <p className="text-xs sm:text-sm font-medium tracking-wide text-[#F4C2CF]"><div style={{ lineHeight: 1.5 }}>
   <div>Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</div>
-  <div style={{ fontSize: '0.88em', opacity: 0.9 }}>created design &amp; development by deskawps</div>
+  <div style={{ marginBottom: "8px", textAlign: "center" }}>
+  <button type="button" onClick={() => setPortalMode((m) => m === "verify" ? "customer" : "verify")}>
+    {portalMode === "verify" ? "Kembali ke Beranda" : "Login Super Admin"}
+  </button>
+</div>
+<div className="zv-footer-attribution" style={{ marginTop: "8px", textAlign: "center" }}>
+  <div>Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</div>
+  <div>created design &amp; development by deskawps</div>
+</div>
 </div></p>
       </footer>
     </div>
@@ -1284,5 +1292,15 @@ export default function App() {
       {portalMode === "partner" && (<PartnerDashboard onBack={() => setPortalMode("customer")} />)}
 
       {portalMode === "verify" && (<SuperAdminVerificationPanel user={user} onBack={() => setPortalMode("customer")} />)}
+      {portalMode === "asas" && (
+        <AsasIncPortal
+          onBack={() => setPortalMode("customer")}
+          onOpenSuperAdmin={() => setPortalMode("verify")}
+        />
+      )}
+      <AppFooter
+        onOpenZeevannaAdmin={() => setPortalMode("partner")}
+        onOpenAsasPortal={() => setPortalMode("asas")}
+      />
 );
 }
