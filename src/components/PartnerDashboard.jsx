@@ -1,4 +1,5 @@
 python3 - <<'PY'
+import { filterPartnerRequests } from "../utils/zeevannaFilter.js";
 from pathlib import Path
 
 code = """import { useEffect, useState } from "react";
@@ -68,7 +69,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
   const loadWorkspaceData = async () => {
     setLoadingRequests(true);
     const reqRows = await fetchOpenCustomerRequests();
-    setRequests(reqRows);
+    setRequests(filterPartnerRequests(reqRows));
     setLoadingRequests(false);
 
     if (user?.uid) {
@@ -85,7 +86,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
       setLoadingRequests(true);
       const reqRows = await fetchOpenCustomerRequests();
       if (!alive) return;
-      setRequests(reqRows);
+      setRequests(filterPartnerRequests(reqRows));
       setLoadingRequests(false);
 
       if (user?.uid) {
@@ -204,7 +205,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
             className={tab === "tugas" ? "is-active" : ""}
             onClick={() => setTab("tugas")}
           >
-            Permintaan ({requests.length})
+            Permintaan ({filterPartnerRequests(requests).length})
           </button>
           <button
             type="button"
@@ -263,13 +264,13 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
 
             {loadingRequests ? (
               <p className="zv-hero-sub">Memuat permintaan pelanggan…</p>
-            ) : requests.length === 0 ? (
+            ) : filterPartnerRequests(requests).length === 0 ? (
               <p className="zv-hero-sub">
                 Belum ada permintaan pelanggan aktif di Pilot Zona 1 saat ini.
               </p>
             ) : (
               <div className="zv-menu-list-card">
-                {requests.map((item) => {
+                {filterPartnerRequests(requests).map((item) => {
                   const currentStatus = item.orderStatus || "Menunggu Konfirmasi";
                   const nextLabel = NEXT_STATUS_FLOW[currentStatus];
                   return (
@@ -584,7 +585,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
   const loadWorkspaceData = async () => {
     setLoadingRequests(true);
     const reqRows = await fetchOpenCustomerRequests();
-    setRequests(reqRows);
+    setRequests(filterPartnerRequests(reqRows));
     setLoadingRequests(false);
 
     if (user?.uid) {
@@ -601,7 +602,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
       setLoadingRequests(true);
       const reqRows = await fetchOpenCustomerRequests();
       if (!alive) return;
-      setRequests(reqRows);
+      setRequests(filterPartnerRequests(reqRows));
       setLoadingRequests(false);
 
       if (user?.uid) {
@@ -710,7 +711,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
             className={tab === "tugas" ? "is-active" : ""}
             onClick={() => setTab("tugas")}
           >
-            Permintaan ({requests.length})
+            Permintaan ({filterPartnerRequests(requests).length})
           </button>
           <button
             type="button"
@@ -761,13 +762,13 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
 
               {loadingRequests ? (
                 <p className="zv-hero-sub">Memuat permintaan pelanggan…</p>
-              ) : requests.length === 0 ? (
+              ) : filterPartnerRequests(requests).length === 0 ? (
                 <p className="zv-hero-sub">
                   Belum ada permintaan pelanggan aktif di Pilot Zona 1 saat ini.
                 </p>
               ) : (
                 <div className="zv-menu-list-card">
-                  {requests.map((item) => {
+                  {filterPartnerRequests(requests).map((item) => {
                     const currentStatus = item.orderStatus || "Menunggu Konfirmasi";
                     const nextLabel = NEXT_STATUS_FLOW[currentStatus];
                     return (

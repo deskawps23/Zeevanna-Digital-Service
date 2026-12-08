@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isTestOrAuditRecord } from "../utils/zeevannaFilter.js";
 
 const INITIAL_QUEUE = [
   {
@@ -20,7 +21,7 @@ const INITIAL_QUEUE = [
 ];
 
 export default function SuperAdminVerificationPanel({ user, onBack }) {
-  const [items, setItems] = useState(INITIAL_QUEUE);
+  const [items, setItems] = useState(() => INITIAL_QUEUE.filter((row) => !isTestOrAuditRecord(row)));
   const [filterUnit, setFilterUnit] = useState("ALL");
 
   const toggleVerify = (id) => {
