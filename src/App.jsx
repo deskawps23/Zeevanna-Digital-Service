@@ -1278,5 +1278,11 @@ export default function App() {
 </div></p>
       </footer>
     </div>
-  );
+  
+      <div style={{ padding: "8px 16px", textAlign: "right" }}><button type="button" onClick={() => setPortalMode((m) => m === "partner" ? "customer" : "partner")}>{portalMode === "partner" ? "Kembali ke Pelanggan" : "Masuk Mitra"}</button><button type="button" style={{ marginLeft: "8px" }} onClick={() => setPortalMode((m) => m === "verify" ? "customer" : "verify")}>{portalMode === "verify" ? "Tutup Verifikasi" : "Panel Verifikasi"}</button></div>
+
+      {portalMode === "partner" && (<PartnerDashboard onBack={() => setPortalMode("customer")} />)}
+
+      {portalMode === "verify" && (<SuperAdminVerificationPanel user={user} onBack={() => setPortalMode("customer")} />)}
+);
 }
