@@ -1127,3 +1127,49 @@ button[type="submit"] {
     display: none !important;
 }
 
+
+/* === ZV FOOTER CLEAN INLINE OVERRIDE === */
+footer.zv-site-footer {
+  display: block !important;
+  text-align: center !important;
+  padding: 14px 12px 24px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+footer.zv-site-footer p.zv-footer-brand,
+footer.zv-site-footer p.zv-footer-credit {
+  display: block !important;
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+footer.zv-site-footer button.zv-footer-action,
+footer.zv-site-footer button.zv-footer-action:hover,
+footer.zv-site-footer button.zv-footer-action:focus,
+footer.zv-site-footer button.zv-footer-action:active {
+  display: inline !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: none !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+  vertical-align: baseline !important;
+}

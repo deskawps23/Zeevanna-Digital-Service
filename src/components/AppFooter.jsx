@@ -1,60 +1,62 @@
 import React from "react";
 
 export default function AppFooter({
-  onOpenZeevannaAdmin,
+  onOpenAgenApeet,
   onOpenAsasPortal,
+  onOpenSuperAdmin,
+  onOpenZeevannaAdmin,
 }) {
-  const handleZeevannaClick = (e) => {
-    e.preventDefault();
-    if (typeof onOpenZeevannaAdmin === "function") {
+  const handleAgenApeetClick = (e) => {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    if (typeof onOpenAgenApeet === "function") {
+      onOpenAgenApeet();
+    } else if (typeof onOpenZeevannaAdmin === "function") {
       onOpenZeevannaAdmin();
     }
   };
 
   const handleAsasClick = (e) => {
-    e.preventDefault();
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
     if (typeof onOpenAsasPortal === "function") {
       onOpenAsasPortal();
     }
   };
 
+  const handleSuperAdminClick = (e) => {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    if (typeof onOpenSuperAdmin === "function") {
+      onOpenSuperAdmin();
+    } else if (typeof onOpenAsasPortal === "function") {
+      onOpenAsasPortal();
+    }
+  };
+
   return (
-    <footer className="zv-site-footer" aria-label="Footer Zeevanna dan ASAS, Inc.">
+    <footer className="zv-site-footer">
       <p className="zv-footer-brand">
         <button
           type="button"
           className="zv-footer-action"
-          onClick={handleZeevannaClick}
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            color: "inherit",
-            font: "inherit",
-            cursor: "pointer",
-            textDecoration: "underline",
-          }}
+          onClick={handleAgenApeetClick}
         >
-          Zeevanna digital &amp; service
+          Agen Apeet Pandeglang
         </button>
         {" - "}
         <button
           type="button"
           className="zv-footer-action"
           onClick={handleAsasClick}
-          style={{
-            background: "none",
-            border: "none",
-            padding: 0,
-            color: "inherit",
-            font: "inherit",
-            cursor: "pointer",
-            textDecoration: "underline",
-          }}
         >
           ASAS, inc.
         </button>
-        {" - ASAS group global world"}
+        {" - ASAS group global world • "}
+        <button
+          type="button"
+          className="zv-footer-action"
+          onClick={handleSuperAdminClick}
+        >
+          Super Admin
+        </button>
       </p>
       <p className="zv-footer-credit">created design &amp; development by deskawps</p>
     </footer>

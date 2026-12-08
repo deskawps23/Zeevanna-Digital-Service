@@ -1,3 +1,4 @@
+import "./styles/role-apps.css";
 import { useState } from "react";
 import PartnerDashboard from "./components/PartnerDashboard.jsx";
 import PortalLayananZeevanna from "./components/PortalLayananZeevanna";
@@ -1289,18 +1290,158 @@ export default function App() {
   
       <div style={{ padding: "8px 16px", textAlign: "right" }}><button type="button" onClick={() => setPortalMode((m) => m === "partner" ? "customer" : "partner")}>{portalMode === "partner" ? "Kembali ke Pelanggan" : "Masuk Mitra"}</button><button type="button" style={{ marginLeft: "8px" }} onClick={() => setPortalMode((m) => m === "verify" ? "customer" : "verify")}>{portalMode === "verify" ? "Tutup Verifikasi" : "Panel Verifikasi"}</button></div>
 
-      {portalMode === "partner" && (<PartnerDashboard onBack={() => setPortalMode("customer")} />)}
+            {portalMode !== "customer" && (
+        <div
+          className="zv-portal-overlay"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9990,
+            overflowY: "auto",
+            background: "#fff8f9",
+            padding: "12px 12px 96px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "8px",
+              padding: "10px 12px",
+              marginBottom: "12px",
+              borderRadius: "12px",
+              background: "#ffffff",
+              border: "1px solid #e6cfd6",
+            }}
+          >
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              <button
+                type="button"
+                onClick={() => setPortalMode("asas")}
+                style={{
+                  padding: "6px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid #6d1d3a",
+                  background: portalMode === "asas" ? "#6d1d3a" : "#ffffff",
+                  color: portalMode === "asas" ? "#ffffff" : "#6d1d3a",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Portal ASAS, Inc.
+              </button>
+              <button
+                type="button"
+                onClick={() => setPortalMode("verify")}
+                style={{
+                  padding: "6px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid #6d1d3a",
+                  background: portalMode === "verify" ? "#6d1d3a" : "#ffffff",
+                  color: portalMode === "verify" ? "#ffffff" : "#6d1d3a",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Super Admin (Approve &amp; Verifikasi)
+              </button>
+              <button
+                type="button"
+                onClick={() => setPortalMode("partner")}
+                style={{
+                  padding: "6px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid #6d1d3a",
+                  background: portalMode === "partner" ? "#6d1d3a" : "#ffffff",
+                  color: portalMode === "partner" ? "#ffffff" : "#6d1d3a",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                Portal Pengelola Unit
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPortalMode("customer")}
+              style={{
+                padding: "6px 12px",
+                borderRadius: "8px",
+                border: "1px solid #2a151e",
+                background: "#2a151e",
+                color: "#ffffff",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              Kembali ke Beranda
+            </button>
+          </div>
 
-      {portalMode === "verify" && (<SuperAdminVerificationPanel user={user} onBack={() => setPortalMode("customer")} />)}
-      {portalMode === "asas" && (
-        <AsasIncPortal
-          onBack={() => setPortalMode("customer")}
-          onOpenSuperAdmin={() => setPortalMode("verify")}
-        />
+          {portalMode === "partner" && (
+            <PartnerDashboard onBack={() => setPortalMode("customer")} />
+          )}
+          {portalMode === "vrify" && (
+            <SuperAdminVerificationPanel
+              user={user}
+              onBack={() => setPortalMode("asas")}
+            />
+          )}
+          {portalMode === "asas" && (
+            <div>
+              <AsasIncPortal
+                onBack={() => setPortalMode("customer")}
+                onOpenSuperAdmin={() => setPortalMode("verify")}
+              />
+              <div
+                style={{
+                  marginTop: "12px",
+                  padding: "12px",
+                  borderRadius: "12px",
+                  background: "#ffffff",
+                  border: "1px solid #e6cfd6",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "10px",
+                  flexWrap: "wrap",
+                }}
+              >
+                <div>
+                  <strong style={{ color: "#2a151e" }}>
+                    Akses Super Admin Lintas Platform
+                  </strong>
+                  <div style={{ fontSize: "12px", color: "#5c4750" }}>
+                    Approval &amp; verifikasi akun pengelola (Zeevanna Digital &amp; Service, Agen Apeet, dan unit ASAS, Inc.)
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPortalMode("verify")}
+                  style={{
+                    padding: "8px 14px",
+                    borderRadius: "8px",
+                    border: "none",
+                    background: "#6d1d3a",
+                    color: "#ffffff",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Buka Panel Verifikasi Super Admin
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
       )}
       <AppFooter
-        onOpenZeevannaAdmin={() => setPortalMode("partner")}
+        onOpenAgenApeet={() => setPortalMode("partner")}
         onOpenAsasPortal={() => setPortalMode("asas")}
+        onOpenSuperAdmin={() => setPortalMode("verify")}
+        onOpenZeevannaAdmin={() => setPortalMode("partner")}
       />
 );
 }
