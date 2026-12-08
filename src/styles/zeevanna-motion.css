@@ -1,0 +1,103 @@
+/* Penyempurnaan Tombol, Animasi & Footer Zeevanna Digital & Service */
+.zv-submit-btn,
+.zv-btn-secondary,
+.zv-top-segmented button,
+.zv-bottom-nav button {
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.zv-submit-btn {
+  background-color: #6D1D3A;
+  color: #FFFFFF;
+  border: 1px solid #53132A;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(109, 29, 58, 0.22);
+}
+
+.zv-submit-btn:hover:not(:disabled) {
+  background-color: #58152E;
+  box-shadow: 0 6px 16px rgba(109, 29, 58, 0.28);
+  transform: translateY(-1px);
+}
+
+.zv-submit-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  box-shadow: 0 2px 6px rgba(109, 29, 58, 0.2);
+}
+
+.zv-submit-btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.zv-btn-secondary:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.zv-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@keyframes zvPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zv-profile-sheet,
+.zv-auth-card,
+.zv-hero-banner-card {
+  animation: zvPanelEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zv-alert {
+  animation: zvPanelEnter 180ms ease-out;
+}
+
+.zv-footer-credit,
+footer {
+  padding-bottom: 84px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zv-submit-btn,
+  .zv-btn-secondary,
+  .zv-top-segmented button,
+  .zv-bottom-nav button,
+  .zv-profile-sheet,
+  .zv-auth-card,
+  .zv-hero-banner-card,
+  .zv-alert {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.zv-site-footer {
+  margin-top: 16px;
+  padding: 10px 16px 84px;
+  text-align: center;
+}
+
+.zv-footer-credit {
+  margin: 0 auto;
+  max-width: 420px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: 0.1px;
+  color: rgba(109, 29, 58, 0.72);
+  word-break: break-word;
+}

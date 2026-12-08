@@ -20,6 +20,7 @@ function verificationLabel(status) {
 
 export function PartnerPendingScreen({ profile, onLogout }) {
   const status = verificationLabel(profile?.verificationStatus);
+  const __zvIntendedRole = (() => { try { return sessionStorage.getItem("zv_intended_role") || ""; } catch (_) { return ""; } })();
   return (
     <div className="zv-role-app partner-app">
       <RoleHeader title="Portal Mitra" user={profile?.displayName || "Mitra"} onAccount={onLogout} />
@@ -29,7 +30,25 @@ export function PartnerPendingScreen({ profile, onLogout }) {
           <h1>{status}</h1>
           <p>Akses operasional mitra mengikuti status verifikasi akun.</p>
           <Profile user={{ displayName: profile?.displayName, email: profile?.email }} profile={profile} />
-          <button className="zv-button danger" type="button" onClick={onLogout}>Keluar</button>
+          
+<div className="zv-card" style={{ marginTop: "12px", marginBottom: "12px" }}>
+  <div className="zv-kicker">OPERASIONAL & KEMITRAAN MITRA</div>
+  <h3 style={{ margin: "6px 0" }}>Zeevanna Jek & Jasa Setrika</h3>
+  <p style={{ margin: "4px 0", fontSize: "14px" }}>
+    <strong>Zeevanna Jek:</strong> Seluruh Kabupaten Pandeglang · Radius jemput maks. <strong>2 km</strong> · Jarak antar bebas · Settlement <strong>harian</strong>.
+  </p>
+  <p style={{ margin: "4px 0", fontSize: "14px" }}>
+    <strong>Jasa Setrika:</strong> Mulai <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> berbasis koordinat (<code>lat</code>/<code>lng</code>).
+  </p>
+  <ul style={{ paddingLeft: "18px", margin: "8px 0 0", fontSize: "13px", lineHeight: 1.55 }}>
+    <li><strong>PKS Kemitraan:</strong> Perjanjian Kerja Sama kemitraan aktif.</li>
+    <li><strong>Starter Kit:</strong> Atribut & perlengkapan kerja standar mitra.</li>
+    <li><strong>K3:</strong> Keselamatan & Kesehatan Kerja dalam operasional harian.</li>
+    <li><strong>BPJS Ketenagakerjaan (BPU):</strong> Dukungan & informasi perlindungan jaminan sosial BPU.</li>
+  </ul>
+</div>
+
+<button className="zv-button danger" type="button" onClick={onLogout}>Keluar</button>
         </section>
       </main>
       <AppFooter />

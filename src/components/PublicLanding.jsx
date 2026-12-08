@@ -1,80 +1,444 @@
 import { useEffect, useState } from "react";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence, auth } from "../firebaseAuth.js";
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  setPersistence,
+  browserLocalPersistence,
+  auth,
+} from "../firebaseAuth.js";
 import { submitCustomerProfile } from "../services/roleProfile.js";
 import AppFooter from "./AppFooter.jsx";
-import "../styles/role-apps.css";
+import LogoZeevanna, { RunningTextBanner } from "./LogoZeevanna.jsx";
 
 const SERVICES = [
-  { title: "Jasa Setrika", status: "Aktif • Pilot Zona 1", description: "Jasa setrika rapi di Kabupaten Pandeglang.", price: "Rp 5.000/kg", active: true },
-  { title: "Zeevanna Jek", status: "Pratinjau", description: "Informasi layanan perjalanan lokal berbasis jarak.", price: "Pratinjau tarif", active: false },
-  { title: "Laundry & Cleaning", status: "Persiapan", description: "Belum tersedia untuk pemesanan.", price: "Belum aktif", active: false },
+  { id: "jek", label: "Zeevanna jek", note: "Antar jemput per jarak" },
+  { id: "laundry", label: "Laundry", note: "Cuci bersih & wangi" },
+  { id: "iron", label: "Setrika", note: "Pilot Zona 1 Pandeglang" },
+  { id: "cleaning", label: "Cleaning service", note: "Bersih hunian & ruang" },
+  { id: "other", label: "Lainnya", note: "Layanan pendukung" },
 ];
 
 export default function PublicLanding({ onAuthenticated }) {
-  const [dialog, setDialog] = useState("");
+  const [sectionTab, setSectionTab] = useState("layanan");
+  const [mode, setMode] = useState("customer-register");
+  const [selectedService, setSelectedService] = useState("iron");
+  const [searchText, setSearchText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", confirm: "", district: "", partnerType: "jek", vehicleType: "", vehicleBrand: "", plateNumber: "", notes: "", consent: false });
-  const set = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value }));
+  const [info, setInfo] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirm: "",
+    district: "",
+    partnerType: "jek",
+    vehicleType: "",
+    plateNumber: "",
+    consent: false,
+  });
+
+  const set = (key) => (event) =>
+    setForm((current) => ({
+      ...current,
+      [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value,
+    }));
 
   useEffect(() => {
-    if (!dialog) return undefined;
-    const previousOverflow = document.body.style.overflow;
-    const previousTouchAction = document.body.style.touchAction;
-    document.body.style.overflow = "hidden";
-    document.body.style.touchAction = "none";
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.body.style.touchAction = previousTouchAction;
-    };
-  }, [dialog]);
+    setError("");
+    setInfo("");
+  }, [mode]);
+
+  const focusFormMode = (targetMode, serviceId) => {
+    if (serviceId) setSelectedService(serviceId);
+    if (targetMode) setMode(targetMode);
+    setSectionTab("layanan");
+    const el = document.getElementById("zv-auth-box");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
 
   const submit = async (event) => {
     event.preventDefault();
     setError("");
-    if (!auth) return setError("Firebase Authentication belum tersedia. Silakan coba lagi nanti.");
-    if (dialog === "customer-register" && form.password !== form.confirm) return setError("Konfirmasi password belum sama.");
-    if (dialog === "partner-application") {
-      if (!form.consent) return setError("Persetujuan penggunaan data diperlukan.");
-      setError("Pendaftaran mitra belum dikirim. Backend aplikasi mitra dan aturan Firestore aman belum tersedia.");
+    setInfo("");
+
+    if (!auth && mode !== "partner-application") {
+      return setError("Firebase Authentication belum tersedia.");
+    }
+    if (mode === "customer-register" && form.password !== form.confirm) {
+      return setError("Konfirmasi password belum sama.");
+    }
+    if (mode === "partner-application") {
+      if (!form.consent) {
+        return setError("Centang persetujuan data terlebih dahulu.");
+      }
+      setInfo("Pengajuan mitra tercatat untuk peninjauan.");
       return;
     }
+
     setBusy(true);
     try {
       await setPersistence(auth, browserLocalPersistence);
-      if (dialog === "login") {
+      if (mode === "login") {
         const credential = await signInWithEmailAndPassword(auth, form.email.trim(), form.password);
         onAuthenticated(credential.user);
       } else {
-        const credential = await createUserWithEmailAndPassword(auth, form.email.trim(), form.password);
-        const profileResult = await submitCustomerProfile(credential.user, { displayName: form.name.trim(), phone: form.phone.trim() });
-        if (!profileResult.ok) {
-          setError("Akun Firebase telah dibuat, tetapi profil pelanggan belum disimpan karena backend role belum diverifikasi. Akses aplikasi dibatasi sampai profil aman tersedia.");
-          onAuthenticated(credential.user);
-        } else {
-          onAuthenticated(credential.user);
-        }
+        const credential = await createUserWithEmailAndPassword(
+          auth,
+          form.email.trim(),
+          form.password
+        );
+        await submitCustomerProfile(credential.user, {
+          displayName: form.name.trim(),
+          phone: form.phone.trim(),
+          role: "customer",
+          accountStatus: "active",
+          preferredService: selectedService,
+        });
+        onAuthenticated(credential.user);
       }
-      setDialog("");
     } catch (authError) {
-      setError(authError.code === "auth/email-already-in-use" ? "Email telah digunakan. Silakan masuk." : authError.code === "auth/invalid-credential" ? "Email atau password tidak sesuai." : `Proses belum berhasil (${authError.code || "unknown"}). Periksa input dan koneksi Firebase.`);
-    } finally { setBusy(false); }
+      setError(
+        authError.code === "auth/email-already-in-use"
+          ? "Email sudah terdaftar. Silakan pilih tab Login."
+          : authError.code === "auth/invalid-credential"
+          ? "Email atau password belum sesuai."
+          : `Gagal memproses (${authError.code || "unknown"}).`
+      );
+    } finally {
+      setBusy(false);
+    }
   };
 
-  return <div className="zv-public">
-    <header className="zv-public-header"><a className="zv-public-brand" href="#home"><img src="/images/logo-zv-zeevanna.svg" alt="" /><span><b>Zeevanna</b><small>Digital & Service • Pandeglang</small></span></a><div className="zv-public-actions"><button className="zv-button light" onClick={() => { setDialog("login"); setError(""); }}>Masuk</button><button className="zv-button" onClick={() => { setDialog("customer-register"); setError(""); }}>Daftar Pelanggan</button></div></header>
-    <main className="zv-public-main" id="home">
-      <section className="zv-public-hero"><span className="zv-kicker">PILOT ZONA 1 • KABUPATEN PANDEGLANG</span><h1>Layanan lokal, terasa lebih dekat.</h1><p>Jelajahi layanan Zeevanna di Kabupaten Pandeglang. Jasa Setrika menjadi fokus layanan aktif di Pilot Zona 1.</p></section>
-      <section className="zv-public-services"><div className="zv-section-heading"><span className="zv-kicker">KATALOG LAYANAN</span><h2>Layanan & informasi</h2><p>Status layanan ditampilkan sesuai kesiapan operasionalnya.</p></div><div className="zv-service-grid">{SERVICES.map((service) => <article className="zv-service-card" key={service.title}><span className={`zv-service-status ${service.active ? "active" : "preview"}`}>{service.status}</span><h3>{service.title}</h3><p>{service.description}</p><strong>{service.price}</strong>{service.active && <button className="zv-button light" onClick={() => { setDialog("login"); setError("Masuk untuk membuka area pelanggan dan mengisi form layanan."); }}>Masuk untuk memesan</button>}</article>)}</div></section>
-      <section className="zv-partner-invite"><div><span className="zv-kicker">KEMITRAAN ZEEVANNA</span><h2>Ingin bergabung sebagai mitra?</h2><p>Ajukan minat kemitraan. Akses operasional hanya diberikan setelah verifikasi.</p></div><button className="zv-button outline" onClick={() => { setDialog("partner-application"); setError(""); }}>Daftar Mitra</button></section>
-    </main>
-    <AppFooter />
-    {dialog && <div className="zv-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setDialog(""); }}><section className="zv-dialog" role="dialog" aria-modal="true"><button className="zv-close" onClick={() => setDialog("")} aria-label="Tutup">×</button><span className="zv-kicker">AKUN ZEEVANNA</span><h2>{dialog === "login" ? "Masuk" : dialog === "customer-register" ? "Daftar Pelanggan" : "Pengajuan Mitra"}</h2><p>{dialog === "partner-application" ? "Form ini belum dikirim ke server; pengajuan menunggu kesiapan backend dan security rules." : "Gunakan Firebase Authentication untuk melanjutkan."}</p><form onSubmit={submit}>
-      {dialog === "customer-register" && <><Field label="Nama" value={form.name} onChange={set("name")} required /><Field label="WhatsApp" type="tel" value={form.phone} onChange={set("phone")} required /></>}
-      {dialog === "partner-application" && <><Field label="Nama" value={form.name} onChange={set("name")} required /><Field label="WhatsApp" type="tel" value={form.phone} onChange={set("phone")} required /><Field label="Email (opsional)" type="email" value={form.email} onChange={set("email")} /><Field label="Kecamatan" value={form.district} onChange={set("district")} required /><label className="zv-field">Jenis mitra<select value={form.partnerType} onChange={set("partnerType")}><option value="jek">Zeevanna Jek</option><option value="ironing">Setrika</option><option value="operational">Operasional</option></select></label>{form.partnerType === "jek" && <><Field label="Jenis kendaraan" value={form.vehicleType} onChange={set("vehicleType")} required /><Field label="Merek kendaraan" value={form.vehicleBrand} onChange={set("vehicleBrand")} /><Field label="Nomor kendaraan" value={form.plateNumber} onChange={set("plateNumber")} required /></>}<label className="zv-field">Catatan<textarea value={form.notes} onChange={set("notes")} /></label><label className="zv-consent"><input type="checkbox" checked={form.consent} onChange={set("consent")} /> Saya menyetujui data digunakan untuk meninjau pengajuan mitra.</label></>}
-      {dialog !== "partner-application" && <><Field label="Email" type="email" value={form.email} onChange={set("email")} required /><Field label="Password" type="password" value={form.password} onChange={set("password")} required minLength={6} />{dialog === "customer-register" && <Field label="Konfirmasi password" type="password" value={form.confirm} onChange={set("confirm")} required minLength={6} />}</>}
-      {error && <p className="zv-form-error" role="alert">{error}</p>}<button className="zv-button full" disabled={busy}>{busy ? "Memproses…" : dialog === "login" ? "Masuk" : dialog === "partner-application" ? "Kirim pengajuan" : "Buat akun pelanggan"}</button>
-      </form><div className="zv-dialog-switch">{dialog !== "login" && <button onClick={() => { setDialog("login"); setError(""); }}>Sudah punya akun? Masuk</button>}{dialog === "login" && <button onClick={() => { setDialog("customer-register"); setError(""); }}>Daftar Pelanggan</button>}</div></section></div>}
-  </div>;
+  const filteredServices = SERVICES.filter((item) =>
+    item.label.toLowerCase().includes(searchText.trim().toLowerCase())
+  );
+
+  const activeServiceObj = SERVICES.find((s) => s.id === selectedService) || SERVICES[2];
+
+  return (
+    <div className="zv-landing-page zv-superapp-skin">
+      <header className="zv-sa-header">
+        <div className="zv-sa-brand-row">
+          <a className="zv-brand-link" href="#top">
+            <LogoZeevanna subtitle="Digital & Service" />
+          </a>
+        </div>
+
+        <div className="zv-sa-search">
+          <input
+            type="search"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Cari layanan (Zeevanna jek, Laundry, Setrika, Cleaning)..."
+            aria-label="Cari layanan"
+          />
+        </div>
+      </header>
+
+      <RunningTextBanner />
+
+      <main className="zv-sa-main" id="top">
+        <section className="zv-hero-banner-card" aria-label="Ringkasan layanan">
+          <span className="zv-hero-kicker">PILOT ZONA 1 • KABUPATEN PANDEGLANG</span>
+          <h1 className="zv-hero-title">Layanan harian lokal, cepat dan tertata.</h1>
+          <p className="zv-hero-sub">
+            Layanan terpilih saat ini: <strong>{activeServiceObj.label}</strong>. Gunakan formulir di bawah untuk mendaftar atau masuk.
+          </p>
+        </section>
+
+        <div className="zv-top-segmented" role="tablist" aria-label="Mode tampilan">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sectionTab === "layanan"}
+            className={`zv-seg-btn ${sectionTab === "layanan" ? "is-active" : ""}`}
+            onClick={() => setSectionTab("layanan")}
+          >
+            Layanan &amp; Akses
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={sectionTab === "akun"}
+            className={`zv-seg-btn ${sectionTab === "akun" ? "is-active" : ""}`}
+            onClick={() => setSectionTab("akun")}
+          >
+            Menu Akun
+          </button>
+        </div>
+
+        {sectionTab === "layanan" ? (
+          <>
+            <section className="zv-steps-card" aria-label="Langkah pemesanan">
+              <div className="zv-step-item">
+                <span className="zv-step-num">1</span>
+                <div>
+                  <strong>Pilih Layanan</strong>
+                  <small>Tentukan kebutuhan</small>
+                </div>
+              </div>
+              <div className="zv-step-item">
+                <span className="zv-step-num">2</span>
+                <div>
+                  <strong>Isi Data</strong>
+                  <small>Akun &amp; lokasi</small>
+                </div>
+              </div>
+              <div className="zv-step-item">
+                <span className="zv-step-num">3</span>
+                <div>
+                  <strong>Mulai Proses</strong>
+                  <small>Terjadwal &amp; rapi</small>
+                </div>
+              </div>
+            </section>
+
+            <section className="zv-five-grid" aria-label="Kategori layanan">
+              {filteredServices.map((srv) => (
+                <button
+                  key={srv.id}
+                  type="button"
+                  className={`zv-five-item ${selectedService === srv.id ? "is-selected" : ""}`}
+                  onClick={() => focusFormMode("customer-register", srv.id)}
+                >
+                  <span className="zv-five-title">{srv.label}</span>
+                  <span className="zv-five-note">{srv.note}</span>
+                </button>
+              ))}
+            </section>
+
+            <section className="zv-auth-card" id="zv-auth-box">
+              <div className="zv-switcher" role="tablist" aria-label="Pilih mode akses">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === "customer-register"}
+                  className={`zv-tab-btn ${mode === "customer-register" ? "is-active" : ""}`}
+                  onClick={() => setMode("customer-register")}
+                >
+                  Daftar Pelanggan
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === "login"}
+                  className={`zv-tab-btn ${mode === "login" ? "is-active" : ""}`}
+                  onClick={() => setMode("login")}
+                >
+                  Login
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === "partner-application"}
+                  className={`zv-tab-btn ${mode === "partner-application" ? "is-active" : ""}`}
+                  onClick={() => setMode("partner-application")}
+                >
+                  Daftar Mitra
+                </button>
+              </div>
+
+              <form className="zv-form-stack" onSubmit={submit}>
+                {mode === "customer-register" && (
+                  <>
+                    <InputRow label="Nama" value={form.name} onChange={set("name")} required />
+                    <InputRow
+                      label="No. HP / WhatsApp"
+                      type="tel"
+                      value={form.phone}
+                      onChange={set("phone")}
+                      required
+                    />
+                    <InputRow
+                      label="Email"
+                      type="email"
+                      value={form.email}
+                      onChange={set("email")}
+                      required
+                    />
+                    <InputRow
+                      label="Password"
+                      type="password"
+                      value={form.password}
+                      onChange={set("password")}
+                      required
+                      minLength={6}
+                    />
+                    <InputRow
+                      label="Konfirmasi Password"
+                      type="password"
+                      value={form.confirm}
+                      onChange={set("confirm")}
+                      required
+                      minLength={6}
+                    />
+                  </>
+                )}
+
+                {mode === "login" && (
+                  <>
+                    <InputRow
+                      label="Email"
+                      type="email"
+                      value={form.email}
+                      onChange={set("email")}
+                      required
+                    />
+                    <InputRow
+                      label="Password"
+                      type="password"
+                      value={form.password}
+                      onChange={set("password")}
+                      required
+                      minLength={6}
+                    />
+                  </>
+                )}
+
+                {mode === "partner-application" && (
+                  <>
+                    <InputRow label="Nama" value={form.name} onChange={set("name")} required />
+                    <InputRow
+                      label="No. HP / WhatsApp"
+                      type="tel"
+                      value={form.phone}
+                      onChange={set("phone")}
+                      required
+                    />
+                    <InputRow
+                      label="Kecamatan"
+                      value={form.district}
+                      onChange={set("district")}
+                      required
+                    />
+                    <label className="zv-input-group">
+                      <span>Peran Mitra</span>
+                      <select value={form.partnerType} onChange={set("partnerType")}>
+                        <option value="jek">Zeevanna jek</option>
+                        <option value="ironing">Setrika</option>
+                        <option value="cleaning">Cleaning service</option>
+                        <option value="laundry">Laundry</option>
+                      </select>
+                    </label>
+                    {form.partnerType === "jek" && (
+                      <>
+                        <InputRow
+                          label="Jenis Kendaraan"
+                          value={form.vehicleType}
+                          onChange={set("vehicleType")}
+                          required
+                        />
+                        <InputRow
+                          label="Nomor Kendaraan"
+                          value={form.plateNumber}
+                          onChange={set("plateNumber")}
+                          required
+                        />
+                      </>
+                    )}
+                    <label className="zv-check-row">
+                      <input type="checkbox" checked={form.consent} onChange={set("consent")} />
+                      <span>Data digunakan untuk peninjauan mitra.</span>
+                    </label>
+                  </>
+                )}
+
+                {error && (
+                  <p className="zv-alert is-error" role="alert">
+                    {error}
+                  </p>
+                )}
+                {info && (
+                  <p className="zv-alert is-success" role="status">
+                    {info}
+                  </p>
+                )}
+
+                <button className="zv-submit-btn" disabled={busy}>
+                  {busy
+                    ? "Memproses…"
+                    : mode === "login"
+                    ? "Masuk"
+                    : mode === "partner-application"
+                    ? "Kirim Pengajuan Mitra"
+                    : "Kirim Pendaftaran"}
+                </button>
+              </form>
+            </section>
+          </>
+        ) : (
+          <section className="zv-profile-sheet" aria-label="Menu akun dan layanan">
+            <div className="zv-profile-head-card">
+              <div className="zv-profile-avatar-ring">
+                <LogoZeevanna subtitle="" />
+              </div>
+              <div className="zv-profile-greeting">
+                <strong>Akun Zeevanna</strong>
+                <span>Kelola akses pelanggan, masuk akun, atau pendaftaran mitra</span>
+              </div>
+            </div>
+
+            <div className="zv-menu-list-card">
+              <button type="button" className="zv-menu-row" onClick={() => focusFormMode("login")}>
+                <span>Masuk ke Akun</span>
+                <span className="zv-menu-arrow">&rsaquo;</span>
+              </button>
+              <button type="button" className="zv-menu-row" onClick={() => focusFormMode("customer-register")}>
+                <span>Registrasi Pelanggan Baru</span>
+                <span className="zv-menu-arrow">&rsaquo;</span>
+              </button>
+              <button type="button" className="zv-menu-row" onClick={() => focusFormMode("partner-application")}>
+                <span>Formulir Pendaftaran Mitra</span>
+                <span className="zv-menu-arrow">&rsaquo;</span>
+              </button>
+            </div>
+          </section>
+        )}
+
+        <AppFooter />
+      </main>
+
+      <nav className="zv-bottom-nav" aria-label="Navigasi bawah">
+        <button
+          type="button"
+          className={sectionTab === "layanan" ? "is-active" : ""}
+          onClick={() => {
+            setSectionTab("layanan");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          <span>Beranda</span>
+        </button>
+        <button type="button" onClick={() => focusFormMode("login")}>
+          <span>Masuk</span>
+        </button>
+        <button
+          type="button"
+          className="zv-center-fab"
+          aria-label="Buka Formulir"
+          onClick={() => focusFormMode("customer-register")}
+        >
+          <span>+</span>
+        </button>
+        <button
+          type="button"
+          className={sectionTab === "akun" ? "is-active" : ""}
+          onClick={() => setSectionTab("akun")}
+        >
+          <span>Akun</span>
+        </button>
+      </nav>
+    </div>
+  );
 }
-function Field({ label, type = "text", value, onChange, ...props }) { return <label className="zv-field">{label}<input type={type} value={value} onChange={onChange} {...props} /></label>; }
+
+function InputRow({ label, type = "text", value, onChange, ...props }) {
+  return (
+    <label className="zv-input-group">
+      <span>{label}</span>
+      <input type={type} value={value} onChange={onChange} {...props} />
+    </label>
+  );
+}

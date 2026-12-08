@@ -7,3 +7,4 @@ import "./styles/mobile-responsive.css";
 import "./styles/mobile-overflow-fixes.css";
 import "./styles/marquee-heading.css";
 createRoot(document.getElementById("root")).render(<StrictMode><RoleRouter /></StrictMode>);
+import "./styles/ticker-fix.css";

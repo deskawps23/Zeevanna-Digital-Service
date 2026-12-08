@@ -384,3 +384,746 @@
 @media (prefers-reduced-motion: reduce) {
   .zv-button { transition: none; }
 }
+
+.zv-dialog-switch .zv-button { background: #8d2948; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-size: 13px; }
+.zv-dialog-switch .zv-button.outline { background: transparent; color: #8d2948; border: 1px solid #8d2948; }
+
+
+/* Efek Blur Modal - Ditambahkan otomatis */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 999;
+}
+
+/* =========================================
+   SMARTFREN VIBE - DYNAMIC & PLAYFUL
+   ========================================= */
+
+/* 1. Tombol Berbentuk Kapsul (Pill-shape) & Efek Membal */
+button {
+    border-radius: 999px !important; /* Bikin semua tombol jadi bulat kapsul */
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+button:active {
+    transform: scale(0.92) !important; /* Efek mengecil saat ditekan (bouncy) */
+}
+
+/* 2. Tombol Utama (Pesan / Masuk / Lihat Katalog) */
+button[style*="background-color: rgb(141, 41, 72)"], 
+button[style*="background-color: #8d2948"],
+button[style*="background-color: white"] {
+    background: linear-gradient(135deg, #d81b60 0%, #8d2948 100%) !important;
+    color: white !important;
+    box-shadow: 0 6px 15px rgba(216, 27, 96, 0.4) !important;
+    border: none !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Khusus tombol Outline (Detail / Pratinjau) */
+button[style*="border: 1px solid"] {
+    background: #ffffff !important;
+    color: #d81b60 !important;
+    border: 2px solid #f8bbd0 !important;
+    box-shadow: 0 4px 10px rgba(248, 187, 208, 0.4) !important;
+}
+
+/* 3. Banner Utama (Lebih Menyala & Bergradasi) */
+div[style*="background-color: #8d2948"] {
+    background: linear-gradient(120deg, #ad1457 0%, #8d2948 50%, #4a148c 100%) !important;
+    box-shadow: 0 12px 25px rgba(173, 20, 87, 0.35) !important;
+    border-radius: 24px !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 4. Ikon Menu Akses Cepat (Bikin jadi lingkaran pastel seperti Smartfren) */
+div[style*="font-size: 24px"] {
+    background-color: #fce4ec !important; /* Pink pastel */
+    width: 50px !important;
+    height: 50px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    border-radius: 50% !important; /* Bikin jadi bulat sempurna */
+    margin: 0 auto 8px auto !important;
+    box-shadow: inset 0 -3px 5px rgba(0,0,0,0.05) !important;
+}
+
+/* 5. Kartu Menu (Biar keliatan ngambang dan bisa di-klik) */
+div[style*="display: flex"][style*="justify-content: space-between"] > div {
+    border-radius: 20px !important;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06) !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    background: #ffffff !important;
+    border: none !important;
+}
+div[style*="display: flex"][style*="justify-content: space-between"] > div:active {
+    transform: translateY(4px) !important; /* Efek ditekan ke bawah */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important;
+}
+
+/* 6. Badge (Aktif / Pratinjau) - Efek Berdenyut (Pulse) */
+span[style*="border-radius: 10px"] {
+    padding: 6px 12px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    font-size: 10px !important;
+    letter-spacing: 1px !important;
+    animation: pulse-badge 2s infinite !important;
+}
+
+@keyframes pulse-badge {
+    0% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(46, 125, 50, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(46, 125, 50, 0); }
+}
+
+/* 7. Kartu Layanan (Biar tidak kaku) */
+div[style*="background-color: white"][style*="border-radius: 12px"] {
+    border-radius: 20px !important;
+    box-shadow: 0 8px 24px rgba(173, 20, 87, 0.08) !important;
+    border-left: 4px solid #ad1457 !important; /* Aksen garis di kiri */
+    transition: transform 0.2s ease !important;
+}
+div[style*="background-color: white"][style*="border-radius: 12px"]:active {
+    transform: scale(0.98) !important;
+}
+
+/* 8. Header (Efek Kaca/Glassmorphism tipis) */
+header {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 100 !important;
+}
+
+/* Merapikan Input Form di Modal */
+input[type="email"], input[type="password"], input[type="text"] {
+    border-radius: 12px !important;
+    border: 1px solid #e0e0e0 !important;
+    background-color: #f9f9f9 !important;
+    padding: 14px 16px !important;
+    font-size: 14px !important;
+    transition: all 0.3s !important;
+}
+input[type="email"]:focus, input[type="password"]:focus, input[type="text"]:focus {
+    border-color: #d81b60 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(216, 27, 96, 0.2) !important;
+}
+
+/* Merapikan Link di bawah tombol Masuk */
+.zv-dialog-switch, .zv-dialog-switch button {
+    display: flex !important;
+    justify-content: space-around !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-top: 15px !important;
+}
+.zv-dialog-switch button {
+    font-size: 13px !important;
+    color: #8d2948 !important;
+    text-decoration: none !important;
+    background: #fce4ec !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+}
+
+/* Merapikan Input Form di Modal */
+input[type="email"], input[type="password"], input[type="text"] {
+    border-radius: 12px !important;
+    border: 1px solid #e0e0e0 !important;
+    background-color: #f9f9f9 !important;
+    padding: 14px 16px !important;
+    font-size: 14px !important;
+    transition: all 0.3s !important;
+}
+input[type="email"]:focus, input[type="password"]:focus, input[type="text"]:focus {
+    border-color: #d81b60 !important;
+    background-color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(216, 27, 96, 0.2) !important;
+}
+
+/* Merapikan Link di bawah tombol Masuk */
+.zv-dialog-switch, .zv-dialog-switch button {
+    display: flex !important;
+    justify-content: space-around !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-top: 15px !important;
+}
+.zv-dialog-switch button {
+    font-size: 13px !important;
+    color: #8d2948 !important;
+    text-decoration: none !important;
+    background: #fce4ec !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+}
+
+/* =========================================
+   PERBAIKAN TOTAL: MEMBATALKAN BENTUK OVAL
+   ========================================= */
+
+/* 1. Kembalikan semua tombol ke bentuk kotak membulat yang normal */
+button {
+    border-radius: 12px !important;
+    padding: 12px 20px !important;
+}
+
+/* 2. Kembalikan tombol pilihan layanan (Setrika/Jek) menjadi Kotak Kartu */
+/* Kita targetkan tombol yang ada teks penjelasannya */
+button:has(span), button:has(div) {
+    border-radius: 16px !important; 
+    text-align: left !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    height: auto !important;
+    min-height: 100px !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05) !important;
+    border: 2px solid #e0e0e0 !important;
+    background-color: #ffffff !important;
+}
+
+/* 3. Khusus Tombol Utama "Buat Pratinjau Kebutuhan" */
+button[type="submit"] {
+    border-radius: 12px !important; /* Kotak elegan, bukan kapsul */
+    background: linear-gradient(135deg, #d81b60 0%, #8d2948 100%) !important;
+    color: white !important;
+    font-weight: bold !important;
+    height: auto !important;
+    min-height: 50px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    box-shadow: 0 6px 15px rgba(141, 41, 72, 0.3) !important;
+}
+
+/* 4. Kotak Input Form (Nama, Kontak, dll) */
+input, select, textarea {
+    border-radius: 10px !important;
+    border: 1px solid #dcdcdc !important;
+    padding: 14px !important;
+    background-color: #fafafa !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02) !important;
+}
+
+
+/* =========================================
+   PEMUSNAHAN BENTUK OVAL CACAT (HARD RESET)
+   ========================================= */
+
+/* 1. Paksa semua elemen tombol/kartu di area form menjadi kotak sempurna */
+button, 
+.zv-service-card, 
+div[role="button"],
+div[onclick],
+label {
+    border-radius: 16px !important; /* Kunci mati bentuk kotak membulat */
+    box-shadow: none !important;    /* Hapus bayangan aneh */
+    height: auto !important;
+    min-height: 80px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    padding: 16px !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e0e0e0 !important;
+    position: relative !important; /* Mencegah elemen keluar jalur */
+}
+
+/* 2. Hapus semua elemen dekoratif (seperti lingkaran ganda) di belakang teks */
+button::before, button::after,
+div[role="button"]::before, div[role="button"]::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* 3. Jika elemen yang dipilih sedang aktif (misal Jasa Setrika dipilih) */
+button.active, 
+button:focus,
+.zv-service-card.active {
+    border: 2px solid #8d2948 !important;
+    background-color: #fdfafb !important;
+}
+
+/* 4. Rapikan label badge "AKTIF PILOT ZONA 1" di dalamnya */
+button span, div[role="button"] span {
+    border-radius: 6px !important;
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+    display: inline-block !important;
+    margin-bottom: 8px !important;
+}
+
+
+/* =========================================
+   ZEEVANNA FINAL MASTERPIECE (SMARTFREN VIBE)
+   ========================================= */
+
+/* 1. Latar Belakang Aplikasi (Putih Tulang / Off-White) */
+body, #root {
+    background-color: #fdfafb !important; 
+    color: #333 !important;
+}
+
+/* 2. Header & Logo (Kaca / Glassmorphism) */
+header {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    box-shadow: 0 4px 20px rgba(141, 41, 72, 0.05) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+    border-bottom: 1px solid rgba(141, 41, 72, 0.1) !important;
+}
+
+/* Logo Z di pojok kiri atas */
+header div[style*="background-color"], .zv-logo {
+    background: linear-gradient(135deg, #ff4081 0%, #ad1457 100%) !important;
+    box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3) !important;
+    border-radius: 12px !important;
+    transform: rotate(-3deg) !important;
+    transition: transform 0.3s ease !important;
+}
+header div[style*="background-color"]:active, .zv-logo:active {
+    transform: rotate(0deg) scale(0.9) !important;
+}
+
+/* 3. TOMBOL UTAMA (Hanya target tombol submit & class .zv-btn, BUKAN semua tombol) */
+button[type="submit"], 
+.zv-btn, 
+button[style*="background-color: #8d2948"],
+button[style*="background-color: rgb(141, 41, 72)"] {
+    background: linear-gradient(135deg, #d81b60 0%, #8d2948 100%) !important;
+    color: white !important;
+    border-radius: 999px !important; /* Kapsul HANYA untuk tombol aksi */
+    padding: 14px 24px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 6px 15px rgba(216, 27, 96, 0.3) !important;
+    border: none !important;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    width: 100% !important; /* Lebar penuh */
+    display: block !important;
+    text-align: center !important;
+}
+button[type="submit"]:active, 
+.zv-btn:active, 
+button[style*="background-color: #8d2948"]:active {
+    transform: scale(0.95) !important;
+}
+
+/* 4. KARTU-KARTU (Layanan, Form, dll) - Kotak Rapi */
+.zv-card, div[style*="background-color: white"][style*="border-radius"] {
+    background-color: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 24px rgba(141, 41, 72, 0.06) !important;
+    border: 1px solid #f2e6eb !important;
+    border-left: 4px solid #8d2948 !important; /* Aksen garis kiri */
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+}
+
+/* 5. BOTTOM NAVIGATION (Menu Bawah) */
+nav, div[style*="display: flex"][style*="justify-content: space-around"] {
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(10px) !important;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.05) !important;
+    border-top: 1px solid #f2e6eb !important;
+    padding: 8px 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Item menu bawah */
+nav button, div[style*="justify-content: space-around"] > div {
+    border-radius: 12px !important;
+    transition: all 0.2s !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8px !important;
+    color: #888 !important;
+}
+
+/* Item menu bawah yang sedang aktif (Beranda, Pesan, dll) */
+nav button.active, 
+nav button[style*="color: rgb(141, 41, 72)"],
+div[style*="justify-content: space-around"] > div[style*="background-color: #8d2948"],
+div[style*="justify-content: space-around"] > div[style*="background-color: rgb(141, 41, 72)"] {
+    background-color: #fce4ec !important; /* Pink pastel saat aktif */
+    color: #8d2948 !important;
+    font-weight: bold !important;
+}
+
+/* 6. BADGE (Teks Aktif / Pratinjau) */
+span[style*="border-radius"] {
+    border-radius: 6px !important;
+    font-size: 10px !important;
+    padding: 4px 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+
+/* =========================================
+   PERBAIKAN BUG AUDIT (TARGETED FIX)
+   ========================================= */
+
+/* 1. PERBAIKI TOMBOL BLANK PUTIH (Buat Pratinjau) */
+div[style*="background-color: #fdfafb"] button, 
+div[style*="background-color: rgb(253, 250, 251)"] button,
+div.zv-card button {
+    background: linear-gradient(135deg, #d81b60 0%, #8d2948 100%) !important;
+    color: #ffffff !important; 
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(216, 27, 96, 0.3) !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Khusus tombol "Lihat akun" yang mungkin berjenis outline */
+div.zv-card button[style*="border"] {
+    background: #ffffff !important;
+    color: #8d2948 !important;
+    border: 1px solid #8d2948 !important;
+}
+
+/* 2. PERBAIKI LAYOUT KARTU LAYANAN (Jasa Setrika) */
+div[style*="border-left"] {
+    display: block !important; 
+    padding: 16px !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+div[style*="border-left"] p {
+    margin-bottom: 0 !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    padding-right: 40px !important; 
+}
+
+div[style*="border-left"] div[style*="border-radius: 10px"] {
+    position: absolute !important;
+    top: 16px !important;
+    right: 16px !important;
+}
+
+
+/* =========================================
+   PERBAIKAN TOTAL BUG AUDIT (VISIBILITAS)
+   ========================================= */
+
+/* 1. MENGATASI TOMBOL PUTIH KOSONG */
+/* Paksa semua tombol yang background-nya putih agar teksnya berwarna Maroon */
+button[style*="background-color: white"], 
+button[style*="background-color: #ffffff"],
+button[style*="background: white"],
+div[style*="background-color: white"] button {
+    color: #8d2948 !important; /* Warna teks jadi maroon gelap */
+    border: 1px solid #8d2948 !important; /* Beri garis tepi */
+    font-weight: bold !important;
+    background-color: #ffffff !important;
+}
+
+/* Khusus tombol "Daftar Pelanggan" di Header (Gambar 1) */
+/* Paksa dia jadi tombol solid maroon */
+header button:nth-child(2) {
+    background: linear-gradient(135deg, #d81b60 0%, #8d2948 100%) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 999px !important;
+    padding: 10px 20px !important;
+}
+
+/* Khusus tombol "Masuk" di Header (Gambar 1) agar tidak aneh */
+header button:nth-child(1) {
+    background: transparent !important;
+    color: #8d2948 !important;
+    border: 1px solid #8d2948 !important;
+    border-radius: 999px !important;
+}
+
+/* 2. PERBAIKI TOMBOL RAKSASA DI MODAL LOGIN (Gambar 2) */
+/* Hapus paksaan flexbox dan glow, kembalikan ke bentuk teks link biasa */
+.zv-dialog-switch {
+    display: block !important;
+    text-align: center !important;
+    margin-top: 20px !important;
+}
+
+.zv-dialog-switch button {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: #8d2948 !important;
+    text-decoration: underline !important;
+    font-size: 14px !important;
+    padding: 8px !important;
+    height: auto !important;
+    display: inline-block !important;
+    margin: 0 8px !important;
+    font-weight: 600 !important;
+}
+
+/* Tombol Submit di Modal Login (yang "Masuk") */
+.zv-dialog-switch + button, 
+form button[type="submit"] {
+    background: linear-gradient(135deg, #d81b60 0%, #8d2948 100%) !important;
+    color: white !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+    margin-top: 16px !important;
+    box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3) !important;
+}
+
+
+/* =========================================
+   FINAL BUG FIX (CLEANUP)
+   ========================================= */
+
+/* 1. PERBAIKI TOMBOL "BUAT PRATINJAU" YANG KOSONG */
+/* Kita kunci targetnya: tombol di dalam card putih */
+div[style*="background-color: #fdfafb"] button, 
+div[style*="background-color: white"] button[style*="border"] {
+    background: #8d2948 !important; 
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* 2. PERBAIKI JARAK MODAL LOGIN YANG TERLALU JAUH */
+.zv-dialog-switch {
+    display: flex !important;
+    flex-direction: column !important; /* Susun ke bawah */
+    gap: 8px !important; /* Jarak antar link dirapatkan */
+    align-items: center !important;
+    margin-top: 16px !important;
+}
+
+.zv-dialog-switch button, 
+.zv-dialog-switch a {
+    margin: 0 !important;
+    padding: 4px 12px !important;
+    height: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    color: #8d2948 !important;
+    text-decoration: underline !important;
+    font-size: 14px !important;
+    width: auto !important; /* Jangan selebar layar */
+}
+
+/* 3. PERBAIKI AVATAR "D" YANG LONJONG */
+/* Target tombol di pojok kanan atas header */
+header > div:last-child button, 
+header > button:last-child,
+header div[style*="border-radius: 999px"] {
+    border-radius: 50% !important; /* Paksa jadi bulat sempurna */
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    aspect-ratio: 1 / 1 !important;
+}
+
+/* Rapikan Input Form di Modal agar tidak tenggelam */
+input {
+    background-color: #f5f5f7 !important;
+    border: 1px solid #e0e0e0 !important;
+    color: #333 !important;
+}
+
+
+/* =========================================
+   MOVA STYLE: CLEAN, MINIMALIST & ICONIC
+   ========================================= */
+
+/* 1. Background Halaman Abu-abu Muda (Seperti MOVA) */
+body, #root {
+    background-color: #f7f8fa !important; 
+}
+
+/* 2. Header Bersih */
+header {
+    background: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05) !important;
+    padding: 12px 16px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+}
+
+/* 3. Tombol Header (Hanya 1, Kotak Elegan) */
+header button {
+    background: #8d2948 !important; /* Maroon */
+    color: white !important;
+    border-radius: 8px !important; /* Kotak membulat tipis */
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    width: auto !important;
+    box-shadow: none !important;
+}
+
+/* 4. Kartu Banner / Hero */
+.zv-card, div[style*="background-color: white"] {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03) !important;
+    border: none !important;
+    margin-bottom: 16px !important;
+    padding: 20px !important;
+}
+
+/* 5. Sembunyikan semua bentuk oval aneh */
+* {
+    border-radius: 12px; /* Standar kotak elegan */
+}
+button {
+    border-radius: 8px !important;
+}
+
+/* 6. Rapikan Input Form Modal Login (Seperti MOVA) */
+input, select, textarea {
+    border-radius: 8px !important;
+    border: 1px solid #e0e0e0 !important;
+    padding: 14px 16px !important;
+    margin-bottom: 12px !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+}
+input:focus {
+    border-color: #8d2948 !important;
+}
+
+/* 7. Tombol Submit (Login/Daftar) */
+button[type="submit"] {
+    background: #8d2948 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+    padding: 16px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin-top: 10px !important;
+    box-shadow: none !important;
+}
+
+/* 8. Sembunyikan link melayang di dalam form */
+.zv-dialog-switch {
+    display: none !important;
+}
+
+/* 9. Tombol Menu Navigasi Bawah (Jika ada) */
+div[style*="justify-content: space-around"] {
+    background: #ffffff !important;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05) !important;
+}
+
+/* =========================================
+   MOVA STYLE: CLEAN, MINIMALIST & ELEGAN
+   ========================================= */
+
+/* 1. SEMBUNYIKAN BLOK HARGA "NORAK" & KATALOG */
+/* Kita sembunyikan kartu yang memiliki garis tepi kiri (style yang sempat kita buat) */
+div[style*="border-left"] {
+    display: none !important;
+}
+
+/* 2. HEADER: SEMBUNYIKAN TOMBOL GANDA */
+/* Sembunyikan tombol kedua di header (Daftar Pelanggan), sisakan 1 tombol Masuk */
+header button:nth-child(2) {
+    display: none !important;
+}
+
+/* Desain 1 tombol sisa di header (Kotak Elegan, Bukan Oval) */
+header button {
+    background: #8d2948 !important; /* Maroon Solid */
+    color: white !important;
+    border-radius: 8px !important; /* Kotak elegan */
+    padding: 10px 24px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    width: auto !important;
+}
+
+/* 3. HANCURKAN SEMUA BENTUK OVAL (TLOR BUSUK) */
+/* Paksa semua tombol menjadi kotak membulat tipis */
+button, 
+a[role="button"],
+.zv-btn {
+    border-radius: 8px !important; 
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+}
+
+/* 4. BERSIHKAN BACKGROUND APLIKASI (Seperti MOVA) */
+body, #root {
+    background-color: #f7f8fa !important; /* Abu-abu sangat muda */
+}
+
+/* 5. KARTU-KARTU PUTIH BERSIH */
+.zv-card, div[style*="background-color: white"] {
+    background: #ffffff !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03) !important;
+    border: none !important;
+    margin-bottom: 16px !important;
+    padding: 20px !important;
+}
+
+/* 6. RAPIKAN FORM INPUT (Seperti MOVA) */
+input, select, textarea {
+    border-radius: 8px !important;
+    border: 1px solid #e0e0e0 !important;
+    padding: 14px 16px !important;
+    margin-bottom: 12px !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #8d2948 !important;
+    outline: none !important;
+}
+
+/* 7. TOMBOL SUBMIT (Login/Daftar) */
+button[type="submit"] {
+    background: #8d2948 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+    padding: 16px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    margin-top: 10px !important;
+    box-shadow: none !important;
+}
+
+/* 8. SEMBUNYIKAN LINK MELAYANG DI DALAM FORM */
+.zv-dialog-switch {
+    display: none !important;
+}
+

@@ -31,7 +31,7 @@ const EMPTY_FORM = {
   notes: "",
 };
 
-const BACKEND_NOTICE = "Ini hanya pratinjau; pesanan belum dikirim atau disimpan. Pengiriman pesanan akan diaktifkan setelah backend order siap.";
+const BACKEND_NOTICE = "Jasa Setrika: Pilot Zona 1 Kabupaten Pandeglang (berbasis koordinat lat/lng) · Zeevanna Jek: Seluruh Kabupaten Pandeglang (jemput maks. 2 km, jarak antar bebas, settlement harian).";
 
 export default function CustomerOrderPreview() {
   const [serviceId, setServiceId] = useState("setrika");
@@ -81,7 +81,7 @@ export default function CustomerOrderPreview() {
           <span className="zv-badge-zone">Kab. Pandeglang</span>
         </div>
         <h1 className="zv-heading">Kebutuhan Layanan Pelanggan</h1>
-        <p className="zv-lead">Isi kebutuhan Anda untuk melihat pratinjau. Form ini tidak mengirim atau menyimpan pesanan.</p>
+        <p className="zv-lead">Isi kebutuhan Anda untuk melihat pratinjau. Lengkapi detail kebutuhan layanan Anda di Kabupaten Pandeglang.</p>
 
         <div className="zv-info-block" role="status">
           <p>{BACKEND_NOTICE}</p>

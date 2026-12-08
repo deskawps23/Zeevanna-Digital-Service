@@ -1,9 +1,15 @@
+import { useState } from "react";
+import PartnerDashboard from "./components/PartnerDashboard.jsx";
 import PortalLayananZeevanna from "./components/PortalLayananZeevanna";
 import DeskawpsRadio from "./components/DeskawpsRadio";
 import PromoInfoPanel from './components/PromoInfoPanel';
 import RuangSantaiPlayer from './components/RuangSantaiPlayer';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './App.css';
+import CustomerDashboard from "./components/CustomerDashboard.jsx";
+import AsasIncPortal from "./components/AsasIncPortal.jsx";
+import SuperAdminVerificationPanel from "./components/SuperAdminVerificationPanel.jsx";
+import AppFooter from "./components/AppFooter.jsx";
 
 const WHATSAPP_ADMIN = import.meta.env.VITE_WA_ADMIN || '6285695272863';
 const WHATSAPP_TAMPIL = '0856-9527-2863';
@@ -204,6 +210,8 @@ function hitungJarakKoordinat(p1, p2) {
 }
 
 export default function App() {
+  const [portalMode, setPortalMode] = useState("customer");
+  const [showPartnerPortal, setShowPartnerPortal] = useState(false);
   const [showDeskawpsRadio, setShowDeskawpsRadio] = React.useState(false);
   const [tabAktif, setTabAktif] = useState('kebutuhan');
   const [layananId, setLayananId] = useState('setrika');

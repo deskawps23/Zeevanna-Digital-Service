@@ -963,3 +963,59 @@ button.zv-tab {
 }
 
 /* Tempelkan blok CSS dari COPY FOR AI di bawah baris ini */
+
+
+/* Rapikan kartu, header, dan tombol thumb-friendly (burgundy, pink, putih tulang, ungu lembut, abu-abu) */
+:root {
+  --zv-burgundy: #6b162d;
+  --zv-burgundy-dark: #4c0e1f;
+  --zv-pink-soft: #fde8ef;
+  --zv-bone: #faf6f2;
+  --zv-lilac: #efe9f7;
+  --zv-gray-border: #e3dce0;
+  --zv-text-muted: #5c5358;
+}
+
+.zv-card,
+.zv-welcome,
+.zv-panel {
+  background: var(--zv-bone);
+  border: 1px solid var(--zv-gray-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(76, 14, 31, 0.04);
+}
+
+.zv-button,
+.zv-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+  background: var(--zv-burgundy);
+  color: #ffffff;
+  border: 1px solid var(--zv-burgundy);
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.zv-button:active,
+.zv-btn:active {
+  transform: scale(0.99);
+  background: var(--zv-burgundy-dark);
+}
+
+.zv-button.secondary,
+.zv-btn-secondary {
+  background: var(--zv-pink-soft);
+  color: var(--zv-burgundy-dark);
+  border: 1px solid #e7c5d2;
+}
+
+.zv-kicker,
+.zv-badge {
+  background: var(--zv-lilac);
+  color: var(--zv-burgundy-dark);
+  border-radius: 999px;
+  padding: 3px 10px;
+  display: inline-block;
+}
