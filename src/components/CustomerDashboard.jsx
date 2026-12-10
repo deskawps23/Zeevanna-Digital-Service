@@ -242,7 +242,7 @@ export default function CustomerDashboard({ user, onLogout }) {
             {loadingOrders ? (
               <p className="zv-hero-sub">Memuat riwayat pesanan…</p>
             ) : orders.length === 0 ? (
-              <p className="zv-hero-sub">Belum ada pesanan tercatat untuk akun ini.</p>
+              <p className="zv-hero-sub">Riwayat Pesanan tercatat untuk akun ini.</p>
             ) : (
               <div className="zv-menu-list-card">
                 {orders.map((ord) => (

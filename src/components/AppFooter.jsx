@@ -53,15 +53,8 @@ export default function AppFooter({
           ASAS, inc.
         </button>
         {" - ASAS group global world • "}
-        <button
-          type="button"
-          className="zv-footer-action"
-          onClick={handleSuperAdminClick}
-        >
-          Super Admin
-        </button>
-      </p>
-      <p className="zv-footer-credit">created design &amp; development by deskawps</p>
+</p>
+      <p className="zv-footer-credit">created design &amp; development by deskawps Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</p>
     </footer>
   );
 }
