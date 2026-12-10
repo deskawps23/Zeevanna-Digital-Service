@@ -249,8 +249,7 @@ export default function CustomerApp({ user, profile, onLogout }) {
         {active === "chat" && (
           <section className="customer-page">
             <PageIntro eyebrow="CHAT" title="Percakapan layanan" text="Chat hanya akan tersedia setelah backend percakapan dan aturan participant terverifikasi." />
-            <EmptyCard title="Chat belum tersedia" text="Tidak ada percakapan dummy. Akses chat akan dibuka setelah backend aman siap." />
-          </section>
+            </section>
         )}
         {active === "account" && (
           <section className="customer-page customer-account-page">

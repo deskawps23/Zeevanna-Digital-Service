@@ -1291,3 +1291,10 @@ button.zv-footer-action {
   margin: 0 !important;
   padding: 0 !important;
 }
+
+
+/* Cegah bar navigasi ganda muncul dua kali di atas dan di bawah dalam satu halaman */
+.zv-role-main + .zv-role-nav,
+footer.zv-site-footer ~ div[style*="justify-content: space-around"] {
+  display: none !important;
+}
