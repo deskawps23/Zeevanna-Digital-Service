@@ -1227,3 +1227,33 @@ footer.zv-site-footer button.zv-footer-action:active {
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+
+/* Pastikan tombol Keluar dari Akun (.zv-btn-secondary & .zv-logout-btn) selalu terbaca jelas */
+button.zv-btn-secondary,
+.zv-btn-secondary,
+button.zv-logout-btn,
+.zv-logout-btn {
+  color: #6d1d3a !important;
+  background: #fdf2f5 !important;
+  border: 1px solid #6d1d3a !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  padding: 8px 14px !important;
+  min-height: 38px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+}
+button.zv-btn-secondary:hover,
+.zv-btn-secondary:hover,
+button.zv-logout-btn:hover,
+.zv-logout-btn:hover {
+  background: #6d1d3a !important;
+  color: #ffffff !important;
+}
