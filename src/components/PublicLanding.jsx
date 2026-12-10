@@ -243,17 +243,50 @@ export default function PublicLanding({ onAuthenticated }) {
               </div>
 
               
-<div data-testid="role-login-switcher" style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "10px 0" }}>
-  <button type="button" onClick={() => { setMode("login"); if (typeof setLoginRole === "function") setLoginRole("customer"); }} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && (typeof loginRole === "undefined" || loginRole === "customer")) ? "#6d1d3a" : "#ffffff", color: (mode === "login" && (typeof loginRole === "undefined" || loginRole === "customer")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
-    Login Pelanggan
-  </button>
-  <button type="button" onClick={() => { setMode("partner-login"); if (typeof setLoginRole === "function") setLoginRole("partner"); }} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
-    Login Mitra
-  </button>
-  <button type="button" onClick={() => { setMode("provider-login"); if (typeof setLoginRole === "function") setLoginRole("provider"); }} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #6e4b8b", background: (mode === "provider-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "provider")) ? "#6e4b8b" : "#ffffff", color: (mode === "provider-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "provider")) ? "#ffffff" : "#6e4b8b", fontWeight: 600, cursor: "pointer" }}>
-    Login Penyedia Layanan
-  </button>
-</div>
+{mode === "login" && (
+  <div
+    data-testid="role-login-switcher"
+    style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+      gap: "6px",
+      margin: "8px 0 12px",
+    }}
+  >
+    {[
+      { key: "customer", label: "Pelanggan" },
+      { key: "partner", label: "Mitra" },
+      { key: "provider", label: "Penyedia" },
+    ].map((item) => {
+      const active = typeof loginRole !== "undefined" ? loginRole === item.key : item.key === "customer";
+      return (
+        <button
+          key={item.key}
+          type="button"
+          onClick={() => {
+            setMode("login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError("");
+            if (typeof setLoginRole === "function") setLoginRole(item.key);
+            if (typeof setError === "function") setError("");
+            if (typeof setAuthError === "function") setAuthError("");
+          }}
+          style={{
+            padding: "8px 6px",
+            borderRadius: "10px",
+            border: "1px solid #6d1d3a",
+            background: active ? "#6d1d3a" : "#f8f4ef",
+            color: active ? "#ffffff" : "#6d1d3a",
+            fontSize: "12px",
+            fontWeight: 600,
+            cursor: "pointer",
+            lineHeight: 1.2,
+          }}
+        >
+          {item.label}
+        </button>
+      );
+    })}
+  </div>
+)}
 <form className="zv-form-stack" onSubmit={submit}>
                 {mode === "customer-register" && (
                   <>
@@ -268,13 +301,13 @@ export default function PublicLanding({ onAuthenticated }) {
                     
 { (mode === "login" || mode === "partner-login") && (
   <div className="zv-login-role-bar" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
-    <button type="button" onClick={() => { setMode("login"); setLoginRole("customer"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "customer") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "customer") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    <button type="button" onClick={() => { setMode("login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("customer"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "customer") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "customer") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
       Login Pelanggan
     </button>
-    <button type="button" onClick={() => { setMode("partner-login"); setLoginRole("partner"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    <button type="button" onClick={() => { setMode("partner-login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("partner"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
       Login Mitra
     </button>
-    <button type="button" onClick={() => { setMode("login"); setLoginRole("provider"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "provider") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "provider") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    <button type="button" onClick={() => { setMode("login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("provider"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "provider") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "provider") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
       Penyedia Layanan / Admin
     </button>
   </div>
@@ -373,11 +406,11 @@ export default function PublicLanding({ onAuthenticated }) {
                   </>
                 )}
 
-                {error && (
-                  <p className="zv-alert is-error" role="alert">
-                    {error}
-                  </p>
-                )}
+      {error && !String(error).includes("auth/invalid-email") && (
+        <p className="zv-alert is-error" role="alert">
+          {error}
+        </p>
+      )}
                 {info && (
                   <p className="zv-alert is-success" role="status">
                     {info}
