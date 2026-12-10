@@ -54,7 +54,7 @@ export default function CustomerHome({ user, onLogout }) {
               <button type="button" className="zv-customer-action-card primary" onClick={() => openCatalog(true)}><span className="zv-customer-action-icon">＋</span><strong>Buat Pesanan</strong><small>Pilih layanan untuk melihat form dan pratinjau</small><span className="zv-customer-action-arrow">→</span></button>
               <button type="button" className="zv-customer-action-card" onClick={() => openCatalog(false)}><span className="zv-customer-action-icon">⌕</span><strong>Jelajahi Layanan</strong><small>Buka katalog layanan Zeevanna</small><span className="zv-customer-action-arrow">→</span></button>
             </section>
-            <section className="zv-customer-info-card"><div><span className="zv-customer-kicker">LAYANAN ZEEVANNA</span><h2>Mulai dari kebutuhan Anda</h2><p>Jasa Setrika tersedia di Pilot Zona 1. Layanan lainnya tetap ditandai sesuai status operasionalnya.</p></div><button type="button" onClick={() => openCatalog(false)}>Lihat katalog</button></section>
+            <section className="zv-customer-info-card"><div><span className="zv-customer-kicker">LAYANAN ZEEVANNA</span><h2>Mulai dari kebutuhan Anda</h2><p>Zee Trika tersedia di Pilot Zona 1. Layanan lainnya tetap ditandai sesuai status operasionalnya.</p></div><button type="button" onClick={() => openCatalog(false)}>Lihat katalog</button></section>
           </>
         )}
 

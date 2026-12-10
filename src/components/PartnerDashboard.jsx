@@ -22,12 +22,12 @@ const STARTER_KIT_ITEMS = [
   {
     code: "SK-01",
     title: "SOP Layanan Harian & Kerapian",
-    desc: "Panduan penerimaan, pengerjaan Jasa Setrika di Pilot Zona 1 Pandeglang, serah terima, dan pembaruan status pesanan.",
+    desc: "Panduan penerimaan, pengerjaan Zee Trika di Pilot Zona 1 Pandeglang, serah terima, dan pembaruan status pesanan.",
   },
   {
     code: "SK-02",
     title: "Skema Kerja & Settlement Harian",
-    desc: "Untuk Zeevanna jek berlaku tarif berbasis jarak dengan penyelesaian (settlement) harian. Rincian bagi hasil bersifat rahasia (khusus Super Admin & CFO).",
+    desc: "Untuk Vanna Jek berlaku tarif berbasis jarak dengan penyelesaian (settlement) harian. Rincian bagi hasil bersifat rahasia (khusus Super Admin & CFO).",
   },
   {
     code: "SK-03",
@@ -191,9 +191,9 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
         <section className="zv-hero-banner-card" aria-label="Ringkasan mitra">
           <h1 className="zv-hero-title">Portal Mitra — {mitraLabel}</h1>
           <p className="zv-hero-sub">
-            Fokus operasional publik saat ini pada <strong>Jasa Setrika</strong> di{" "}
+            Fokus operasional publik saat ini pada <strong>Zee Trika</strong> di{" "}
             <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> serta dukungan mitra{" "}
-            <strong>Zeevanna jek</strong> (tarif berbasis jarak &amp; <em>settlement</em> harian).
+            <strong>Vanna Jek</strong> (tarif berbasis jarak &amp; <em>settlement</em> harian).
           </p>
         </section>
 
@@ -365,8 +365,8 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
                 <label className="zv-input-group">
                   <span>Jenis Kemitraan</span>
                   <select value={form.roleType} onChange={setField("roleType")}>
-                    <option value="ironing">Mitra Jasa Setrika (Pilot Zona 1)</option>
-                    <option value="jek">Mitra Driver Zeevanna jek (Settlement Harian)</option>
+                    <option value="ironing">Mitra Zee Trika (Pilot Zona 1)</option>
+                    <option value="jek">Mitra Driver Vanna Jek (Settlement Harian)</option>
                   </select>
                 </label>
 
@@ -508,12 +508,12 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
               <div className="zv-hero-banner-card">
                 <p className="zv-hero-sub">
                   <strong>1. Ruang Lingkup:</strong> Peluncuran awal publik difokuskan pada{" "}
-                  <strong>Jasa Setrika</strong> di <strong>Pilot Zona 1 Kabupaten Pandeglang</strong>,
+                  <strong>Zee Trika</strong> di <strong>Pilot Zona 1 Kabupaten Pandeglang</strong>,
                   sedangkan layanan lain ditampilkan sebagai pratinjau/informasi alur.
                 </p>
                 <p className="zv-hero-sub">
                   <strong>2. Skema Kerja &amp; Settlement:</strong> Mitra pengemudi{" "}
-                  <strong>Zeevanna jek</strong> menggunakan tarif berbasis jarak dengan penyelesaian (
+                  <strong>Vanna Jek</strong> menggunakan tarif berbasis jarak dengan penyelesaian (
                   <em>settlement</em>) <strong>harian</strong>.
                 </p>
                 <p className="zv-hero-sub">
@@ -697,9 +697,9 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
         <section className="zv-hero-banner-card" aria-label="Ringkasan mitra">
           <h1 className="zv-hero-title">Portal Mitra — {mitraLabel}</h1>
           <p className="zv-hero-sub">
-            Permintaan pelanggan aktif untuk <strong>Jasa Setrika</strong> di{" "}
+            Permintaan pelanggan aktif untuk <strong>Zee Trika</strong> di{" "}
             <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> serta skema{" "}
-            <strong>Zeevanna jek</strong> (tarif berbasis jarak &amp; <em>settlement</em> harian).
+            <strong>Vanna Jek</strong> (tarif berbasis jarak &amp; <em>settlement</em> harian).
           </p>
         </section>
 
@@ -860,8 +860,8 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
                 <label className="zv-input-group">
                   <span>Jenis Kemitraan</span>
                   <select value={form.roleType} onChange={setField("roleType")}>
-                    <option value="ironing">Mitra Jasa Setrika (Pilot Zona 1)</option>
-                    <option value="jek">Mitra Driver Zeevanna jek (Settlement Harian)</option>
+                    <option value="ironing">Mitra Zee Trika (Pilot Zona 1)</option>
+                    <option value="jek">Mitra Driver Vanna Jek (Settlement Harian)</option>
                   </select>
                 </label>
 
@@ -1038,3 +1038,5 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
     </div>
   );
 }
+
+</>

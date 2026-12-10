@@ -11,10 +11,10 @@ import AppFooter from "./AppFooter.jsx";
 import LogoZeevanna, { RunningTextBanner } from "./LogoZeevanna.jsx";
 
 const SERVICES = [
-  { id: "jek", label: "Zeevanna jek", note: "Antar jemput per jarak" },
-  { id: "laundry", label: "Laundry", note: "Cuci bersih & wangi" },
-  { id: "iron", label: "Setrika", note: "Pilot Zona 1 Pandeglang" },
-  { id: "cleaning", label: "Cleaning service", note: "Bersih hunian & ruang" },
+  { id: "jek", label: "Vanna Jek", note: "Antar jemput per jarak" },
+  { id: "laundry", label: "Vanna Laundry", note: "Cuci bersih & wangi" },
+  { id: "iron", label: "Zee Trika", note: "Pilot Zona 1 Pandeglang" },
+  { id: "cleaning", label: "Zee Clean", note: "Bersih hunian & ruang" },
   { id: "other", label: "Lainnya", note: "Layanan pendukung" },
 ];
 
@@ -131,7 +131,7 @@ export default function PublicLanding({ onAuthenticated }) {
             type="search"
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Cari layanan (Zeevanna jek, Laundry, Setrika, Cleaning)..."
+            placeholder="Cari layanan (Vanna Jek, Laundry, Zee Trika, Cleaning)..."
             aria-label="Cari layanan"
           />
         </div>
@@ -200,7 +200,8 @@ export default function PublicLanding({ onAuthenticated }) {
                 <button
                   key={srv.id}
                   type="button"
-                  className={`zv-five-item ${selectedService === srv.id ? "is-selected" : ""}`}
+                  data-service-id={srv.id}
+              className={`zv-five-item ${selectedService === srv.id ? "is-selected" : ""}`}
                   onClick={() => focusFormMode("customer-register", srv.id)}
                 >
                   <span className="zv-five-title">{srv.label}</span>
@@ -316,10 +317,10 @@ export default function PublicLanding({ onAuthenticated }) {
                     <label className="zv-input-group">
                       <span>Peran Mitra</span>
                       <select value={form.partnerType} onChange={set("partnerType")}>
-                        <option value="jek">Zeevanna jek</option>
-                        <option value="ironing">Setrika</option>
-                        <option value="cleaning">Cleaning service</option>
-                        <option value="laundry">Laundry</option>
+                        <option value="jek">Vanna Jek</option>
+                        <option value="ironing">Zee Trika</option>
+                        <option value="cleaning">Zee Clean</option>
+                        <option value="laundry">Zee House Laundry</option>
                       </select>
                     </label>
                     {form.partnerType === "jek" && (
@@ -369,32 +370,87 @@ export default function PublicLanding({ onAuthenticated }) {
             </section>
           </>
         ) : (
-          <section className="zv-profile-sheet" aria-label="Menu akun dan layanan">
-            <div className="zv-profile-head-card">
-              <div className="zv-profile-avatar-ring">
-                <LogoZeevanna subtitle="" />
-              </div>
-              <div className="zv-profile-greeting">
-                <strong>Akun Zeevanna</strong>
-                <span>Kelola akses pelanggan, masuk akun, atau pendaftaran mitra</span>
-              </div>
-            </div>
+        <section className="zv-go-akun zv-go-fullpage" aria-label="Menu Akun Zeevanna Digital & Service">
+                  <div className="zv-go-hero">
+                    <div className="zv-go-profile-card">
+                      <div className="zv-go-avatar" aria-hidden="true">ZV</div>
+                      <div className="zv-go-id">
+                        <div className="zv-go-name">Deska Wiata Praja S</div>
+                        <div className="zv-go-sub">deskawiyatapraja@gmail.com • +62 856-9527-2863</div>
+                        <span className="zv-go-tag">Zeevanna Digital &amp; Service</span>
+                      </div>
+                      <button type="button" className="zv-go-edit-btn" onClick={() => focusFormMode("login")} aria-label="Masuk atau edit profil">✎</button>
+                    </div>
+                    <div className="zv-go-chain-strip">
+                      <span className="zv-go-chain-left">⛓️ <strong>Zeevanna Blockchain</strong> • Kurva Blok</span>
+                      <span className="zv-go-chain-right">Verified ›</span>
+                    </div>
+                  </div>
 
-            <div className="zv-menu-list-card">
-              <button type="button" className="zv-menu-row" onClick={() => focusFormMode("login")}>
-                <span>Masuk ke Akun</span>
-                <span className="zv-menu-arrow">&rsaquo;</span>
-              </button>
-              <button type="button" className="zv-menu-row" onClick={() => focusFormMode("customer-register")}>
-                <span>Registrasi Pelanggan Baru</span>
-                <span className="zv-menu-arrow">&rsaquo;</span>
-              </button>
-              <button type="button" className="zv-menu-row" onClick={() => focusFormMode("partner-application")}>
-                <span>Formulir Pendaftaran Mitra</span>
-                <span className="zv-menu-arrow">&rsaquo;</span>
-              </button>
-            </div>
-          </section>
+                  <div className="zv-go-section-label">Preferensi</div>
+                  <div className="zv-go-group">
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("login")}>
+                      <span className="zv-go-ic">🔒</span>
+                      <span className="zv-go-text"><strong>Keamanan akun</strong><small>Atur PIN &amp; verifikasi sesi</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("customer-register", "laundry")}>
+                      <span className="zv-go-ic">💎</span>
+                      <span className="zv-go-text"><strong>Zee House</strong><small>Paket rutin &amp; perawatan rumah</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("customer-register", "iron")}>
+                      <span className="zv-go-ic">💳</span>
+                      <span className="zv-go-text"><strong>Vanna Pay</strong><small>Saldo, QRIS, atau COD</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("customer-register", "cleaning")}>
+                      <span className="zv-go-ic">👥</span>
+                      <span className="zv-go-text"><strong>Zee Trika &amp; Keluarga <em className="zv-go-badge">Zona 1</em></strong><small>Zee Trika Zona 1 Pandeglang &amp; keluarga</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("customer-register", "jek")}>
+                      <span className="zv-go-ic">📍</span>
+                      <span className="zv-go-text"><strong>Vanna Go</strong><small>Titik jemput, rute &amp; alamat tersimpan</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                  </div>
+
+                  <div className="zv-go-section-label">Lebih banyak dari Zeevanna</div>
+                  <div className="zv-go-group">
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("customer-register", "other")}>
+                      <span className="zv-go-ic">🏢</span>
+                      <span className="zv-go-text"><strong>Profil bisnis</strong><small>Kebutuhan kantor &amp; instansi</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("partner-register", "jek")}>
+                      <span className="zv-go-ic">🛵</span>
+                      <span className="zv-go-text"><strong>Mitra Vanna Jek &amp; Zee Clean</strong><small>Pendaftaran mitra ojek &amp; kebersihan</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("customer-register")}>
+                      <span className="zv-go-ic">🎟️</span>
+                      <span className="zv-go-text"><strong>Zee Clean &amp; Voucher</strong><small>Layanan kebersihan &amp; promo referal</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                  </div>
+
+                  <div className="zv-go-section-label">Lainnya</div>
+                  <div className="zv-go-group">
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("login")}>
+                      <span className="zv-go-ic">🎧</span>
+                      <span className="zv-go-text"><strong>Bantuan &amp; laporan</strong><small>Pusat bantuan layanan</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                    <button type="button" className="zv-go-item" onClick={() => focusFormMode("login")}>
+                      <span className="zv-go-ic">📄</span>
+                      <span className="zv-go-text"><strong>Ketentuan &amp; Privasi</strong><small>Aturan &amp; perlindungan data</small></span>
+                      <span className="zv-go-arr">›</span>
+                    </button>
+                  </div>
+
+                  <div className="zv-go-ver">Versi aplikasi 5.85.1 • Zeevanna Digital &amp; Service</div>
+                </section>
         )}
 
         <AppFooter />

@@ -33,12 +33,12 @@ export function PartnerPendingScreen({ profile, onLogout }) {
           
 <div className="zv-card" style={{ marginTop: "12px", marginBottom: "12px" }}>
   <div className="zv-kicker">OPERASIONAL & KEMITRAAN MITRA</div>
-  <h3 style={{ margin: "6px 0" }}>Zeevanna Jek & Jasa Setrika</h3>
+  <h3 style={{ margin: "6px 0" }}>Vanna Jek & Zee Trika</h3>
   <p style={{ margin: "4px 0", fontSize: "14px" }}>
-    <strong>Zeevanna Jek:</strong> Seluruh Kabupaten Pandeglang · Radius jemput maks. <strong>2 km</strong> · Jarak antar bebas · Settlement <strong>harian</strong>.
+    <strong>Vanna Jek:</strong> Seluruh Kabupaten Pandeglang · Radius jemput maks. <strong>2 km</strong> · Jarak antar bebas · Settlement <strong>harian</strong>.
   </p>
   <p style={{ margin: "4px 0", fontSize: "14px" }}>
-    <strong>Jasa Setrika:</strong> Mulai <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> berbasis koordinat (<code>lat</code>/<code>lng</code>).
+    <strong>Zee Trika:</strong> Mulai <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> berbasis koordinat (<code>lat</code>/<code>lng</code>).
   </p>
   <ul style={{ paddingLeft: "18px", margin: "8px 0 0", fontSize: "13px", lineHeight: 1.55 }}>
     <li><strong>PKS Kemitraan:</strong> Perjanjian Kerja Sama kemitraan aktif.</li>
@@ -63,7 +63,7 @@ export default function PartnerApp({ user, profile, onLogout }) {
 
   return (
     <div className="zv-role-app partner-app">
-      <RoleHeader title="Portal Operasional Mitra" user={name} onAccount={() => setActive("account")} />
+      <RoleHeader title="Portal Operasional Mitra" user={name} />
       <RoleNav items={NAV} active={active} onSelect={setActive} />
       <main className="zv-role-main">
         {active === "home" && (

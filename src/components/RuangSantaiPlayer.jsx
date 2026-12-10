@@ -10,7 +10,7 @@ const STASIUN = [
 const IKLAN_BAWAAN = [
   { id: "perumahan", kategori: "IKLAN PERUMAHAN", judul: "Hunian Nyaman & Strategis Area Pandeglang", ringkas: "Cicilan ringan, lokasi asri dekat akses kota & fasilitas umum. Cocok untuk keluarga muda.", cta: "Tanya Promo Rumah WA", wa: "6285695272863", aktif: true },
   { id: "musik", kategori: "PROMO MUSIK & SIARAN", judul: "Promosikan Lagu, Kanal Live & Request Musik", ringkas: "Tayangkan rilis lagu, cover, atau kanal siaran musik langsung di Ruang Santai Zeevanna.", cta: "Promo Musik via WA", wa: "6285695272863", aktif: true },
-  { id: "jasa", kategori: "SPOTLIGHT ZONA 1", judul: "Jasa Setrika & Layanan Harian Pandeglang", ringkas: "Layanan rapi & tepat waktu untuk area Pandeglang, Majasari, Karangtanjung, Cadasari, Koroncong & Kaduhejo.", cta: "Pesan Layanan WA", wa: "6285695272863", aktif: true }
+  { id: "jasa", kategori: "SPOTLIGHT ZONA 1", judul: "Zee Trika & Layanan Harian Pandeglang", ringkas: "Layanan rapi & tepat waktu untuk area Pandeglang, Majasari, Karangtanjung, Cadasari, Koroncong & Kaduhejo.", cta: "Pesan Layanan WA", wa: "6285695272863", aktif: true }
 ];
 
 const STORAGE_KEY = "zv_ruang_promo_v1";

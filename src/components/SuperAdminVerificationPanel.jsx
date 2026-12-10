@@ -5,7 +5,7 @@ const INITIAL_QUEUE = [
   {
     id: "ZV-VER-01",
     unit: "Zeevanna Digital & Service",
-    category: "Mitra Jasa Setrika • Pilot Zona 1 Pandeglang",
+    category: "Mitra Zee Trika • Pilot Zona 1 Pandeglang",
     subject: "Verifikasi Akun & Kelayakan Operasional Mitra",
     status: "active",
     verified: false,

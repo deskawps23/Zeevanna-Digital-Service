@@ -9,14 +9,14 @@ import LogoZeevanna, { RunningTextBanner } from "./LogoZeevanna.jsx";
 
 const ACTIVE_PILOT_SERVICE = {
   id: "iron",
-  name: "Setrika (Jasa Setrika)",
+  name: "Setrika (Zee Trika)",
   zone: "Pilot Zona 1 • Kabupaten Pandeglang",
   desc: "Layanan setrika rapi harian untuk area Pilot Zona 1 Kabupaten Pandeglang.",
   statusLabel: "Aktif di Zona 1",
 };
 
 const PREVIEW_SERVICES = [
-  { id: "jek", name: "Zeevanna jek", note: "Tarif per jarak • Settlement harian" },
+  { id: "jek", name: "Vanna Jek", note: "Tarif per jarak • Settlement harian" },
   { id: "laundry", name: "Laundry", note: "Preview layanan • Cuci & lipat" },
   { id: "cleaning", name: "Cleaning service", note: "Preview layanan • Kebersihan ruang" },
   { id: "other", name: "Lainnya", note: "Layanan pendukung lokal" },
@@ -279,7 +279,7 @@ export default function CustomerDashboard({ user, onLogout }) {
                 <strong>Setrika</strong> di <strong>Pilot Zona 1 Kabupaten Pandeglang</strong>.
               </p>
               <p className="zv-hero-sub">
-                Untuk layanan <strong>Zeevanna jek</strong>, sistem dirancang dengan tarif berbasis jarak dan penyelesaian harian (*settlement* harian).
+                Untuk layanan <strong>Vanna Jek</strong>, sistem dirancang dengan tarif berbasis jarak dan penyelesaian harian (*settlement* harian).
               </p>
             </div>
           </section>

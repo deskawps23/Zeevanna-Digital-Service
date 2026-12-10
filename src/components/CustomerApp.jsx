@@ -14,7 +14,7 @@ const NAV = [
 const SERVICE_SHORTCUTS = [
   {
     id: "setrika",
-    title: "Jasa Setrika",
+    title: "Zee Trika",
     status: "AKTIF • PILOT ZONA 1",
     statusClass: "active",
     description: "Isi kebutuhan setrika Anda untuk melihat pratinjau layanan.",
@@ -22,7 +22,7 @@ const SERVICE_SHORTCUTS = [
   },
   {
     id: "jek",
-    title: "Zeevanna Jek",
+    title: "Vanna Jek",
     status: "PRATINJAU",
     statusClass: "preview",
     description: "Lihat pratinjau titik jemput dan tujuan. Belum ada pemesanan aktif.",
@@ -35,9 +35,155 @@ export default function CustomerApp({ user, profile, onLogout }) {
   const name = profile?.displayName || user?.displayName || user?.email?.split("@")[0] || "Pelanggan";
   const firstName = name.trim().split(/\s+/)[0] || "Pelanggan";
 
+  const [menuDrawerOpen, setMenuDrawerOpen] = useState(false);
+  const [prefDrawerOpen, setPrefDrawerOpen] = useState(false);
+  const [preferredZone, setPreferredZone] = useState("Zona 1 - Kab. Pandeglang");
+  const [previewNotice, setPreviewNotice] = useState(true);
+
   return (
     <div className="zv-role-app customer-app">
-      <RoleHeader title="Ruang Pelanggan" user={name} onAccount={() => setActive("account")} />
+      <RoleHeader title="Ruang Pelanggan" user={name} />
+      {active === "home" && (
+        <>
+<button
+            type="button"
+            onClick={() => {
+              setPrefDrawerOpen((v) => !v);
+              setMenuDrawerOpen(false);
+            }}
+            aria-expanded={prefDrawerOpen}
+            aria-label="Buka tab preferensi melalui menu hamburger"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "7px 14px",
+              borderRadius: "9px",
+              border: "1px solid #6d1d3a",
+              background: prefDrawerOpen ? "#6d1d3a" : "#ffffff",
+              color: prefDrawerOpen ? "#ffffff" : "#6d1d3a",
+              fontWeight: 600,
+              fontSize: "12.5px",
+              cursor: "pointer",
+            }}
+          >
+            <span aria-hidden="true" style={{ fontSize: "15px", lineHeight: 1 }}>☰</span>
+            <span>Preferensi</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMenuDrawerOpen((v) => !v);
+              setPrefDrawerOpen(false);
+            }}
+            aria-expanded={menuDrawerOpen}
+            style={{
+              padding: "6px 10px",
+              borderRadius: "8px",
+              border: "1px solid #e5d2da",
+              background: "#ffffff",
+              color: "#2a151e",
+              fontWeight: 600,
+              fontSize: "12px",
+              cursor: "pointer",
+            }}
+          >
+            Layanan
+          </button>
+        </>
+      )}
+
+      {menuDrawerOpen && (
+        <div
+          style={{
+            margin: "10px 14px 0",
+            padding: "12px",
+            borderRadius: "12px",
+            background: "#ffffff",
+            border: "1px solid #ead6de",
+          }}
+        >
+          <div style={{ fontSize: "12px", fontWeight: 700, color: "#6d1d3a", marginBottom: "8px" }}>
+            Menu Cepat Layanan Zee &amp; Vanna
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "8px" }}>
+            {(Array.isArray(NAV) ? NAV : []).map((item) => (
+              <button
+                key={item.id || item.key || item.label}
+                type="button"
+                onClick={() => {
+                  const target = item.id || item.key;
+                  if (target) setActive(target);
+                  setMenuDrawerOpen(false);
+                }}
+                style={{
+                  padding: "6px 10px",
+                  borderRadius: "8px",
+                  border: "1px solid #e5d2da",
+                  background: "#fdf8f9",
+                  color: "#2a151e",
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {item.icon ? `${item.icon} ` : ""}{item.label || item.title}
+              </button>
+            ))}
+          </div>
+          <div style={{ fontSize: "11.5px", color: "#5c4750" }}>
+            Zee: Zee Trika (Pilot Zona 1 Pandeglang), Zee Clean, Zee House • Vanna: Vanna Jek, Vanna Go, Vanna Laundry, Vanna Pay
+          </div>
+        </div>
+      )}
+
+      {prefDrawerOpen && (
+        <div
+          style={{
+            margin: "10px 14px 0",
+            padding: "12px",
+            borderRadius: "12px",
+            background: "#ffffff",
+            border: "1px solid #ead6de",
+            fontSize: "12.5px",
+            color: "#2a151e",
+          }}
+        >
+          <div style={{ fontWeight: 700, color: "#6d1d3a", marginBottom: "8px" }}>
+            ⚙ Preferensi Ruang Pelanggan
+          </div>
+          <label style={{ display: "block", marginBottom: "8px", fontSize: "12px" }}>
+            Wilayah / Zona Layanan:
+            <select
+              value={preferredZone}
+              onChange={(e) => setPreferredZone(e.target.value)}
+              style={{
+                display: "block",
+                width: "100%",
+                marginTop: "4px",
+                padding: "7px 10px",
+                borderRadius: "8px",
+                border: "1px solid #d4b8c4",
+                background: "#fdf8f9",
+                color: "#2a151e",
+              }}
+            >
+              <option value="Zona 1 - Kab. Pandeglang">Zona 1 - Kab. Pandeglang (Pilot Zee Trika)</option>
+              <option value="Kab. Pandeglang (Vanna Jek)">Kab. Pandeglang (Vanna Jek Tarif Jarak &amp; Settlement Harian)</option>
+            </select>
+          </label>
+          <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px" }}>
+            <input
+              type="checkbox"
+              checked={previewNotice}
+              onChange={(e) => setPreviewNotice(e.target.checked)}
+            />
+            <span>Tampilkan catatan pratinjau lokal sebelum kirim</span>
+          </label>
+        </div>
+      )}
+
       <RoleNav items={NAV} active={active} onSelect={setActive} />
       <main className="zv-role-main">
         {active === "home" && (
@@ -53,7 +199,7 @@ export default function CustomerApp({ user, profile, onLogout }) {
                 <span>Akun aktif</span>
               </div>
               <div className="customer-hero-actions">
-                <button className="zv-button" type="button" onClick={() => setActive("message")}>Buat pratinjau</button>
+                <button className="zv-button zv-hero-primary" type="button" onClick={() => setActive("message")}>Buat pratinjau</button>
                 <button className="zv-button light" type="button" onClick={() => setActive("account")}>Lihat akun</button>
               </div>
             </section>
@@ -171,14 +317,71 @@ export function RoleHeader({ title, user, onAccount }) {
   );
 }
 
-export function RoleNav({ items, active, onSelect, mobile = false }) {
+export function RoleNav({ items = [], active, onSelect, mobile = false }) {
+  const resolveIcon = (item) => {
+    if (item?.icon) return item.icon;
+    const key = String(item?.id || item?.key || item?.label || "").toLowerCase();
+    if (key.includes("home") || key.includes("beranda")) return "⌂";
+    if (key.includes("msg") || key.includes("pesan") || key.includes("order_form")) return "+";
+    if (key.includes("order") || key.includes("pesanan")) return "◫";
+    if (key.includes("chat")) return "💬";
+    if (key.includes("acc") || key.includes("akun") || key.includes("profil")) return "◉";
+    return "•";
+  };
+
   return (
-    <nav className={`zv-role-nav ${mobile ? "mobile" : "desktop"}`} aria-label="Navigasi aplikasi">
-      {items.map((item) => (
-        <button key={item.id} type="button" className={active === item.id ? "active" : ""} onClick={() => onSelect(item.id)}>
-          <span>{item.icon}</span>{mobile ? <small>{item.label}</small> : item.label}
-        </button>
-      ))}
+    <nav
+      className={mobile ? "zv-role-nav zv-role-nav-mobile" : "zv-role-nav"}
+      aria-label="Navigasi Ruang Pelanggan"
+    >
+      {(Array.isArray(items) ? items : []).map((item) => {
+        const key = item.id || item.key || item.label;
+        const isActive = active === key;
+        const label = item.label || item.title || key;
+        return (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onSelect && onSelect(key)}
+            aria-current={isActive ? "page" : undefined}
+            className={isActive ? "zv-role-nav-btn is-active" : "zv-role-nav-btn"}
+            style={{
+              display: "inline-flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "3px",
+              minWidth: "56px",
+              padding: "6px 8px",
+              borderRadius: "10px",
+              overflow: "visible",
+            }}
+          >
+            <span
+              className="zv-role-nav-icon"
+              aria-hidden="true"
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.15,
+                display: "inline-block",
+                minHeight: "18px",
+              }}
+            >
+              {resolveIcon(item)}
+            </span>
+            <span
+              className="zv-role-nav-label"
+              style={{
+                fontSize: "11px",
+                lineHeight: 1.2,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {label}
+            </span>
+          </button>
+        );
+      })}
     </nav>
   );
 }
@@ -203,6 +406,9 @@ export function Profile({ user, profile }) {
         <span>{profile?.email || user?.email || "Email belum tersedia"}</span>
         <span>{profile?.phone || "Kontak belum tersedia"}</span>
       </div>
-    </div>
+      </div>
+    
   );
 }
+
+

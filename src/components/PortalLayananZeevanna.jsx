@@ -11,15 +11,15 @@ export default function PortalLayananZeevanna({
     {
       id: 'jasa-setrika',
       badge: 'AKTIF • PILOT ZONA 1',
-      judul: 'Jasa Setrika',
+      judul: 'Zee Trika',
       subjudul: 'Kabupaten Pandeglang • Rp 5.000/kg',
       deskripsi:
         'Pola pemesanan & format isian cepat layanan setrika rapi, higienis, lipat rapi atau gantung, serta antar-jemput tepat waktu di Pilot Zona 1 Kab. Pandeglang.',
       gambar: '/images/service_laundry_setrika_1796214732360.jpg',
       status: 'aktif',
-      tombol: 'Pesan Jasa Setrika →',
+      tombol: 'Pesan Zee Trika →',
       aksi: () => {
-        if (onSelectLayanan) onSelectLayanan('Jasa Setrika');
+        if (onSelectLayanan) onSelectLayanan('Zee Trika');
         if (onBukaTab) onBukaTab('kebutuhan');
         const el = document.getElementById('form-kebutuhan-pelanggan');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -28,13 +28,13 @@ export default function PortalLayananZeevanna({
     {
       id: 'zeevanna-jek',
       badge: 'OJEK ONLINE • KAB. PANDEGLANG',
-      judul: 'Zeevanna Jek',
+      judul: 'Vanna Jek',
       subjudul: 'Tarif Per Jarak/Koordinat • Settlement Harian',
       deskripsi:
         'Layanan ojek & antar-jemput lokal Kabupaten Pandeglang dengan perhitungan tarif transparan berbasis titik koordinat/jarak serta settlement harian untuk mitra.',
       gambar: '/images/service_jek_burgundy_1796215031023.jpg',
       status: 'aktif',
-      tombol: 'Buka Zeevanna Jek →',
+      tombol: 'Buka Vanna Jek →',
       aksi: () => {
         if (onBukaTab) onBukaTab('jek');
       },
@@ -106,7 +106,7 @@ export default function PortalLayananZeevanna({
             </div>
           </div>
           <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>
-            Fokus peluncuran publik Jasa Setrika &amp; Zeevanna Jek, lengkap dengan
+            Fokus peluncuran publik Zee Trika &amp; Vanna Jek, lengkap dengan
             format isian pelanggan terintegrasi.
           </p>
         </div>

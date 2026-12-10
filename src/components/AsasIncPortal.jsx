@@ -28,7 +28,7 @@ export default function AsasIncPortal({ onBack, onOpenSuperAdmin }) {
 
       <div style={{ display: "grid", gap: "8px", marginBottom: "12px", fontSize: "12px" }}>
         <div style={{ padding: "10px 12px", borderRadius: "10px", background: "rgba(109, 29, 58, 0.05)" }}>
-          <strong>1. Pelanggan:</strong> Pengguna layanan (fokus publik awal Jasa Setrika di Pilot Zona 1 Kabupaten Pandeglang).
+          <strong>1. Pelanggan:</strong> Pengguna layanan (fokus publik awal Zee Trika di Pilot Zona 1 Kabupaten Pandeglang).
         </div>
         <div style={{ padding: "10px 12px", borderRadius: "10px", background: "rgba(109, 29, 58, 0.05)" }}>
           <strong>2. Mitra:</strong> Eksekutor layanan lapangan yang merespons permintaan dan memperbarui progres.

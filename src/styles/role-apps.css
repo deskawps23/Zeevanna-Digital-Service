@@ -651,7 +651,7 @@ div[role="button"]::before, div[role="button"]::after {
     content: none !important;
 }
 
-/* 3. Jika elemen yang dipilih sedang aktif (misal Jasa Setrika dipilih) */
+/* 3. Jika elemen yang dipilih sedang aktif (misal Zee Trika dipilih) */
 button.active, 
 button:focus,
 .zv-service-card.active {
@@ -804,7 +804,7 @@ div.zv-card button[style*="border"] {
     border: 1px solid #8d2948 !important;
 }
 
-/* 2. PERBAIKI LAYOUT KARTU LAYANAN (Jasa Setrika) */
+/* 2. PERBAIKI LAYOUT KARTU LAYANAN (Zee Trika) */
 div[style*="border-left"] {
     display: block !important; 
     padding: 16px !important;
@@ -1130,6 +1130,9 @@ button[type="submit"] {
 
 /* === ZV FOOTER CLEAN INLINE OVERRIDE === */
 footer.zv-site-footer {
+  position: relative !important;
+  z-index: 80 !important;
+  pointer-events: auto !important;
   display: block !important;
   text-align: center !important;
   padding: 14px 12px 24px !important;
@@ -1140,6 +1143,9 @@ footer.zv-site-footer {
 
 footer.zv-site-footer p.zv-footer-brand,
 footer.zv-site-footer p.zv-footer-credit {
+  position: relative !important;
+  z-index: 81 !important;
+  pointer-events: auto !important;
   display: block !important;
   margin: 0 !important;
   padding: 2px 0 !important;
@@ -1154,6 +1160,9 @@ footer.zv-site-footer button.zv-footer-action,
 footer.zv-site-footer button.zv-footer-action:hover,
 footer.zv-site-footer button.zv-footer-action:focus,
 footer.zv-site-footer button.zv-footer-action:active {
+  position: relative !important;
+  z-index: 82 !important;
+  pointer-events: auto !important;
   display: inline !important;
   width: auto !important;
   min-width: 0 !important;
@@ -1172,4 +1181,49 @@ footer.zv-site-footer button.zv-footer-action:active {
   text-decoration: underline !important;
   cursor: pointer !important;
   vertical-align: baseline !important;
+}
+
+/* === ZV ACCOUNT & NAV CLEANUP === */
+.zv-customer-nav button,
+.zv-customer-nav button.active {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.zv-logout-btn {
+  padding: 8px 16px !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(128, 0, 32, 0.25) !important;
+  background: #ffffff !important;
+  color: #5c1125 !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.zv-logout-btn:hover {
+  background: #fdf2f5 !important;
+}
+
+/* Pastikan tombol aksi utama "Buat pratinjau" terlihat jelas */
+.customer-hero-actions .zv-hero-primary {
+  background: #6d1d3a !important;
+  color: #ffffff !important;
+  border: 1px solid #6d1d3a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Penyesuaian palet: burgundy/maroon, blush pink, putih tulang, sedikit ungu & abu-abu */
+.zv-card,
+[class*="card"] {
+  background-color: #f9f6f2;
+  border-color: #e4ddd7;
+}
+
+.customer-hero-actions .zv-hero-primary {
+  background: #6d1d3a !important;
+  color: #f9f6f2 !important;
+  border: 1px solid #6d1d3a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }

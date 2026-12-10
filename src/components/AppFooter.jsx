@@ -7,6 +7,7 @@ export default function AppFooter({
   onOpenZeevannaAdmin,
 }) {
   const handleAgenApeetClick = (e) => {
+    if (e && typeof e.stopPropagation === "function") e.stopPropagation();
     if (e && typeof e.preventDefault === "function") e.preventDefault();
     if (typeof onOpenAgenApeet === "function") {
       onOpenAgenApeet();
@@ -16,6 +17,7 @@ export default function AppFooter({
   };
 
   const handleAsasClick = (e) => {
+    if (e && typeof e.stopPropagation === "function") e.stopPropagation();
     if (e && typeof e.preventDefault === "function") e.preventDefault();
     if (typeof onOpenAsasPortal === "function") {
       onOpenAsasPortal();
@@ -23,6 +25,7 @@ export default function AppFooter({
   };
 
   const handleSuperAdminClick = (e) => {
+    if (e && typeof e.stopPropagation === "function") e.stopPropagation();
     if (e && typeof e.preventDefault === "function") e.preventDefault();
     if (typeof onOpenSuperAdmin === "function") {
       onOpenSuperAdmin();
@@ -39,7 +42,7 @@ export default function AppFooter({
           className="zv-footer-action"
           onClick={handleAgenApeetClick}
         >
-          Agen Apeet Pandeglang
+          Zeevanna Digital & Service
         </button>
         {" - "}
         <button

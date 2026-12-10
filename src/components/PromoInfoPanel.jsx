@@ -10,13 +10,13 @@ const ITEMS = [
   {
     id: "brosur",
     label: "Brosur",
-    title: "Zeevanna Jek • Tarif Jarak & Settlement Harian",
+    title: "Vanna Jek • Tarif Jarak & Settlement Harian",
     src: "/promo/brosur-zeevanna-jek.svg",
   },
   {
     id: "pamflet",
     label: "Pamflet",
-    title: "Jasa Setrika & Pratinjau Layanan",
+    title: "Zee Trika & Pratinjau Layanan",
     src: "/promo/pamflet-layanan.svg",
   },
 ];

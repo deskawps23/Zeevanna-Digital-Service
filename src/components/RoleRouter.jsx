@@ -35,8 +35,8 @@ export default function RoleRouter() {
     return <CustomerApp user={user} profile={fallbackCustomer} logout={logout} onRefreshProfile={refreshProfile} />;
   }
 if (profileState.role === "customer") return <CustomerApp user={user} profile={profileState.profile} onLogout={logout} />;
- if (((profileState.role === "partner" || profileState.role === "mitra" || __zvIntendedRole === "mitra") || profileState.role === "mitra" || __zvIntendedRole === "mitra")) return <PartnerApp user={user} profile={profileState.profile} onLogout={logout} />;
- if (profileState.role === "admin") return <AdminApp user={user} profile={profileState.profile} onLogout={logout} />;
+ if (((profileState.role === "partner" || profileState.role === "mitra" || __zvIntendedRole === "mitra") || profileState.role === "mitra" || __zvIntendedRole === "mitra")) return <PartnerApp user={user} profile={profileState.profile} logout={logout} onLogout={logout} />;
+ if (profileState.role === "admin") return <AdminApp user={user} profile={profileState.profile} logout={logout} onLogout={logout} />;
  const defaultCustomer = {
     ...(profileState.profile || {}),
     uid: user?.uid || profileState.profile?.uid || "",
@@ -44,5 +44,5 @@ if (profileState.role === "customer") return <CustomerApp user={user} profile={p
     role: "customer",
     accountStatus: "active"
   };
-  return <CustomerApp user={user} profile={defaultCustomer} logout={logout} onRefreshProfile={refreshProfile} />;
+  return <CustomerApp user={user} profile={defaultCustomer} logout={logout} onLogout={logout} onRefreshProfile={refreshProfile} />;
 }

@@ -49,7 +49,7 @@ export async function createCustomerIronOrder(user, payload) {
     phone: payload.phone || "",
     mode: "Pelanggan",
     serviceId: "iron",
-    service: "Setrika (Jasa Setrika)",
+    service: "Setrika (Zee Trika)",
     zone: "Pilot Zona 1 • Kabupaten Pandeglang",
     district: payload.district || "Kec. Pandeglang",
     address: payload.address || "",

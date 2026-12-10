@@ -2,8 +2,8 @@ import { useState } from "react";
 import "./App.css";
 
 const SERVICES = [
-  { id: "setrika", name: "Jasa Setrika", status: "Aktif • Pilot Zona 1" },
-  { id: "jek", name: "Zeevanna Jek", status: "Aktif • Kab. Pandeglang" },
+  { id: "setrika", name: "Zee Trika", status: "Aktif • Pilot Zona 1" },
+  { id: "jek", name: "Vanna Jek", status: "Aktif • Kab. Pandeglang" },
 ];
 
 const KECAMATAN = [
@@ -31,7 +31,7 @@ const EMPTY_FORM = {
   notes: "",
 };
 
-const BACKEND_NOTICE = "Jasa Setrika: Pilot Zona 1 Kabupaten Pandeglang (berbasis koordinat lat/lng) · Zeevanna Jek: Seluruh Kabupaten Pandeglang (jemput maks. 2 km, jarak antar bebas, settlement harian).";
+const BACKEND_NOTICE = "Zee Trika: Pilot Zona 1 Kabupaten Pandeglang (berbasis koordinat lat/lng) · Vanna Jek: Seluruh Kabupaten Pandeglang (jemput maks. 2 km, jarak antar bebas, settlement harian).";
 
 export default function CustomerOrderPreview() {
   const [serviceId, setServiceId] = useState("setrika");
@@ -59,12 +59,12 @@ export default function CustomerOrderPreview() {
       return;
     }
     if (serviceId === "setrika" && !form.notes.trim()) {
-      setError("Mohon tuliskan kebutuhan Jasa Setrika.");
+      setError("Mohon tuliskan kebutuhan Zee Trika.");
       setPreview(null);
       return;
     }
     if (serviceId === "jek" && (!form.pickup.trim() || !form.destination.trim())) {
-      setError("Mohon isi titik penjemputan dan tujuan Zeevanna Jek.");
+      setError("Mohon isi titik penjemputan dan tujuan Vanna Jek.");
       setPreview(null);
       return;
     }

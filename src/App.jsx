@@ -28,7 +28,7 @@ const GAS_ENDPOINT = import.meta.env.VITE_GAS_ENDPOINT || '';
 const LAYANAN_LIST = [
   {
     id: 'setrika',
-    nama: 'Jasa Setrika',
+    nama: 'Zee Trika',
     status: 'Aktif • Pilot Zona 1',
     tipe: 'aktif',
     ket: 'Rapi, higienis & tepat waktu',
@@ -41,7 +41,7 @@ const LAYANAN_LIST = [
   },
   {
     id: 'jek',
-    nama: 'Zeevanna Jek',
+    nama: 'Vanna Jek',
     status: 'Ojek Online',
     tipe: 'pratinjau',
     ket: 'Pilih titik koordinat & tarif →',
@@ -224,7 +224,7 @@ export default function App() {
   const [galat, setGalat] = useState('');
   const [pratinjau, setPratinjau] = useState(null);
 
-  // State Zeevanna Jek berbasis titik koordinat
+  // State Vanna Jek berbasis titik koordinat
   const [jekModeId, setJekModeId] = useState('ride');
   const [jekNama, setJekNama] = useState('');
   const [jekKontak, setJekKontak] = useState('');
@@ -413,7 +413,7 @@ export default function App() {
     const strTujuan = `${koordTujuanValid.lat.toFixed(6)},${koordTujuanValid.lng.toFixed(6)}`;
     setJekPratinjau({
       referensi: buatKodeReferensi('JEK'),
-      layanan: `Zeevanna Jek (${jekModeAktif.nama})`,
+      layanan: `Vanna Jek (${jekModeAktif.nama})`,
       nama: jekNama.trim(),
       kontak: jekKontak.trim(),
       koordJemput: strJemput,
@@ -427,7 +427,7 @@ export default function App() {
       catatan: `${jarakEfektif} km | Est. ${formatRupiah(estimasiTarifJek)} | ${
         jekCatatan.trim() || 'Order Ojek Online Zeevanna'
       }`,
-      zona: 'Zeevanna Jek • Koordinat Pandeglang',
+      zona: 'Vanna Jek • Koordinat Pandeglang',
       status: 'active',
     });
   };
@@ -749,7 +749,7 @@ export default function App() {
           className={`zv-tab ${tabAktif === 'jek' ? 'active' : ''}`}
           onClick={() => setTabAktif('jek')}
         >
-          Zeevanna Jek
+          Vanna Jek
         </button>
         <button
           type="button"
@@ -787,7 +787,7 @@ export default function App() {
             <div className="zv-card-top">
               <span className="zv-badge-pilot">
                 <span className="zv-dot-live" />
-                Pilot Zona 1 • Jasa Setrika
+                Pilot Zona 1 • Zee Trika
               </span>
               <span className="zv-badge-zone">Kab. Pandeglang</span>
             </div>
@@ -795,13 +795,13 @@ export default function App() {
             <h1 className="zv-heading">Kebutuhan Layanan Pelanggan</h1>
             <p className="zv-lead">
               Layanan terkurasi dari Kabupaten Pandeglang. Peluncuran publik awal
-              berfokus pada <strong>Jasa Setrika</strong>, disertai pratinjau
-              layanan lanjutan termasuk <strong>Zeevanna Jek</strong>.
+              berfokus pada <strong>Zee Trika</strong>, disertai pratinjau
+              layanan lanjutan termasuk <strong>Vanna Jek</strong>.
             </p>
 
             <div className="zv-section-label">
               <span>Pilih Layanan</span>
-              <span className="zv-section-hint">Ketuk Zeevanna Jek untuk rute ojek</span>
+              <span className="zv-section-hint">Ketuk Vanna Jek untuk rute ojek</span>
             </div>
 
             <div className="zv-service-grid">
@@ -966,11 +966,11 @@ export default function App() {
               <span className="zv-badge-pilot">Ojek Online • Titik Koordinat</span>
               <span className="zv-badge-zone">Tarif Berbasis Jarak</span>
             </div>
-            <h1 className="zv-heading">Zeevanna Jek Pandeglang</h1>
+            <h1 className="zv-heading">Vanna Jek Pandeglang</h1>
             <p className="zv-lead">
               Tentukan <strong>titik koordinat</strong> penjemputan dan tujuan via GPS, Peta, atau tempel koordinat Google Maps. Jarak dan tarif otomatis terhitung akurat.
             </p>
-            <div className="zv-section-label"><span>Pilih Mode Zeevanna Jek</span></div>
+            <div className="zv-section-label"><span>Pilih Mode Vanna Jek</span></div>
             <div className="zv-jek-modes">
               {JEK_MODES.map((m) => (
                 <button key={m.id} type="button" className={`zv-jek-mode ${jekModeId === m.id ? 'selected' : ''}`} onClick={() => setJekModeId(m.id)}>
@@ -1034,10 +1034,10 @@ export default function App() {
               <label className="zv-label" htmlFor="zv-jek-catatan">Catatan Tambahan (Opsional)</label>
               <input id="zv-jek-catatan" className="zv-input" type="text" placeholder="Mis. bawa helm ekstra / barang pecah belah" value={jekCatatan} onChange={(e) => setJekCatatan(e.target.value)} />
             </div>
-            <button type="submit" className="zv-cta">Buat Pratinjau Order Zeevanna Jek</button>
+            <button type="submit" className="zv-cta">Buat Pratinjau Order Vanna Jek</button>
             {jekPratinjau && (
               <div className="zv-preview-box" role="status">
-                <div className="zv-preview-head"><div className="zv-preview-title">Pratinjau Zeevanna Jek</div><span className="zv-ref-code">{jekPratinjau.referensi}</span></div>
+                <div className="zv-preview-head"><div className="zv-preview-title">Pratinjau Vanna Jek</div><span className="zv-ref-code">{jekPratinjau.referensi}</span></div>
                 <div className="zv-preview-rows">
                   <div className="zv-preview-row"><span>Layanan</span><strong>{jekPratinjau.layanan}</strong></div>
                   <div className="zv-preview-row"><span>Jemput</span><strong>{jekPratinjau.koordJemput}</strong></div>
@@ -1055,7 +1055,7 @@ export default function App() {
             )}
             <div className="zv-divider" />
             <div className="zv-info-block">
-              <h4>Gabung Mitra Pengemudi Zeevanna Jek</h4>
+              <h4>Gabung Mitra Pengemudi Vanna Jek</h4>
               <p style={{ marginBottom: 10 }}>Area Kabupaten Pandeglang • Skema penyelesaian (settlement) harian demi menjaga keberlangsungan pendapatan mitra.</p>
               <a className="zv-cta-secondary" style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }} href={tautanDaftarMitraJek} target="_blank" rel="noreferrer">
                 Daftar Calon Mitra Driver via WhatsApp
@@ -1075,7 +1075,7 @@ export default function App() {
               <h4>Prioritas Layanan Lanjutan (Dukung Pratinjau)</h4>
               <p>Tandai layanan yang paling Anda nantikan:</p>
               <div className="zv-poll-row">
-                <div><strong>Zeevanna Jek</strong><div className="zv-gov-role">Ojek online berbasis koordinat & jarak</div></div>
+                <div><strong>Vanna Jek</strong><div className="zv-gov-role">Ojek online berbasis koordinat & jarak</div></div>
                 <button type="button" className={`zv-poll-btn ${minatVote.jek ? 'voted' : ''}`} onClick={() => toggleMinat('jek')}>{minatVote.jek ? '✓ Diminati' : '+ Minat'}</button>
               </div>
               <div className="zv-poll-row">
@@ -1115,7 +1115,7 @@ export default function App() {
             </div>
             <div className="zv-divider" />
             <div className="zv-info-block">
-              <h4>Kemitraan Zeevanna Jek</h4>
+              <h4>Kemitraan Vanna Jek</h4>
               <p>Menggunakan tarif berbasis jarak dan penyelesaian (settlement) harian demi menjaga keberlangsungan pendapatan mitra pengemudi.</p>
             </div>
           </div>
@@ -1174,7 +1174,7 @@ export default function App() {
               <button type="button" className="zv-chip" onClick={() => setMenuTerbuka(false)}>Tutup</button>
             </div>
             <h2 className="zv-heading">Zeevanna Digital & Service</h2>
-            <p className="zv-lead">Beroperasi dari Kabupaten Pandeglang, Provinsi Banten. Mengusung akurasi data wilayah lokal, tata kelola terpisah dari ASAS Group, dan layanan bertahap mulai dari Jasa Setrika & Zeevanna Jek.</p>
+            <p className="zv-lead">Beroperasi dari Kabupaten Pandeglang, Provinsi Banten. Mengusung akurasi data wilayah lokal, tata kelola terpisah dari ASAS Group, dan layanan bertahap mulai dari Zee Trika & Vanna Jek.</p>
             <div className="zv-info-block">
               <h4>Super Admin & Pengawasan</h4>
               <p>Deska Wiata Praja S, S.E. (Abah Deska) — Pengalaman penyusunan Satu Data Indonesia Provinsi Banten (2018).</p>
@@ -1197,7 +1197,7 @@ export default function App() {
           <div className="zv-info-block">
             <h4>Informasi &amp; Bantuan Layanan</h4>
             <p>
-              Layanan publik yang tampil saat ini fokus pada jasa setrika di Pilot Zona 1 Kabupaten Pandeglang, dilengkapi pratinjau layanan cleaning service, laundry, serta Zeevanna Jek (tarif berbasis jarak dan settlement harian).
+              Layanan publik yang tampil saat ini fokus pada Zee Trika di Pilot Zona 1 Kabupaten Pandeglang, dilengkapi pratinjau layanan cleaning service, laundry, serta Vanna Jek (tarif berbasis jarak dan settlement harian).
             </p>
             <p>Kanal resmi: {WHATSAPP_TAMPIL}</p>
             <p>
@@ -1221,7 +1221,7 @@ export default function App() {
               <strong>Wilayah layanan:</strong> Tahap awal berfokus di Zona 1 Kabupaten Pandeglang sebelum diperluas secara bertahap.
             </p>
             <p>
-              <strong>Zeevanna Jek:</strong> Menggunakan skema tarif berbasis jarak dengan penyelesaian (settlement) harian.
+              <strong>Vanna Jek:</strong> Menggunakan skema tarif berbasis jarak dengan penyelesaian (settlement) harian.
             </p>
             <p>
               <strong>Penanganan keluhan:</strong> Sertakan detail lokasi, waktu kejadian, serta nomor kontak aktif agar proses verifikasi lebih cepat.
@@ -1265,7 +1265,7 @@ export default function App() {
             <section id="segera-hadir" style={{margin:"18px 0",padding:"14px 16px",borderRadius:12,background:"#FBF2F4",border:"1px solid #DFCCD2"}}>
         <div style={{fontSize:11,fontWeight:700,letterSpacing:"0.04em",color:"#7A1C33"}}>TAHAP PERSIAPAN • AKAN SEGERA BERJALAN</div>
         <h3 style={{margin:"4px 0 6px",fontSize:16,fontWeight:700,color:"#241218"}}>Layanan Belum Siap &amp; Akan Segera Berjalan</h3>
-        <p style={{margin:"0 0 10px",fontSize:13,color:"#5D434B"}}>Saat ini layanan publik yang berjalan difokuskan pada <strong>Jasa Setrika (Pilot Zona 1 Kab. Pandeglang)</strong> dan <strong>Zeevanna Jek (Kab. Pandeglang, tarif per koordinat/jarak &amp; settlement harian)</strong>. Layanan berikut masih dalam persiapan dan akan dibuka bertahap:</p>
+        <p style={{margin:"0 0 10px",fontSize:13,color:"#5D434B"}}>Saat ini layanan publik yang berjalan difokuskan pada <strong>Zee Trika (Pilot Zona 1 Kab. Pandeglang)</strong> dan <strong>Vanna Jek (Kab. Pandeglang, tarif per koordinat/jarak &amp; settlement harian)</strong>. Layanan berikut masih dalam persiapan dan akan dibuka bertahap:</p>
         <ul style={{margin:0,paddingLeft:18,fontSize:13,color:"#241218",lineHeight:1.6}}>
           <li><strong>Laundry</strong> — Masih dalam persiapan operasional (belum dibuka penuh). <button type="button" onClick={() => typeof toggleMinat === "function" ? toggleMinat("laundry") : null} style={{marginLeft:6,padding:"2px 8px",borderRadius:999,border:"1px solid #7A1C33",background:(typeof minatVote !== "undefined" && minatVote.laundry) ? "#7A1C33" : "#FFFFFF",color:(typeof minatVote !== "undefined" && minatVote.laundry) ? "#FFFFFF" : "#7A1C33",fontSize:11,fontWeight:600,cursor:"pointer"}}>{(typeof minatVote !== "undefined" && minatVote.laundry) ? "✓ Diminati" : "+ Minat"}</button></li>
           <li><strong>Cleaning Service</strong> — Masih dalam persiapan tim &amp; SOP (belum dibuka penuh). <button type="button" onClick={() => typeof toggleMinat === "function" ? toggleMinat("cleaning") : null} style={{marginLeft:6,padding:"2px 8px",borderRadius:999,border:"1px solid #7A1C33",background:(typeof minatVote !== "undefined" && minatVote.cleaning) ? "#7A1C33" : "#FFFFFF",color:(typeof minatVote !== "undefined" && minatVote.cleaning) ? "#FFFFFF" : "#7A1C33",fontSize:11,fontWeight:600,cursor:"pointer"}}>{(typeof minatVote !== "undefined" && minatVote.cleaning) ? "✓ Diminati" : "+ Minat"}</button></li>
@@ -1383,7 +1383,7 @@ export default function App() {
           {portalMode === "partner" && (
             <PartnerDashboard onBack={() => setPortalMode("customer")} />
           )}
-          {portalMode === "vrify" && (
+          {portalMode === "verify" && (
             <SuperAdminVerificationPanel
               user={user}
               onBack={() => setPortalMode("asas")}
@@ -1409,7 +1409,140 @@ export default function App() {
                   flexWrap: "wrap",
                 }}
               >
+                {/* === ISI SETELAH LOGIN (ZEEVANNA DIGITAL & SERVICE) === */}
+        {(() => {
+          const activeRole = String(
+            userProfile?.role || profile?.role || currentRole || ""
+          ).toLowerCase();
+          const isFinanceAuthorized =
+            activeRole === "super_admin" ||
+            activeRole === "superadmin" ||
+            activeRole === "cfo";
+
+          return (
+            <div
+              className="zv-postlogin-shell"
+              style={{
+                marginTop: "14px",
+                marginBottom: "14px",
+                padding: "14px",
+                borderRadius: "14px",
+                background: "#fdf8f9",
+                border: "1px solid #ead6de",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: "8px",
+                  flexWrap: "wrap",
+                  marginBottom: "10px",
+                }}
+              >
                 <div>
+                  <strong style={{ color: "#6d1d3a", fontSize: "14px" }}>
+                    Ringkasan Isi Setelah Login
+                  </strong>
+                  <div style={{ fontSize: "12px", color: "#5c4750" }}>
+                    Mode aktif: <strong>{portalMode || "customer"}</strong> • Status: <strong>active</strong>
+                  </div>
+                </div>
+                <span
+                  style={{
+                    fontSize: "11px",
+                    padding: "4px 10px",
+                    borderRadius: "999px",
+                    background: "#f4e3ea",
+                    color: "#6d1d3a",
+                    fontWeight: 600,
+                  }}
+                >
+                  ZEE &amp; VANNA ECOSYSTEM
+                </span>
+              </div>
+
+              {portalMode !== "partner" && portalMode !== "verify" && (
+                <div style={{ fontSize: "12.5px", color: "#2a151e", lineHeight: 1.5 }}>
+                  <div style={{ marginBottom: "6px" }}>
+                    <strong>Layanan Zee:</strong> Zee Trika (Pilot Zona 1 Pandeglang), Zee Clean, Zee House
+                  </div>
+                  <div style={{ marginBottom: "8px" }}>
+                    <strong>Layanan Vanna:</strong> Vanna Jek (tarif per jarak &amp; settlement harian), Vanna Go, Vanna Laundry, Vanna Pay
+                  </div>
+                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                    <button
+                      type="button"
+                      onClick={() => setPortalMode("partner")}
+                      style={{
+                        padding: "7px 12px",
+                        borderRadius: "8px",
+                        border: "1px solid #6d1d3a",
+                        background: "#ffffff",
+                        color: "#6d1d3a",
+                        fontWeight: 600,
+                        fontSize: "12px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Buka Workspace Mitra
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {portalMode === "partner" && (
+                <div style={{ fontSize: "12.5px", color: "#2a151e", lineHeight: 1.5 }}>
+                  <div style={{ marginBottom: "6px" }}>
+                    <strong>Operasional Mitra:</strong> Pantau order terbuka Zee Trika, Zee Clean, Zee House, Vanna Laundry, Vanna Go, dan settlement harian Vanna Jek.
+                  </div>
+                  <div style={{ fontSize: "12px", color: "#5c4750" }}>
+                    Gunakan panel mitra di atas untuk memperbarui status progres dan mengunggah foto bukti hasil.
+                  </div>
+                </div>
+              )}
+
+              {portalMode === "verify" && (
+                <div style={{ fontSize: "12.5px", color: "#2a151e", lineHeight: 1.5 }}>
+                  <div style={{ marginBottom: "6px" }}>
+                    <strong>Kendali Pengelola:</strong> Verifikasi akun, status pilot Zona 1 Pandeglang, dan sinkronisasi data khusus Zeevanna Digital &amp; Service.
+                  </div>
+                  {isFinanceAuthorized ? (
+                    <div
+                      style={{
+                        marginTop: "8px",
+                        padding: "10px",
+                        borderRadius: "10px",
+                        background: "#f8eef2",
+                        border: "1px dashed #6d1d3a",
+                        fontSize: "12px",
+                        color: "#6d1d3a",
+                      }}
+                    >
+                      <strong>Akses Keuangan Terbatas (Super Admin &amp; CFO):</strong> Modul perhitungan bagi hasil (splitPayment) aktif dan hanya terbuka untuk Super Admin &amp; CFO.
+                    </div>
+                  ) : (
+                    <div
+                      style={{
+                        marginTop: "8px",
+                        padding: "8px 10px",
+                        borderRadius: "8px",
+                        background: "#f3eff1",
+                        fontSize: "12px",
+                        color: "#5c4750",
+                      }}
+                    >
+                      Rincian pembagian hasil tidak ditampilkan ke publik maupun peran umum.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })()}
+
+<div>
                   <strong style={{ color: "#2a151e" }}>
                     Akses Super Admin Lintas Platform
                   </strong>

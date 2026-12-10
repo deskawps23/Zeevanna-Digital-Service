@@ -75,7 +75,7 @@ export function hitungEstimasiOperasional({
   const cakupanWilayah =
     layanan === "jek"
       ? "Seluruh Kab. Pandeglang (jemput maks. 2 km, antar bebas)"
-      : "Pilot Zona 1 Kab. Pandeglang (Jasa Setrika)";
+      : "Pilot Zona 1 Kab. Pandeglang (Zee Trika)";
 
   const estimasiMenit =
     layanan === "jek"
@@ -103,7 +103,7 @@ export function hitungEstimasiOperasional({
     infoTarif:
       layanan === "jek"
         ? `Estimasi tarif jarak: Rp ${tarifJekHarian.toLocaleString("id-ID")} (settlement harian)`
-        : "Pilot Zona 1 Kab. Pandeglang • Jasa Setrika aktif publik",
+        : "Pilot Zona 1 Kab. Pandeglang • Zee Trika aktif publik",
     bagiHasilInternal
   };
 }

@@ -39,12 +39,12 @@ export default function RuangMitra({ user, profile, onLogout, onSwitchToCustomer
         <>
           <section className="zv-card" style={{ marginBottom: "12px" }}>
             <div style={{ fontSize: "12px", fontWeight: 700 }}>LAYANAN MITRA AKTIF</div>
-            <h3 style={{ margin: "6px 0" }}>Zeevanna Jek & Jasa Setrika</h3>
+            <h3 style={{ margin: "6px 0" }}>Vanna Jek & Zee Trika</h3>
             <p style={{ margin: "4px 0", fontSize: "14px" }}>
-              <strong>Zeevanna Jek:</strong> Seluruh Kabupaten Pandeglang · Radius jemput maks. <strong>2 km</strong> · Jarak antar bebas · Settlement <strong>harian</strong>.
+              <strong>Vanna Jek:</strong> Seluruh Kabupaten Pandeglang · Radius jemput maks. <strong>2 km</strong> · Jarak antar bebas · Settlement <strong>harian</strong>.
             </p>
             <p style={{ margin: "4px 0", fontSize: "14px" }}>
-              <strong>Jasa Setrika:</strong> Mulai <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> berbasis koordinat (<code>lat</code>/<code>lng</code>).
+              <strong>Zee Trika:</strong> Mulai <strong>Pilot Zona 1 Kabupaten Pandeglang</strong> berbasis koordinat (<code>lat</code>/<code>lng</code>).
             </p>
           </section>
 

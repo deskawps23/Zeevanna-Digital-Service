@@ -122,7 +122,7 @@ export async function submitPartnerApplication(user, payload) {
     partnerName: (payload.partnerName || "").trim(),
     phone: (payload.phone || "").trim(),
     roleType: payload.roleType || "ironing",
-    roleLabel: isJek ? "Mitra Driver Zeevanna jek" : "Mitra Jasa Setrika",
+    roleLabel: isJek ? "Mitra Driver Vanna Jek" : "Mitra Zee Trika",
     expertise: isJek ? "Antar Jemput Jarak (Settlement Harian)" : "Setrika Pakaian Rapi",
     zone: "Zona 1 - Kabupaten Pandeglang",
     district: payload.district || "Kec. Pandeglang",

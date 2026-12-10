@@ -11,11 +11,11 @@ const ZONA1_PROMOS = [
   {
     id: "promo-setrika-zona1",
     category: "promosi",
-    label: "Jasa Setrika Zona 1",
+    label: "Zee Trika Zona 1",
     startHour: 6,
     endHour: 21,
     script:
-      "Promo layanan Zona 1 Kabupaten Pandeglang. Jasa setrika rapi, wangi, dan tepat waktu dari Zeevanna Digital dan Service siap membantu pakaian harian keluarga Anda.",
+      "Promo layanan Zona 1 Kabupaten Pandeglang. Zee Trika rapi, wangi, dan tepat waktu dari Zeevanna Digital dan Service siap membantu pakaian harian keluarga Anda.",
   },
   {
     id: "promo-aspirasi-ruang-santai",
