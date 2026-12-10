@@ -21,6 +21,7 @@ const SERVICES = [
 export default function PublicLanding({ onAuthenticated }) {
   const [sectionTab, setSectionTab] = useState("layanan");
   const [mode, setMode] = useState("customer-register");
+  const [loginRole, setLoginRole] = useState("customer");
   const [selectedService, setSelectedService] = useState("iron");
   const [searchText, setSearchText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -252,7 +253,21 @@ export default function PublicLanding({ onAuthenticated }) {
                       onChange={set("phone")}
                       required
                     />
-                    <InputRow
+                    
+{ (mode === "login" || mode === "partner-login") && (
+  <div className="zv-login-role-bar" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
+    <button type="button" onClick={() => { setMode("login"); setLoginRole("customer"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "customer") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "customer") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+      Login Pelanggan
+    </button>
+    <button type="button" onClick={() => { setMode("partner-login"); setLoginRole("partner"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+      Login Mitra
+    </button>
+    <button type="button" onClick={() => { setMode("login"); setLoginRole("provider"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "provider") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "provider") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+      Penyedia Layanan / Admin
+    </button>
+  </div>
+)}
+<InputRow
                       label="Email"
                       type="email"
                       value={form.email}
@@ -360,8 +375,12 @@ export default function PublicLanding({ onAuthenticated }) {
                 <button className="zv-submit-btn" disabled={busy}>
                   {busy
                     ? "Memproses…"
+                    : mode === "partner-login" || (mode === "login" && loginRole === "partner")
+                    ? "Masuk Mitra"
+                    : mode === "login" && loginRole === "provider"
+                    ? "Masuk Penyedia / Admin"
                     : mode === "login"
-                    ? "Masuk"
+                    ? "Masuk Pelanggan"
                     : mode === "partner-application"
                     ? "Kirim Pengajuan Mitra"
                     : "Kirim Pendaftaran"}
