@@ -164,3 +164,6 @@ export async function submitPartnerApplication(user, payload) {
     ...record,
   };
 }
+
+export const PRIVILEGED_PORTAL_EMAILS = ["deskawiyatapraja@gmail.com"];
+export const isPrivilegedPortalEmail = (email) => PRIVILEGED_PORTAL_EMAILS.includes(String(email || "").trim().toLowerCase());

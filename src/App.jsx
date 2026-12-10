@@ -213,6 +213,10 @@ function hitungJarakKoordinat(p1, p2) {
 export default function App() {
   const [portalMode, setPortalMode] = useState("customer");
 
+  const activeUserEmail = String(user?.email || "").trim().toLowerCase();
+  const isPrivilegedAdminEmail = activeUserEmail === "deskawiyatapraja@gmail.com";
+
+
   useEffect(() => {
     try {
       const forced = sessionStorage.getItem("zv_forced_portal_role") || localStorage.getItem("zv_forced_portal_role") || "";
@@ -725,7 +729,43 @@ export default function App() {
     }, 150);
   };
 
-  return (
+        {isPrivilegedAdminEmail && (
+        <div data-testid="privileged-portal-switcher" style={{ margin: "10px 0 12px", padding: "10px 12px", borderRadius: "12px", background: "#fff8f9", border: "1.5px solid #6D1D3A", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px" }}>
+          <span style={{ fontSize: "11px", fontWeight: 700, color: "#6D1D3A", marginRight: "4px" }}>Akses Penuh Super Admin:</span>
+          {[
+            { key: "customer", label: "Dashboard Pelanggan" },
+            { key: "partner", label: "Dashboard Mitra (PKS & Starter Kit)" },
+            { key: "provider", label: "Dashboard Penyedia" },
+            { key: "superadmin", label: "Dashboard Super Admin" },
+          ].map((pItem) => (
+            <button
+              key={pItem.key}
+              type="button"
+              onClick={() => {
+                try {
+                  sessionStorage.setItem("zv_forced_portal_role", pItem.key);
+                  localStorage.setItem("zv_forced_portal_role", pItem.key);
+                } catch (_) {}
+                setPortalMode(pItem.key);
+              }}
+              style={{
+                padding: "6px 10px",
+                borderRadius: "8px",
+                border: "1px solid #6D1D3A",
+                background: portalMode === pItem.key ? "#6D1D3A" : "#ffffff",
+                color: portalMode === pItem.key ? "#ffffff" : "#6D1D3A",
+                fontSize: "11.5px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {pItem.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      return (
     <div className="zv-shell">
       <header className="zv-header">
         <div className="zv-brand">

@@ -46,3 +46,6 @@ export async function recordTransactionEvent({
   const result = await sendToAppsScript(endpointUrl, payload);
   return { payload, result };
 }
+
+export const PRIVILEGED_PORTAL_EMAILS = ["deskawiyatapraja@gmail.com"];
+export const isPrivilegedPortalEmail = (email) => PRIVILEGED_PORTAL_EMAILS.includes(String(email || "").trim().toLowerCase());

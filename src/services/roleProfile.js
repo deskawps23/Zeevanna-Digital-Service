@@ -143,3 +143,6 @@ export async function resolveUserRole(dbOrProfile, maybeUser, overrides = {}) {
     profile: null,
   };
 }
+
+export const PRIVILEGED_PORTAL_EMAILS = ["deskawiyatapraja@gmail.com"];
+export const isPrivilegedPortalEmail = (email) => PRIVILEGED_PORTAL_EMAILS.includes(String(email || "").trim().toLowerCase());
