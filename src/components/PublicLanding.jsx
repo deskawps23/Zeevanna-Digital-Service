@@ -242,7 +242,19 @@ export default function PublicLanding({ onAuthenticated }) {
                 </button>
               </div>
 
-              <form className="zv-form-stack" onSubmit={submit}>
+              
+<div data-testid="role-login-switcher" style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "10px 0" }}>
+  <button type="button" onClick={() => { setMode("login"); if (typeof setLoginRole === "function") setLoginRole("customer"); }} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && (typeof loginRole === "undefined" || loginRole === "customer")) ? "#6d1d3a" : "#ffffff", color: (mode === "login" && (typeof loginRole === "undefined" || loginRole === "customer")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    Login Pelanggan
+  </button>
+  <button type="button" onClick={() => { setMode("partner-login"); if (typeof setLoginRole === "function") setLoginRole("partner"); }} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    Login Mitra
+  </button>
+  <button type="button" onClick={() => { setMode("provider-login"); if (typeof setLoginRole === "function") setLoginRole("provider"); }} style={{ padding: "8px 12px", borderRadius: "8px", border: "1px solid #6e4b8b", background: (mode === "provider-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "provider")) ? "#6e4b8b" : "#ffffff", color: (mode === "provider-login" || (mode === "login" && typeof loginRole !== "undefined" && loginRole === "provider")) ? "#ffffff" : "#6e4b8b", fontWeight: 600, cursor: "pointer" }}>
+    Login Penyedia Layanan
+  </button>
+</div>
+<form className="zv-form-stack" onSubmit={submit}>
                 {mode === "customer-register" && (
                   <>
                     <InputRow label="Nama" value={form.name} onChange={set("name")} required />

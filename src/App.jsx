@@ -1393,7 +1393,17 @@ export default function App() {
     Ruang Penyedia Layanan
   </button>
 </div>
-{portalMode === "partner" && (
+{{portalMode === "partner" && (
+  <main data-testid="workspace-partner-page" style={{ margin: "12px 16px", padding: "16px", borderRadius: "12px", border: "1.5px solid #6d1d3a", background: "#f8f4ef" }}>
+    <div style={{ fontSize: "12px", fontWeight: 700, color: "#6d1d3a", textTransform: "uppercase" }}>Portal Mitra</div>
+    <h2 style={{ margin: "4px 0 6px", color: "#6d1d3a", fontSize: "18px" }}>Halaman Mitra — Zeevanna Digital &amp; Service</h2>
+    <p style={{ margin: "0 0 10px", fontSize: "13px" }}>Khusus operasional Mitra: pantau order lapangan, tarif per jarak Vanna Jek, dan settlement harian.</p>
+    <button type="button" onClick={() => setPortalMode("customer")} style={{ padding: "6px 12px", borderRadius: "8px", border: "1px solid #6d1d3a", background: "#ffffff", color: "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+      Kembali ke Ruang Pelanggan
+    </button>
+  </main>
+)}
+{/* legacy-partner-block: 
   <section style={{ margin: "12px 16px", padding: "14px", borderRadius: "12px", border: "1px solid #6d1d3a", background: "#f8f4ef" }}>
     <div style={{ fontWeight: 700, color: "#6d1d3a", fontSize: "15px" }}>Halaman Mitra — Zeevanna Digital &amp; Service</div>
     <div style={{ fontSize: "13px", marginTop: "4px" }}>Kelola tugas lapangan, tarif per jarak Vanna Jek, dan rekap settlement harian.</div>
