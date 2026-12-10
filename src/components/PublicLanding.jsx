@@ -264,8 +264,8 @@ export default function PublicLanding({ onAuthenticated }) {
           key={item.key}
           type="button"
           onClick={() => {
-            setMode("login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError("");
-            if (typeof setLoginRole === "function") setLoginRole(item.key);
+            setMode("login"); try { sessionStorage.setItem("zv_pending_portal_role", "customer"); } catch (_) {} if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError("");
+            if (typeof setLoginRole === "function") setLoginRole(item.key); try { sessionStorage.setItem("zv_pending_portal_role", item.key); } catch (_) {}
             if (typeof setError === "function") setError("");
             if (typeof setAuthError === "function") setAuthError("");
           }}
@@ -301,13 +301,13 @@ export default function PublicLanding({ onAuthenticated }) {
                     
 { (mode === "login" || mode === "partner-login") && (
   <div className="zv-login-role-bar" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "12px" }}>
-    <button type="button" onClick={() => { setMode("login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("customer"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "customer") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "customer") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    <button type="button" onClick={() => { setMode("login"); try { sessionStorage.setItem("zv_pending_portal_role", "customer"); } catch (_) {} if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("customer"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "customer") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "customer") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
       Login Pelanggan
     </button>
-    <button type="button" onClick={() => { setMode("partner-login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("partner"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    <button type="button" onClick={() => { setMode("partner-login"); try { sessionStorage.setItem("zv_pending_portal_role", "partner"); } catch (_) {} if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("partner"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#6d1d3a" : "#ffffff", color: (mode === "partner-login" || (mode === "login" && loginRole === "partner")) ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
       Login Mitra
     </button>
-    <button type="button" onClick={() => { setMode("login"); if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("provider"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "provider") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "provider") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    <button type="button" onClick={() => { setMode("login"); try { sessionStorage.setItem("zv_pending_portal_role", "customer"); } catch (_) {} if (typeof setError === "function") setError(""); if (typeof setAuthError === "function") setAuthError(""); setLoginRole("provider"); }} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: (mode === "login" && loginRole === "provider") ? "#6d1d3a" : "#ffffff", color: (mode === "login" && loginRole === "provider") ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
       Penyedia Layanan / Admin
     </button>
   </div>

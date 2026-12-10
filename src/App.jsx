@@ -212,6 +212,17 @@ function hitungJarakKoordinat(p1, p2) {
 
 export default function App() {
   const [portalMode, setPortalMode] = useState("customer");
+
+  useEffect(() => {
+    try {
+      const pendingRole = sessionStorage.getItem("zv_pending_portal_role");
+      if (user && (pendingRole === "partner" || pendingRole === "provider")) {
+        setPortalMode(pendingRole);
+        sessionStorage.removeItem("zv_pending_portal_role");
+      }
+    } catch (_) {}
+  }, [user]);
+
   const [showPartnerPortal, setShowPartnerPortal] = useState(false);
   const [showDeskawpsRadio, setShowDeskawpsRadio] = React.useState(false);
   const [tabAktif, setTabAktif] = useState('kebutuhan');
