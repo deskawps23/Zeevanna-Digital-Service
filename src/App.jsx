@@ -215,6 +215,16 @@ export default function App() {
 
   useEffect(() => {
     try {
+      const forced = sessionStorage.getItem("zv_forced_portal_role") || localStorage.getItem("zv_forced_portal_role") || "";
+      if (user && (forced === "partner" || forced === "provider")) {
+        setPortalMode((prev) => (prev === forced ? prev : forced));
+      }
+    } catch (_) {}
+  }, [user, portalMode]);
+
+
+  useEffect(() => {
+    try {
       const pendingRole = sessionStorage.getItem("zv_pending_portal_role");
       if (user && (pendingRole === "partner" || pendingRole === "provider")) {
         setPortalMode(pendingRole);
