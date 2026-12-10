@@ -1348,6 +1348,21 @@ export default function App() {
               >
                 Portal Pengelola Unit
               </button>
+<button
+  type="button"
+  onClick={() => setPortalMode("provider")}
+  style={{
+    padding: "6px 10px",
+    borderRadius: "8px",
+    border: "1px solid #6d1d3a",
+    background: portalMode === "provider" ? "#6d1d3a" : "#ffffff",
+    color: portalMode === "provider" ? "#ffffff" : "#6d1d3a",
+    fontWeight: 600,
+    cursor: "pointer",
+  }}
+>
+  Penyedia Layanan
+</button>
             </div>
             <button
               type="button"
