@@ -1415,6 +1415,11 @@ export default function App() {
   </button>
 </div>
 {{portalMode === "partner" && (
+        <div data-testid="active-partner-banner" style={{ marginBottom: "10px", padding: "10px 12px", borderRadius: "10px", background: "#fff0f4", border: "1px solid #d98aa8", color: "#4a1226" }}>
+          <strong>Portal Mitra Aktif</strong> — Kelola order terbuka Zee Trika (Pilot Zona 1 Kabupaten Pandeglang), Zee Clean, Zee House, Vanna Laundry, Vanna Go, serta tarif per jarak &amp; settlement harian Vanna Jek.
+        </div>
+      )}
+      {portalMode === "partner" && (
   <main data-testid="workspace-partner-page" style={{ margin: "12px 16px", padding: "16px", borderRadius: "12px", border: "1.5px solid #6d1d3a", background: "#f8f4ef" }}>
     <div style={{ fontSize: "12px", fontWeight: 700, color: "#6d1d3a", textTransform: "uppercase" }}>Portal Mitra</div>
     <h2 style={{ margin: "4px 0 6px", color: "#6d1d3a", fontSize: "18px" }}>Halaman Mitra — Zeevanna Digital &amp; Service</h2>
