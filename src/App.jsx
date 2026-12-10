@@ -729,41 +729,6 @@ export default function App() {
     }, 150);
   };
 
-        {isPrivilegedAdminEmail && (
-        <div data-testid="privileged-portal-switcher" style={{ margin: "10px 0 12px", padding: "10px 12px", borderRadius: "12px", background: "#fff8f9", border: "1.5px solid #6D1D3A", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px" }}>
-          <span style={{ fontSize: "11px", fontWeight: 700, color: "#6D1D3A", marginRight: "4px" }}>Akses Penuh Super Admin:</span>
-          {[
-            { key: "customer", label: "Dashboard Pelanggan" },
-            { key: "partner", label: "Dashboard Mitra (PKS & Starter Kit)" },
-            { key: "provider", label: "Dashboard Penyedia" },
-            { key: "superadmin", label: "Dashboard Super Admin" },
-          ].map((pItem) => (
-            <button
-              key={pItem.key}
-              type="button"
-              onClick={() => {
-                try {
-                  sessionStorage.setItem("zv_forced_portal_role", pItem.key);
-                  localStorage.setItem("zv_forced_portal_role", pItem.key);
-                } catch (_) {}
-                setPortalMode(pItem.key);
-              }}
-              style={{
-                padding: "6px 10px",
-                borderRadius: "8px",
-                border: "1px solid #6D1D3A",
-                background: portalMode === pItem.key ? "#6D1D3A" : "#ffffff",
-                color: portalMode === pItem.key ? "#ffffff" : "#6D1D3A",
-                fontSize: "11.5px",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              {pItem.label}
-            </button>
-          ))}
-        </div>
-      )}
 
       return (
     <div className="zv-shell">
@@ -1454,11 +1419,8 @@ export default function App() {
     Ruang Penyedia Layanan
   </button>
 </div>
-{{portalMode === "partner" && (
-        <div data-testid="active-partner-banner" style={{ marginBottom: "10px", padding: "10px 12px", borderRadius: "10px", background: "#fff0f4", border: "1px solid #d98aa8", color: "#4a1226" }}>
-          <strong>Portal Mitra Aktif</strong> — Kelola order terbuka Zee Trika (Pilot Zona 1 Kabupaten Pandeglang), Zee Clean, Zee House, Vanna Laundry, Vanna Go, serta tarif per jarak &amp; settlement harian Vanna Jek.
-        </div>
-      )}
+{
+
       {portalMode === "partner" && (
   <main data-testid="workspace-partner-page" style={{ margin: "12px 16px", padding: "16px", borderRadius: "12px", border: "1.5px solid #6d1d3a", background: "#f8f4ef" }}>
     <div style={{ fontSize: "12px", fontWeight: 700, color: "#6d1d3a", textTransform: "uppercase" }}>Portal Mitra</div>
@@ -1526,6 +1488,79 @@ export default function App() {
                 border: "1px solid #ead6de",
               }}
             >
+
+      {isPrivilegedAdminEmail && (
+        <div data-testid="privileged-portal-switcher" style={{ display: "flex", flexWrap: "wrap", gap: "6px", padding: "8px 10px", marginBottom: "10px", borderRadius: "12px", background: "#F9F6F2", border: "1px solid #E8B8C8" }}>
+          {[
+            { id: "customer", label: "Pelanggan" },
+            { id: "partner", label: "Mitra (PKS & Starter Kit)" },
+            { id: "provider", label: "Penyedia Layanan" },
+            { id: "superadmin", label: "Super Admin" },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                try {
+                  sessionStorage.setItem("zv_forced_portal_role", item.id);
+                  localStorage.setItem("zv_forced_portal_role", item.id);
+                } catch (_) {}
+                setPortalMode(item.id);
+              }}
+              style={{
+                padding: "6px 10px",
+                borderRadius: "8px",
+                border: "1px solid #6D1D3A",
+                background: portalMode === item.id ? "#6D1D3A" : "#F9F6F2",
+                color: portalMode === item.id ? "#F9F6F2" : "#6D1D3A",
+                fontSize: "12px",
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {portalMode === "partner" && (
+        <div data-testid="partner-clean-view" style={{ display: "grid", gap: "10px", marginBottom: "12px", padding: "12px", borderRadius: "12px", background: "#F9F6F2", border: "1px solid #E8B8C8", color: "#2a151e" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <strong style={{ color: "#6D1D3A", fontSize: "15px" }}>Portal Mitra — PKS &amp; Starter Kit</strong>
+            <button type="button" onClick={() => setPortalMode("customer")} style={{ padding: "5px 10px", borderRadius: "8px", border: "1px solid #6D1D3A", background: "#F9F6F2", color: "#6D1D3A", fontSize: "11.5px", fontWeight: 600, cursor: "pointer" }}>
+              Ke Pelanggan
+            </button>
+          </div>
+          <div style={{ padding: "10px", borderRadius: "10px", background: "#F8F4EF", border: "1px solid #E8B8C8" }}>
+            <div style={{ fontWeight: 700, color: "#6D1D3A", marginBottom: "4px" }}>PKS (Perjanjian Kerja Sama)</div>
+            <div style={{ fontSize: "12.5px", lineHeight: 1.5 }}>
+              Ketentuan kemitraan Zeevanna Digital &amp; Service (pencatatan terpisah dari ASAS Group): standar layanan, Zee Trika (Pilot Zona 1 Kabupaten Pandeglang), tarif per jarak &amp; settlement harian Vanna Jek, serta pembagian hasil khusus Super Admin &amp; CFO.
+            </div>
+          </div>
+          <div style={{ padding: "10px", borderRadius: "10px", background: "#F8F4EF", border: "1px solid #E8B8C8" }}>
+            <div style={{ fontWeight: 700, color: "#6E4B8B", marginBottom: "4px" }}>Starter Kit Mitra</div>
+            <div style={{ fontSize: "12.5px", lineHeight: 1.5 }}>
+              Panduan &amp; perlengkapan awal Mitra: status akun <code>active</code>, SOP operasional Zee Trika, Zee Clean, Zee House, Vanna Laundry, Vanna Go, Vanna Pay, dan Vanna Jek, serta pelaporan harian.
+            </div>
+          </div>
+        </div>
+      )}
+
+      {portalMode === "provider" && (
+        <div data-testid="provider-clean-view" style={{ display: "grid", gap: "8px", marginBottom: "12px", padding: "12px", borderRadius: "12px", background: "#F9F6F2", border: "1px solid #6E4B8B", color: "#2a151e" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+            <strong style={{ color: "#6E4B8B", fontSize: "15px" }}>Portal Penyedia Layanan</strong>
+            <button type="button" onClick={() => setPortalMode("customer")} style={{ padding: "5px 10px", borderRadius: "8px", border: "1px solid #6E4B8B", background: "#F9F6F2", color: "#6E4B8B", fontSize: "11.5px", fontWeight: 600, cursor: "pointer" }}>
+              Ke Pelanggan
+            </button>
+          </div>
+          <div style={{ fontSize: "12.5px", lineHeight: 1.5 }}>
+            Kelola layanan Zee Trika (Pilot Zona 1 Kabupaten Pandeglang), Zee Clean, Zee House, Vanna Laundry, Vanna Go, Vanna Pay, dan Vanna Jek (tarif per jarak &amp; settlement harian), terpisah dari ASAS Group dan dengan pembagian hasil khusus Super Admin &amp; CFO.
+          </div>
+        </div>
+      )}
+
               <div
                 style={{
                   display: "flex",
