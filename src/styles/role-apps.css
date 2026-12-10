@@ -1257,3 +1257,37 @@ button.zv-logout-btn:hover,
   background: #6d1d3a !important;
   color: #ffffff !important;
 }
+
+
+/* Kunci permanen tata letak & urutan footer: deskawps selalu di baris paling bawah */
+footer.zv-site-footer {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+footer.zv-site-footer .zv-footer-inner {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+footer.zv-site-footer p.zv-footer-brand {
+  order: 1 !important;
+  margin: 0 !important;
+}
+footer.zv-site-footer p.zv-footer-credit {
+  order: 2 !important;
+  margin: 0 !important;
+  display: block !important;
+  position: relative !important;
+  z-index: 8 !important;
+  pointer-events: auto !important;
+}
+button.zv-footer-action {
+  display: inline !important;
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}

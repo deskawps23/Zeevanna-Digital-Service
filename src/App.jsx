@@ -1272,21 +1272,7 @@ export default function App() {
           <li><strong>Layanan Lanjutan Lainnya (PPOB, Titip Beli &amp; Pendukung)</strong> — Disiapkan bertahap setelah Zona 1 stabil.</li>
         </ul>
       </section>
-      <footer className="mt-10 bg-[#280D15] text-[#EADCE0] border-t border-[#451926] py-8 px-4 text-center">
-        <p className="text-xs sm:text-sm font-medium tracking-wide text-[#F4C2CF]"><div style={{ lineHeight: 1.5 }}>
-  <div>Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</div>
-  <div style={{ marginBottom: "8px", textAlign: "center" }}>
-  <button type="button" onClick={() => setPortalMode((m) => m === "verify" ? "customer" : "verify")}>
-    {portalMode === "verify" ? "Kembali ke Beranda" : "Login Super Admin"}
-  </button>
-</div>
-<div className="zv-footer-attribution" style={{ marginTop: "8px", textAlign: "center" }}>
-  <div>Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</div>
-  <div>created design &amp; development by deskawps</div>
-</div>
-</div></p>
-      </footer>
-    </div>
+      </div>
   
       <div style={{ padding: "8px 16px", textAlign: "right" }}><button type="button" onClick={() => setPortalMode((m) => m === "partner" ? "customer" : "partner")}>{portalMode === "partner" ? "Kembali ke Pelanggan" : "Masuk Mitra"}</button><button type="button" style={{ marginLeft: "8px" }} onClick={() => setPortalMode((m) => m === "verify" ? "customer" : "verify")}>{portalMode === "verify" ? "Tutup Verifikasi" : "Panel Verifikasi"}</button></div>
 
