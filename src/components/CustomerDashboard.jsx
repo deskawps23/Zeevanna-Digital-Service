@@ -307,37 +307,6 @@ export default function CustomerDashboard({ user, onLogout }) {
         <AppFooter />
       </main>
 
-      <nav className="zv-bottom-nav" aria-label="Navigasi bawah pelanggan">
-        <button
-          type="button"
-          className={tab === "beranda" ? "is-active" : ""}
-          onClick={() => setTab("beranda")}
-        >
-          <span>Layanan</span>
-        </button>
-        <button
-          type="button"
-          className={tab === "aktivitas" ? "is-active" : ""}
-          onClick={() => setTab("aktivitas")}
-        >
-          <span>Aktivitas</span>
-        </button>
-        <button
-          type="button"
-          className="zv-center-fab"
-          aria-label="Pesan Setrika"
-          onClick={() => setTab("beranda")}
-        >
-          <span>+</span>
-        </button>
-        <button
-          type="button"
-          className={tab === "santai" ? "is-active" : ""}
-          onClick={() => setTab("santai")}
-        >
-          <span>Santai</span>
-        </button>
-      </nav>
     </div>
   );
 }
