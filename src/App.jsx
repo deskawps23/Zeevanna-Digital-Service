@@ -1381,7 +1381,19 @@ export default function App() {
             </button>
           </div>
 
-          {{portalMode === "partner" && (
+          {
+<div style={{ display: "flex", flexWrap: "wrap", gap: "8px", margin: "8px 16px" }}>
+  <button type="button" onClick={() => setPortalMode("customer")} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: portalMode === "customer" ? "#6d1d3a" : "#ffffff", color: portalMode === "customer" ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    Ruang Pelanggan
+  </button>
+  <button type="button" onClick={() => setPortalMode("partner")} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6d1d3a", background: portalMode === "partner" ? "#6d1d3a" : "#ffffff", color: portalMode === "partner" ? "#ffffff" : "#6d1d3a", fontWeight: 600, cursor: "pointer" }}>
+    Ruang Mitra
+  </button>
+  <button type="button" onClick={() => setPortalMode("provider")} style={{ padding: "6px 10px", borderRadius: "8px", border: "1px solid #6e4b8b", background: portalMode === "provider" ? "#6e4b8b" : "#ffffff", color: portalMode === "provider" ? "#ffffff" : "#6e4b8b", fontWeight: 600, cursor: "pointer" }}>
+    Ruang Penyedia Layanan
+  </button>
+</div>
+{portalMode === "partner" && (
   <section style={{ margin: "12px 16px", padding: "14px", borderRadius: "12px", border: "1px solid #6d1d3a", background: "#f8f4ef" }}>
     <div style={{ fontWeight: 700, color: "#6d1d3a", fontSize: "15px" }}>Halaman Mitra — Zeevanna Digital &amp; Service</div>
     <div style={{ fontSize: "13px", marginTop: "4px" }}>Kelola tugas lapangan, tarif per jarak Vanna Jek, dan rekap settlement harian.</div>
