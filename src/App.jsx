@@ -1381,7 +1381,13 @@ export default function App() {
             </button>
           </div>
 
-          {portalMode === "partner" && (
+          {{portalMode === "partner" && (
+  <section style={{ margin: "12px 16px", padding: "14px", borderRadius: "12px", border: "1px solid #6d1d3a", background: "#f8f4ef" }}>
+    <div style={{ fontWeight: 700, color: "#6d1d3a", fontSize: "15px" }}>Halaman Mitra — Zeevanna Digital &amp; Service</div>
+    <div style={{ fontSize: "13px", marginTop: "4px" }}>Kelola tugas lapangan, tarif per jarak Vanna Jek, dan rekap settlement harian.</div>
+  </section>
+)}
+{portalMode === "partner" && (
             <PartnerDashboard onBack={() => setPortalMode("customer")} />
           )}
           {portalMode === "verify" && (
