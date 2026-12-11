@@ -1,3 +1,4 @@
+import { PRIVILEGED_PORTAL_EMAILS, isPrivilegedPortalEmail } from "./roleProfile.js";
 import {
   getFirestore,
   collection,
@@ -165,5 +166,4 @@ export async function submitPartnerApplication(user, payload) {
   };
 }
 
-export const PRIVILEGED_PORTAL_EMAILS = ["deskawiyatapraja@gmail.com"];
-export const isPrivilegedPortalEmail = (email) => PRIVILEGED_PORTAL_EMAILS.includes(String(email || "").trim().toLowerCase());
+

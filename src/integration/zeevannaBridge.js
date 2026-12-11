@@ -1,3 +1,4 @@
+import { PRIVILEGED_PORTAL_EMAILS, isPrivilegedPortalEmail } from "../services/roleProfile.js";
 import { resolveRole } from "../auth/resolveRole.js";
 import { buildSheetPayload } from "../finance/buildSheetPayload.js";
 import { sendToAppsScript } from "../finance/sendToAppsScript.js";
@@ -47,5 +48,4 @@ export async function recordTransactionEvent({
   return { payload, result };
 }
 
-export const PRIVILEGED_PORTAL_EMAILS = ["deskawiyatapraja@gmail.com"];
-export const isPrivilegedPortalEmail = (email) => PRIVILEGED_PORTAL_EMAILS.includes(String(email || "").trim().toLowerCase());
+
