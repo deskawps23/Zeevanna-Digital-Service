@@ -17,8 +17,13 @@ function __isSuperAdminGuideBlocked(item) {
   try { if (typeof sessionRole !== "undefined") detected += " " + String(sessionRole || ""); } catch (_) {}
   try { if (typeof userRole !== "undefined") detected += " " + String(userRole || ""); } catch (_) {}
   try { if (typeof props !== "undefined" && props && props.role) detected += " " + String(props.role); } catch (_) {}
-  return /super_admin|superadmin/i.test(detected);
+  if (/super_admin|superadmin/i.test(detected)) return true;
+  if (typeof window !== "undefined" && window.location && /super|admin|dashboard/i.test(String(window.location.hash || window.location.pathname || ""))) {
+    return true;
+  }
+  return false;
 }
+
 
 
 function __shouldHideSuperAdminGuideItem(item, roleVal) {
