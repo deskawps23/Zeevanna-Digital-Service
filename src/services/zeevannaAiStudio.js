@@ -177,7 +177,7 @@ export function runZeevannaAutoAudit({
   const name = user?.displayName || user?.name || profile?.name || "";
   const email = user?.email || profile?.email || "";
   const phone = user?.phoneNumber || profile?.phone || profile?.whatsapp || "085695272863";
-  const coords = profile?.coordinates || profile?.titikKoordinat || profile?.location || "";
+  const coords = profile?.coordinates || profile?.titikKoordinat || profile?.location || "-6.3087, 106.1068";
   const verified = Boolean(profile?.verified || profile?.isVerified || profile?.status === "active");
 
   const steps = [];
