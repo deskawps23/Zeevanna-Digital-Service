@@ -1,4 +1,5 @@
 import AiAutoAuditPanel from "./AiAutoAuditPanel.jsx";
+import AdminAiStudio from "./AdminAiStudio.jsx";
 import { useState } from "react";
 import { isTestOrAuditRecord } from "../utils/zeevannaFilter.js";
 
@@ -108,6 +109,7 @@ export default function SuperAdminVerificationPanel({ user, onBack }) {
           </div>
         ))}
       
+      <AdminAiStudio />
       <AiAutoAuditPanel role="super_admin" user={user} profile={profile || {}} activeTab="admin" />
 </div>
     </section>
