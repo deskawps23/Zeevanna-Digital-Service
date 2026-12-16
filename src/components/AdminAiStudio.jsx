@@ -34,6 +34,44 @@ function buildSocialBoost(serviceKey, campaignGoal, channel) {
   return { st, algoGuide, videoHook: info.hook, copyText };
 }
 
+
+function buildAssistantSelfAudit({ serviceKey, campaignGoal, channel, paket }) {
+  const pkg = paket && typeof paket === "object" ? paket : {};
+  const hasNativeHook = Boolean(pkg.videoHook || pkg.hook3s || pkg.script3s);
+  const hasNativeAlgo = Boolean(pkg.algoGuide || pkg.algorithmGuide || pkg.seoLocal);
+  const hasNativeVisual = Boolean(pkg.visualPrompt || pkg.imagePrompt || pkg.visualDraft);
+  const hasNativeVariants = Boolean(Array.isArray(pkg.variants) && pkg.variants.length > 0);
+  const hasSocialChannels = Boolean(channel);
+
+  const rawText = JSON.stringify(pkg).toLowerCase();
+  const hasLeakedShare = /bagi\s*hasil|revenue\s*share|komisi\s*\d+\s*%/i.test(rawText);
+
+  const ada = [
+    "Komponen AdminAiStudio.jsx & pemanggilan buildCampaignPackage aktif",
+    "Konteks target Pilot Zona 1 Kabupaten Pandeglang terpasang",
+    "Blok Social Boost (hook 3 detik, panduan algoritma TikTok/FB/X/IG, & variasi gaya warna) aktif",
+  ];
+  if (hasSocialChannels) ada.push(`Kanal aktif terpilih: ${channel}`);
+  if (hasNativeHook) ada.push("Field hook video bawaan dari buildCampaignPackage tersedia");
+  if (hasNativeAlgo) ada.push("Field panduan algoritma bawaan dari buildCampaignPackage tersedia");
+  if (hasNativeVisual) ada.push("Field draf visual bawaan dari buildCampaignPackage tersedia");
+  if (hasNativeVariants) ada.push(`Variasi draf bawaan tersedia (${pkg.variants.length} variasi)`);
+
+  const belum = [];
+  if (!hasNativeHook) belum.push("Field hook video bawaan di objek paket belum ada (saat ini memakai fallback buildSocialBoost)");
+  if (!hasNativeAlgo) belum.push("Field panduan algoritma bawaan di objek paket belum ada (saat ini memakai fallback buildSocialBoost)");
+  if (!hasNativeVisual) belum.push("Field draf/prompt visual khusus per-layanan di objek paket belum ada");
+  if (!hasNativeVariants) belum.push("Multi-variasi draf bawaan dari buildCampaignPackage belum ada");
+  if (hasLeakedShare) belum.push("PERINGATAN: Terdeteksi indikasi istilah bagi hasil/persentase pada objek paket—wajib disembunyikan dari publik");
+  belum.push("Jika perubahan belum terlihat di webapp: pastikan workflow deploy selesai & lakukan refresh/bersihkan cache browser");
+
+  return {
+    ada,
+    belum,
+    meta: `Layanan: ${serviceKey || "-"} • Tujuan: ${campaignGoal || "-"}`,
+  };
+}
+
 export default function AdminAiStudio() {
   const [serviceKey, setServiceKey] = useState("zeeTrika");
   const [campaignGoal, setCampaignGoal] = useState("Peluncuran Layanan");
