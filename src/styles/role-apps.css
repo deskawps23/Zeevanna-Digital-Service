@@ -1316,3 +1316,24 @@ footer.zv-site-footer ~ div[style*="justify-content: space-around"] {
   visibility: visible !important;
   cursor: pointer !important;
 }
+
+button.zv-audit-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #6d1730 !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  min-height: 34px !important;
+  min-width: 84px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-indent: 0 !important;
+  overflow: visible !important;
+  cursor: pointer !important;
+}

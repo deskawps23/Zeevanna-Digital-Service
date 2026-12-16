@@ -78,7 +78,7 @@ export default function AiAutoAuditPanel({
             {report.zone} • Pemindaian {report.auditedAt} • {report.revenueSharePolicy}
           </div>
         </div>
-        <button
+        <button className="zv-audit-btn"
           type="button"
           onClick={() => setTick((n) => n + 1)}
           style={{
@@ -147,7 +147,7 @@ export default function AiAutoAuditPanel({
                   </div>
                   <div style={{ fontSize: "13px", color: "#38222a", lineHeight: 1.45 }}>{item.message}</div>
                 </div>
-                <button
+                <button className="zv-audit-btn"
                   type="button"
                   onClick={() => handleItemAction(item)}
                   style={{
