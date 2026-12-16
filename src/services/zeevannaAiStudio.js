@@ -159,6 +159,34 @@ export function runZeevannaAutoAudit({
   })();
   if (!__sess.active && !__hasDomOrStorageSession && (typeof user === "undefined" || !user) && (typeof email === "undefined" || !email) && (typeof name === "undefined" || !name)) {
     steps.push("1. Masuk atau pilih akun/peran terlebih dahulu agar data tersinkron.");
+    const __hasDomOrStorageSession = (() => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        for (let i = 0; i < window.localStorage.length; i += 1) {
+          const k = window.localStorage.key(i) || "";
+          const v = window.localStorage.getItem(k) || "";
+          if (/auth|session|user|admin|firebase/i.test(k) && /@|uid|logged|active|deskawiyapraja/i.test(v)) {
+            return true;
+          }
+        }
+      }
+      if (typeof document !== "undefined" && document.body) {
+        const txt = document.body.innerText || "";
+        if (/Terhubung|deskawiyapraja@gmail\.com|Dashboard Super Admin/i.test(txt)) {
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
+  })();
+  const __isSessionActive = Boolean(
+    (typeof __sess !== "undefined" && __sess && __sess.active) ||
+    __hasDomOrStorageSession ||
+    (typeof user !== "undefined" && user) ||
+    (typeof email !== "undefined" && email) ||
+    (typeof name !== "undefined" && name)
+  );
+  if (!__isSessionActive) {
     issues.push({
       id: "no-session",
       severity: "warning",
@@ -167,6 +195,7 @@ export function runZeevannaAutoAudit({
       actionLabel: "Ke Menu Akun",
       targetTab: "akun",
     });
+  }
   } else {
     if (!phone) {
       steps.push("Lengkapi nomor WhatsApp/kontak di profil akun agar notifikasi pesanan & koordinasi lancar.");
