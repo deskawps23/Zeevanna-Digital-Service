@@ -4,6 +4,36 @@ import {
   ZEEVANNA_PROMO_CONTEXT,
 } from "../services/zeevannaAiStudio";
 
+
+function buildSocialBoost(serviceKey, campaignGoal, channel) {
+  const svcMap = {
+    zeeTrika: { label: "Zee Trika", kw: "jasa setrika Pandeglang, setrika rapi Zona 1, setrika panggilan", hook: "3 detik pertama: Baju numpuk di Pandeglang? Biar Zee Trika beresin sampai rapi!" },
+    vannaJek: { label: "Vanna Jek", kw: "ojek lokal Pandeglang, antar jemput Zona 1, tarif jarak transparan", hook: "3 detik pertama: Butuh jalan cepat di Zona 1 Pandeglang? Cek Vanna Jek sekarang!" },
+    vannaLaundry: { label: "Vanna Laundry", kw: "laundry kiloan Pandeglang, cuci bersih Zona 1, antar jemput", hook: "3 detik pertama: Cuci & kering tanpa ribet di Pandeglang—cek Vanna Laundry!" },
+    zeeClean: { label: "Zee Clean", kw: "jasa bersih rumah Pandeglang, cleaning service Zona 1, rumah kinclong", hook: "3 detik pertama: Rumah mulai berantakan di Zona 1? Panggil Zee Clean!" },
+  };
+  const info = svcMap[String(serviceKey || "zeeTrika")] || { label: String(serviceKey || "Layanan"), kw: "layanan lokal Pandeglang, Pilot Zona 1", hook: "3 detik pertama: Solusi praktis warga Pilot Zona 1 Pandeglang!" };
+  const styles = [
+    { name: "Burgundy Editorial (#6d1730)", cardBg: "#6d1730", cardText: "#fdf8f9", badgeBg: "#f8dce4", badgeText: "#6d1730" },
+    { name: "Blush Soft Card", cardBg: "#fdf2f5", cardText: "#3b0c1a", badgeBg: "#6d1730", badgeText: "#fdf8f9" },
+    { name: "Putih Tulang Clean", cardBg: "#faf7f2", cardText: "#2c141b", badgeBg: "#f3cdd8", badgeText: "#6d1730" },
+  ];
+  const ch = String(channel || "");
+  const st = styles[(info.label.length + String(campaignGoal || "").length + ch.length) % styles.length];
+  const goalTxt = campaignGoal || "Promo Lokal";
+  const algoGuide =
+    ch === "TikTok" ? "TikTok: Hook 3 detik di awal + teks layar besar + audio tren lokal + kata kunci Pandeglang & Zona 1." :
+    ch === "Facebook" ? "Facebook: Cerita kebutuhan warga/keluarga + ajakan komentar/bagikan di grup lokal + info area Zona 1 jelas." :
+    ch === "X" ? "X: Kalimat singkat padat, 1 poin utama + ajakan balas/retweet + 2-3 tagar relevan tanpa spam." :
+    ch === "Instagram" ? "Instagram: Visual estetik 3 warna (burgundy #6d1730, blush pink, putih tulang) + Reels/Carousel + simpan/bagikan." :
+    "Multi-kanal: Sesuaikan ritme baca cepat dan kata kunci lokal Pilot Zona 1 Pandeglang.";
+  const copyText =
+    ch === "X"
+      ? `${info.label} (${goalTxt}) — ${info.hook.replace("3 detik pertama: ", "")} Area Pilot Zona 1 Pandeglang. #Zeevanna #Pandeglang #Zona1`
+      : `${info.hook}\nTujuan: ${goalTxt} • Area: Pilot Zona 1 Kabupaten Pandeglang.\nKata kunci: ${info.kw}.`;
+  return { st, algoGuide, videoHook: info.hook, copyText };
+}
+
 export default function AdminAiStudio() {
   const [serviceKey, setServiceKey] = useState("zeeTrika");
   const [campaignGoal, setCampaignGoal] = useState("Peluncuran Layanan");
@@ -28,7 +58,7 @@ export default function AdminAiStudio() {
         background: ZEEVANNA_PROMO_CONTEXT.palette.surface,
         border: `1px solid ${ZEEVANNA_PROMO_CONTEXT.palette.primary}`,
         borderRadius: "12px",
-        padding: "12x",
+        padding: "12px",
         display: "flex",
         flexDirection: "column",
         gap: "10px",
@@ -105,6 +135,10 @@ export default function AdminAiStudio() {
             <option value="WhatsApp Warga">WhatsApp Warga</option>
             <option value="Status & Grup Lokal">Status &amp; Grup Lokal</option>
             <option value="Poster / Banner 3D">Poster / Banner 3D</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Facebook">Facebook</option>
+              <option value="X">X</option>
+              <option value="Instagram">Instagram</option>
           </select>
         </label>
       </div>
