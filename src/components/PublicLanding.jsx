@@ -287,7 +287,11 @@ export default function PublicLanding({ onAuthenticated }) {
     })}
   </div>
 )}
-<form onSubmitCapture={() => { try { const r = (typeof loginRole !== "undefined" && loginRole) ? loginRole : (mode === "provider-login" ? "provider" : (mode === "partner-login" ? "partner" : "customer")); sessionStorage.setItem("zv_forced_portal_role", r); localStorage.setItem("zv_forced_portal_role", r); } catch (_) {} }} className="zv-form-stack" onSubmit={submit}>
+<div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", padding: "10px 12px", marginBottom: "10px", borderRadius: "10px", background: "#f8f4ef", border: "1px solid #eadfe4", fontSize: "12px", color: "#38222a" }}>
+  <span>Layanan dipilih: <strong style={{ color: "#6d1730" }}>{activeServiceObj?.label || "Zee Trika"}</strong></span>
+  <span style={{ fontSize: "11px", color: "#6d1730", fontWeight: 600 }}>Zona 1 Pandeglang</span>
+</div>
+<form onSubmitCapture={() => { try { const r = (typeof loginRole !== "undefined" && loginRole) ? loginRole : (mode === "provider-login" ? "provider" : (mode === "partner-login" ? "partner" : "customer")); try { const svc = activeServiceObj?.label || "Zee Trika"; sessionStorage.setItem("zv_selected_service", svc); localStorage.setItem("zv_selected_service", svc); } catch (_) {} sessionStorage.setItem("zv_forced_portal_role", r); localStorage.setItem("zv_forced_portal_role", r); } catch (_) {} }} className="zv-form-stack" onSubmit={submit}>
                 {mode === "customer-register" && (
                   <>
                     <InputRow label="Nama" value={form.name} onChange={set("name")} required />
