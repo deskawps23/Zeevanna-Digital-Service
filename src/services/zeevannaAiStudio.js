@@ -1,0 +1,111 @@
+export function runZeevannaAutoAudit({
+  role = "customer",
+  user = null,
+  profile = {},
+  activeTab = "beranda",
+  orderCount = 0,
+  pickupRadiusKm = 2,
+  zone = "PILOT ZONA 1 • KABUPATEN PANDEGLANG",
+} = {}) {
+  const normRole = String(role || "customer").toLowerCase();
+  const isPrivilegedFinance = ["super_admin", "superadmin", "cfo", "direktur_keuangan"].includes(normRole);
+
+  const name = user?.displayName || user?.name || profile?.name || "";
+  const email = user?.email || profile?.email || "";
+  const phone = user?.phoneNumber || profile?.phone || profile?.whatsapp || "";
+  const coords = profile?.coordinates || profile?.titikKoordinat || profile?.location || "";
+  const verified = Boolean(profile?.verified || profile?.isVerified || profile?.status === "active");
+
+  const steps = [];
+  const issues = [];
+
+  if (!user && !email && !name) {
+    steps.push("1. Masuk atau pilih akun/peran terlebih dahulu agar data tersinkron.");
+    issues.push({
+      id: "no-session",
+      severity: "warning",
+      area: "Mulai Akses",
+      message: "Sesi akun belum aktif. Masuk ke akun Anda agar riwayat, peran, dan pengaturan tersimpan.",
+      actionLabel: "Ke Menu Akun",
+      targetTab: "akun",
+    });
+  } else {
+    if (!phone) {
+      steps.push("Lengkapi nomor WhatsApp/kontak di profil akun agar notifikasi pesanan & koordinasi lancar.");
+      issues.push({
+        id: "missing-phone",
+        severity: "warning",
+        area: "Profil & Kontak",
+        message: "Nomor kontak/WhatsApp belum terisi pada profil.",
+        actionLabel: "Buka Profil Akun",
+        targetTab: "akun",
+      });
+    }
+    if (!coords && (normRole === "mitra" || normRole === "provider" || normRole === "customer")) {
+      steps.push("Pasang titik koordinat lokasi agar jarak layanan & penjemputan akurat.");
+      issues.push({
+        id: "missing-coords",
+        severity: "info",
+        area: "Titik Koordinat",
+        message: "Koordinat lokasi belum tercatat. Koordinat presisi membantu pencocokan layanan lebih tepat.",
+        actionLabel: "Cek Pengaturan",
+        targetTab: "akun",
+      });
+    }
+  }
+
+  if ((normRole === "mitra" || normRole === "provider") && !verified) {
+    steps.push("Buka tab Operasional untuk meninjau PKS Kemitraan, Starter Kit, dan K3/BPJS (BPU).");
+    issues.push({
+      id: "partner-unverified",
+      severity: "warning",
+      area: "Kesiapan Mitra",
+      message: "Verifikasi mitra belum aktif. Pastikan PKS, Starter Kit, dan kelengkapan dasar sudah diperiksa.",
+      actionLabel: "Buka PKS & Starter Kit",
+      targetTab: "operasional",
+    });
+  }
+
+  if (Number(pickupRadiusKm) > 2) {
+    issues.push({
+      id: "radius-exceeded",
+      severity: "error",
+      area: "Batas Jarak Pickup",
+      message: `Radius pickup ${pickupRadiusKm} km melebihi batas maksimal 2 km dari koordinat driver.`,
+      actionLabel: "Cek Aturan Jarak",
+      targetTab: "beranda",
+    });
+  }
+
+  if (normRole === "customer" && orderCount === 0) {
+    steps.push("Pilih layanan (Zee Trika, Laundry, Cleaning, atau Vanna Jek) lalu ikuti alur pemesanan.");
+    issues.push({
+      id: "no-orders",
+      severity: "info",
+      area: "Panduan Cepat",
+      message: "Belum ada pesanan aktif. Pilih salah satu layanan untuk memulai pemesanan langkah demi langkah.",
+      actionLabel: "Lihat Layanan",
+      targetTab: "beranda",
+    });
+  }
+
+  if (steps.length === 0) {
+    steps.push("Akun dan alur utama siap digunakan. Pilih menu di atas sesuai kebutuhan Anda.");
+  }
+
+  return {
+    auditedAt: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+    role: normRole,
+    zone,
+    nextStep: steps[0],
+    steps,
+    canViewRevenueShare: isPrivilegedFinance,
+    revenueSharePolicy: isPrivilegedFinance
+      ? "Rincian bagi hasil aktif untuk Super Admin & CFO."
+      : "Bagi hasil disembunyikan dari publik & mitra.",
+    issueCount: issues.length,
+    issues,
+  };
+}
+
+export default runZeevannaAutoAudit;

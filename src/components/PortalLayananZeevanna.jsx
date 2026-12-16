@@ -1,6 +1,20 @@
+import AiAutoAuditPanel from "./AiAutoAuditPanel.jsx";
 import React, { useState } from 'react';
 
 export default function PortalLayananZeevanna({
+
+  const handleLogoutAction = () => {
+    try {
+      if (typeof logout === "function") logout();
+      else if (typeof onLogout === "function") onLogout();
+    } catch (_) {}
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+    } catch (_) {}
+    window.location.reload();
+  };
+
   onSelectLayanan,
   onBukaTab,
   onCatatMinat,
@@ -105,6 +119,10 @@ export default function PortalLayananZeevanna({
               <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
             </div>
           </div>
+      <div style={{ marginTop: "10px", marginBottom: "14px" }}>
+        <AiAutoAuditPanel role="customer" user={user} profile={profileState || profile || {}} activeTab={activeTab || "akun"} />
+      </div>
+
           <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>
             Fokus peluncuran publik Zee Trika &amp; Vanna Jek, lengkap dengan
             format isian pelanggan terintegrasi.
@@ -318,7 +336,29 @@ export default function PortalLayananZeevanna({
               + Minat Cleaning Service
             </button>
           </div>
-        </div>
+        
+      <div style={{ marginTop: "16px", marginBottom: "18px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        
+        <button
+          type="button"
+          className="zv-logout-btn"
+          onClick={handleLogoutAction}
+          style={{
+            width: "100%",
+            padding: "12px 16px",
+            borderRadius: "12px",
+            border: "1px solid #8f1d38",
+            background: "#fff5f7",
+            color: "#8f1d38",
+            fontWeight: 700,
+            fontSize: "14px",
+            cursor: "pointer",
+          }}
+        >
+          Log out
+        </button>
+      </div>
+</div>
       )}
     </section>
   );

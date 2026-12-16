@@ -11,6 +11,7 @@ import CustomerDashboard from "./components/CustomerDashboard.jsx";
 import AsasIncPortal from "./components/AsasIncPortal.jsx";
 import SuperAdminVerificationPanel from "./components/SuperAdminVerificationPanel.jsx";
 import AppFooter from "./components/AppFooter.jsx";
+import AdminAiStudio from "./components/AdminAiStudio";
 
 const WHATSAPP_ADMIN = import.meta.env.VITE_WA_ADMIN || '6285695272863';
 const WHATSAPP_TAMPIL = '0856-9527-2863';
@@ -213,7 +214,13 @@ function hitungJarakKoordinat(p1, p2) {
 export default function App() {
   const [portalMode, setPortalMode] = useState("customer");
 
-  const activeUserEmail = String(user?.email || "").trim().toLowerCase();
+  
+  useEffect(() => {
+    const onOpenAsasEvent = () => setPortalMode("asas");
+    window.addEventListener("zv:open-asas", onOpenAsasEvent);
+    return () => window.removeEventListener("zv:open-asas", onOpenAsasEvent);
+  }, []);
+const activeUserEmail = String(user?.email || "").trim().toLowerCase();
   const isPrivilegedAdminEmail = activeUserEmail === "deskawiyatapraja@gmail.com";
 
 
@@ -1619,7 +1626,10 @@ export default function App() {
                       Buka Workspace Mitra
                     </button>
                   </div>
-                </div>
+                        <div style={{ marginTop: "10px" }}>
+          <AdminAiStudio />
+        </div>
+</div>
               )}
 
               {portalMode === "partner" && (

@@ -2,9 +2,10 @@ import React from "react";
 
 export default function AppFooter({ onNavigate }) {
   const handleAsasClick = (e) => {
-    if (typeof onNavigate === "function") {
-      e.preventDefault();
-      onNavigate("asas");
+    if (typeof onOpenAsas === "function") {
+      onOpenAsas();
+    } else {
+      window.dispatchEvent(new CustomEvent("zv:open-asas"));
     }
   };
 

@@ -128,7 +128,8 @@ export default function RuangSantaiPlayer() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 12 }}>
         {STASIUN.map((item) => {
           const terpilih = aktif && item.id === aktif.id;
-          return (
+            const mediaEmbed = getMediaEmbed(urlAktif || linkCustom);
+return (
             <button key={item.id} type="button" onClick={() => mainkan(item.url, item)} style={{ background: terpilih ? "#5b142c" : "#f7e4ea", color: terpilih ? "#ffffff" : "#420b1f", border: "1px solid #5b142c", borderRadius: 999, padding: "8px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
               {item.nama}
             </button>
@@ -148,7 +149,7 @@ export default function RuangSantaiPlayer() {
       <audio ref={audioRef} controls preload="none" style={{ width: "100%", marginTop: 12, borderRadius: 10 }} />
 
       <form onSubmit={onSubmitLink} style={{ display: "flex", gap: 8, marginTop: 12 }}>
-        <input type="url" value={linkCustom} onChange={(e) => setLinkCustom(e.target.value)} placeholder="Tempel link stream MP3 / radio langsung..." style={{ flex: 1, padding: "8px 12px", borderRadius: 10, border: "1px solid #cfc4bf", background: "#faf6f2", color: "#2b0914", fontSize: 13 }} />
+        <input type="url" value={linkCustom} onChange={(e) => setLinkCustom(e.target.value)} placeholder="Tempel link YouTube atau Spotify..." style={{ flex: 1, padding: "8px 12px", borderRadius: 10, border: "1px solid #cfc4bf", background: "#faf6f2", color: "#2b0914", fontSize: 13 }} />
         <button type="submit" style={{ background: "#420b1f", color: "#ffffff", border: "none", borderRadius: 10, padding: "8px 14px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>
           Putar
         </button>
@@ -224,6 +225,19 @@ export default function RuangSantaiPlayer() {
           </div>
         )}
       </div>
-    </div>
+    {mediaEmbed ? (
+  <div style={{ marginTop: 10, borderRadius: 12, overflow: "hidden", border: "1px solid #cfc4bf", background: "#140b0e" }}>
+    <iframe
+      title={`Ruang Santai ${mediaEmbed.kind}`}
+      src={mediaEmbed.src}
+      width="100%"
+      height={mediaEmbed.kind === "spotify" ? "152" : "210"}
+      style={{ border: 0, display: "block" }}
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    />
+  </div>
+) : null}
+</div>
   );
 }

@@ -1,3 +1,4 @@
+import AiAutoAuditPanel from "./AiAutoAuditPanel.jsx";
 import React, { useState } from "react";
 
 export default function RuangMitra({ user, profile, onLogout, onSwitchToCustomer }) {
@@ -132,6 +133,8 @@ export default function RuangMitra({ user, profile, onLogout, onSwitchToCustomer
           Akun Mitra
         </button>
       </nav>
-    </div>
+    
+      <AiAutoAuditPanel role="mitra" user={user} profile={profile || {}} activeTab={activeTab || "beranda"} />
+</div>
   );
 }

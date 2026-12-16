@@ -153,7 +153,7 @@ export default function CustomerApp({ user, profile, onLogout }) {
           <div style={{ fontWeight: 700, color: "#6d1d3a", marginBottom: "8px" }}>
             ⚙ Preferensi Ruang Pelanggan
           </div>
-          <label style={{ display: "block", marginBottom: "8px", fontSize: "12px" }}>
+          <label style={{ display: "block", marginBottom: "5px", fontSize: "11px" }}>
             Wilayah / Zona Layanan:
             <select
               value={preferredZone}
