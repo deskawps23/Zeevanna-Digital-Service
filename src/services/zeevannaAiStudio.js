@@ -31,6 +31,21 @@ function ensureAndResolveCoords(ctx) {
         return true;
       });
     }
+    const __isSuperAdminCtx = /super.?admin|deskawiyapraja@gmail\.com|Dashboard Super Admin/i.test(
+      String(typeof normRole !== "undefined" ? normRole : "") +
+      " " +
+      String(typeof isPrivilegedFinance !== "undefined" && isPrivilegedFinance ? "super_admin" : "") +
+      " " +
+      (typeof document !== "undefined" && document.body ? document.body.innerText : "")
+    );
+    if (Array.isArray(issues)) {
+      issues = issues.filter((it) => {
+        if (!it || typeof it !== "object") return true;
+        if (it.id === "missing-coords") return false;
+        if (it.id === "no-orders" && __isSuperAdminCtx) return false;
+        return true;
+      });
+    }
     return { lat: n1, lng: n2, hasCoords: true };
         }
       }
