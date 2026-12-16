@@ -1,6 +1,16 @@
 import React, { useMemo, useState } from "react";
 import { runZeevannaAutoAudit } from "../services/zeevannaAiStudio.js";
 
+
+function __shouldHideSuperAdminGuideItem(item, roleVal) {
+  const r = String(roleVal || "").toLowerCase();
+  if (r !== "super_admin" || !item) return false;
+  const text = [item.id, item.area, item.title, item.badge, item.message, item.description, item.actionLabel, item.ctaLabel]
+    .filter(Boolean)
+    .join(" ");
+  return /panduan cepat|belum ada pesanan aktif|no-orders/i.test(text);
+}
+
 export default function AiAutoAuditPanel({
   role = "customer",
   user = null,
@@ -113,6 +123,7 @@ export default function AiAutoAuditPanel({
       ) : (
         <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
           {report.issues.map((item) => {
+        if (__shouldHideSuperAdminGuideItem(item, role)) return null;
             const st = badgeStyle(item.severity);
             return (
               <div
