@@ -26,7 +26,7 @@ const EMPTY_FORM = {
   contact: "",
   district: "Pandeglang",
   address: "",
-  pickup: "",
+  pickup: "-6.3087, 106.1068",
   destination: "",
   notes: "",
 };
@@ -70,7 +70,9 @@ export default function CustomerOrderPreview() {
     }
 
     setError("");
-    setPreview({ ...form, name: form.name.trim(), contact: form.contact.trim(), service: service.name });
+    const pickupCoord = form.pickup.trim() || "-6.3087, 106.1068";
+      const destCoord = form.destination.trim();
+      setPreview({ ...form, pickup: pickupCoord, destination: destCoord, name: form.name.trim(), contact: form.contact.trim(), service: service.name });
   };
 
   return (
@@ -136,7 +138,7 @@ export default function CustomerOrderPreview() {
             <>
               <div className="zv-field">
                 <label className="zv-label" htmlFor="customer-order-pickup">Titik Penjemputan <span className="zv-req">*</span></label>
-                <input id="customer-order-pickup" className="zv-input" value={form.pickup} onChange={update("pickup")} placeholder="Masukkan alamat atau koordinat" />
+                <input id="customer-order-pickup" className="zv-input" value={form.pickup} onChange={update("pickup")} placeholder="Titik koordinat penjemputan (cth: -6.3087, 106.1068)" />
               </div>
               <div className="zv-field">
                 <label className="zv-label" htmlFor="customer-order-destination">Titik Tujuan <span className="zv-req">*</span></label>
@@ -161,7 +163,7 @@ export default function CustomerOrderPreview() {
               <div className="zv-preview-row"><span>Kontak</span><strong>{preview.contact}</strong></div>
               {serviceId === "setrika" ? (
                 <>
-                  <div className="zv-preview-row"><span>Wilayah</span><strong>Kec. {preview.district}, Pandeglang</strong></div>
+                  <div className="zv-preview-row"><span>Koordinat Acuan</span><strong>{preview.pickup || "-6.3087, 106.1068"}</strong></div>
                   <div className="zv-preview-row"><span>Alamat</span><strong>{preview.address.trim() || "Belum diisi"}</strong></div>
                   <div className="zv-preview-row"><span>Kebutuhan</span><strong>{preview.notes}</strong></div>
                 </>
