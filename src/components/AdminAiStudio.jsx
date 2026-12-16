@@ -305,6 +305,12 @@ export default function AdminAiStudio() {
         </div>
       </div>
 
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
+        <span style={{ fontSize: "12px", color: "#555" }}>Status Cloud: <strong>{cloudSyncStatus}</strong></span>
+        <button type="button" onClick={handleSaveCloudDraft} style={{ padding: "6px 10px", borderRadius: "8px", border: "none", cursor: "pointer", background: ZEEVANNA_PROMO_CONTEXT.palette.primary, color: "#fff", fontSize: "12px", fontWeight: 600 }}>
+          Simpan Draf ke Cloud
+        </button>
+      </div>
       <div style={{ display: "grid", gap: "8px" }}>
         <label style={{ fontSize: "12px", fontWeight: 600 }}>
           Layanan
