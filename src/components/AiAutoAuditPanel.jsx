@@ -174,20 +174,21 @@ export default function AiAutoAuditPanel({
         </div>
         <div style={{ marginBottom: "6px" }}>
           <strong style={{ color: "#1b5e20" }}>Sudah Ada:</strong>
-          <ul style={{ margin: "3px 0 0 16px", padding: 0 }}>
+          <ul style={{ margin: "3px 0 0 16px", padding: 0, textAlign: "left" }}>
             <li>Panel audit & panduan otomatis aktif di dashboard (Pilot Zona 1 Pandeglang)</li>
             <li>Pemisahan akses publik/mitra/pelanggan serta pembatasan info bagi hasil aktif</li>
             <li>Pemindaian status sesi, profil, koordinat, dan verifikasi mitra berjalan</li>
+            <li>Sinkronisasi draf sosial (TikTok, Instagram, Facebook, X), hook 3s & variasi visual tersambung di AdminAiStudio</li>
           </ul>
         </div>
         <div>
           <strong style={{ color: "#6d1730" }}>Belum Ada / Perlu Dicek Jika Perubahan Belum Tampil:</strong>
-          <ul style={{ margin: "3px 0 0 16px", padding: 0 }}>
-            <li>Sinkronisasi real-time otomatis ke semua field draf sosial & variasi visual pada paket AI</li>
+          <ul style={{ margin: "3px 0 0 16px", padding: 0, textAlign: "left" }}>
+            <li>Persistensi draf sosial & variasi visual lintas sesi/perangkat ke database/cloud</li>
             <li>Jika tampilan live belum berubah: pastikan deploy selesai & bersihkan cache/service worker browser</li>
           </ul>
         </div>
       </div>
-</section>
+      </section>
   );
 }
