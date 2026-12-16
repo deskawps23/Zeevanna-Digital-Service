@@ -1,3 +1,31 @@
+const DEFAULT_ZONA1_COORDS = {
+  lat: -6.3087,
+  lng: 106.1068,
+  zone: "Pilot Zona 1 Kabupaten Pandeglang"
+};
+
+function ensureAndResolveCoords(ctx) {
+  const existing = typeof resolveSavedCoordinates === "function" ? resolveSavedCoordinates(ctx) : { hasCoords: false };
+  if (existing && existing.hasCoords) return existing;
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      const key = "zeevanna_pilot_zona1_coords";
+      const raw = window.localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const n1 = Number(parsed?.lat);
+        const n2 = Number(parsed?.lng);
+        if (Number.isFinite(n1) && Number.isFinite(n2)) {
+          return { lat: n1, lng: n2, hasCoords: true };
+        }
+      }
+      window.localStorage.setItem(key, JSON.stringify(DEFAULT_ZONA1_COORDS));
+      return { lat: DEFAULT_ZONA1_COORDS.lat, lng: DEFAULT_ZONA1_COORDS.lng, hasCoords: true };
+    }
+  } catch (_) {}
+  return { lat: DEFAULT_ZONA1_COORDS.lat, lng: DEFAULT_ZONA1_COORDS.lng, hasCoords: true };
+}
+
 function resolveSavedCoordinates(ctx) {
   const obj = ctx && typeof ctx === "object" ? ctx : {};
   const p = obj.profile && typeof obj.profile === "object" ? obj.profile : {};
