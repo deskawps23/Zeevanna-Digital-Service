@@ -233,12 +233,12 @@ const st = badgeStyle(item.severity);
             <li>Pemisahan akses publik/mitra/pelanggan serta pembatasan info bagi hasil aktif</li>
             <li>Pemindaian status sesi, profil, koordinat, dan verifikasi mitra berjalan</li>
             <li>Sinkronisasi draf sosial (TikTok, Instagram, Facebook, X), hook 3s & variasi visual tersambung di AdminAiStudio</li>
-          </ul>
+                            <li>Persistensi draf sosial &amp; variasi visual lintas sesi/perangkat ke Firestore aktif (dengan fallback lokal)</li>
+</ul>
         </div>
         <div>
           <strong style={{ color: "#6d1730" }}>Belum Ada / Perlu Dicek Jika Perubahan Belum Tampil:</strong>
           <ul style={{ margin: "3px 0 0 16px", padding: 0, textAlign: "left" }}>
-            <li>Persistensi draf sosial & variasi visual lintas sesi/perangkat ke database/cloud</li>
             <li>Jika tampilan live belum berubah: pastikan deploy selesai & bersihkan cache/service worker browser</li>
           </ul>
         </div>
