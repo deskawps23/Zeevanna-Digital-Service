@@ -178,6 +178,16 @@ function runFullAssistantInspection({ serviceKey, campaignGoal, channel, paket: 
   return { ada, belum, diag };
 }
 
+const ZEEVANNA_PROMO_CONTEXT = {
+  brandName: "Zeevanna Digital & Service",
+  pilotZone1Label: "Pilot Zona 1 Pandeglang",
+  vannaJekCoverage: "Tarif jarak & settlement harian",
+  palette: {
+    primary: "#6d1d3a",
+    accentSoft: "#faf7f2",
+  },
+};
+
 export default function AdminAiStudio() {
   const [serviceKey, setServiceKey] = useState("zeeTrika");
   const [campaignGoal, setCampaignGoal] = useState("Peluncuran Layanan");
