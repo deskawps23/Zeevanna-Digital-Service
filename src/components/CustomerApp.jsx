@@ -403,7 +403,7 @@ export function Profile({ user, profile }) {
       <div>
         <strong>{profile?.displayName || user?.displayName || "Profil"}</strong>
         <span>{profile?.email || user?.email || "Email belum tersedia"}</span>
-        <span>{profile?.phone || "Kontak belum tersedia"}</span>
+        <span>{profile?.phone || user?.phoneNumber || "085695272863"}</span>
       </div>
       </div>
     

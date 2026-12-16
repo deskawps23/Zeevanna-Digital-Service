@@ -1,3 +1,10 @@
+export const ZEEVANNA_QRIS_CONFIG = {
+  merchantName: "Zeevanna Digital & Service, Laundry",
+  nmid: "ID1026556910978",
+  provider: "DANA Bisnis",
+  whatsapp: "085695272863"
+};
+
 function resolveActiveSession(ctx) {
   const obj = ctx && typeof ctx === "object" ? ctx : {};
   const u = obj.user && typeof obj.user === "object" ? obj.user : {};
@@ -53,7 +60,7 @@ export function runZeevannaAutoAudit({
 
   const name = user?.displayName || user?.name || profile?.name || "";
   const email = user?.email || profile?.email || "";
-  const phone = user?.phoneNumber || profile?.phone || profile?.whatsapp || "";
+  const phone = user?.phoneNumber || profile?.phone || profile?.whatsapp || "085695272863";
   const coords = profile?.coordinates || profile?.titikKoordinat || profile?.location || "";
   const verified = Boolean(profile?.verified || profile?.isVerified || profile?.status === "active");
 
