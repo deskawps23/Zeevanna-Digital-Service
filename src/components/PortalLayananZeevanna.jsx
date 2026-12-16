@@ -119,15 +119,16 @@ export default function PortalLayananZeevanna({
               <span className="zv-marquee-item">✦ Zeevanna Digital &amp; Service</span>
             </div>
           </div>
-      <div style={{ marginTop: "10px", marginBottom: "14px" }}>
-        <AiAutoAuditPanel role="customer" user={user} profile={profileState || profile || {}} activeTab={activeTab || "akun"} />
-      </div>
 
-          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>
+<p style={{ margin: '4px 0 0', fontSize: '13px', color: '#5c5560' }}>
             Fokus peluncuran publik Zee Trika &amp; Vanna Jek, lengkap dengan
             format isian pelanggan terintegrasi.
           </p>
         </div>
+      <div style={{ margin: "10px 0 12px 0" }}>
+        <AiAutoAuditPanel role="customer" user={user} profile={profileState || profile || {}} activeTab={activeTab || "beranda"} />
+      </div>
+
 
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', width: '100%', justifyContent: 'center' }}>
           {[

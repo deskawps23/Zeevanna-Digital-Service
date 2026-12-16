@@ -18,7 +18,7 @@ const ACTIVE_PILOT_SERVICE = {
 const PREVIEW_SERVICES = [
   { id: "jek", name: "Vanna Jek", note: "Tarif per jarak • Settlement harian" },
   { id: "laundry", name: "Laundry", note: "Preview layanan • Cuci & lipat" },
-  { id: "cleaning", name: "Cleaning service", note: "Preview layanan • Kebersihan ruang" },
+  { id: "cleaning", name: "Zee Clean", note: "Preview layanan • Kebersihan ruang" },
   { id: "other", name: "Lainnya", note: "Layanan pendukung lokal" },
 ];
 
@@ -140,7 +140,7 @@ export default function CustomerDashboard({ user, onLogout }) {
 
         {tab === "beranda" && (
           <>
-            <section className="zv-auth-card" aria-label="Pemesanan Setrika Zona 1">
+            <section className="zv-auth-card" aria-label="Pemesanan Zee Trika Zona 1">
               <div className="zv-profile-head-card">
                 <div className="zv-profile-greeting">
                   <strong>{ACTIVE_PILOT_SERVICE.name}</strong>
@@ -209,7 +209,7 @@ export default function CustomerDashboard({ user, onLogout }) {
                 )}
 
                 <button type="submit" className="zv-submit-btn" disabled={submitting}>
-                  {submitting ? "Menyimpan Pesanan…" : "Ajukan Pesanan Setrika"}
+                  {submitting ? "Menyimpan Pesanan…" : "Ajukan Pesanan Zee Trika"}
                 </button>
               </form>
             </section>
@@ -276,7 +276,7 @@ export default function CustomerDashboard({ user, onLogout }) {
             <div className="zv-hero-banner-card">
               <p className="zv-hero-sub">
                 Saat ini layanan publik yang dibuka untuk pemesanan pelanggan adalah{" "}
-                <strong>Setrika</strong> di <strong>Pilot Zona 1 Kabupaten Pandeglang</strong>.
+                <strong>Zee Trika</strong> di <strong>Pilot Zona 1 Kabupaten Pandeglang</strong>.
               </p>
               <p className="zv-hero-sub">
                 Untuk layanan <strong>Vanna Jek</strong>, sistem dirancang dengan tarif berbasis jarak dan penyelesaian harian (*settlement* harian).

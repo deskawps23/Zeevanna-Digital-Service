@@ -287,7 +287,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
                     >
                       <div style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
                         <div>
-                          <strong>{item.orderCode || item.id}</strong> — {item.service || "Setrika"}
+                          <strong>{item.orderCode || item.id}</strong> — {item.service || "Zee Trika"}
                           <div style={{ fontSize: "11px", color: "#554950" }}>
                             {item.customerName || "Pelanggan"} • {item.district || "Zona 1"} •{" "}
                             {item.schedule || "-"}
@@ -785,7 +785,7 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
                       >
                         <div style={{ display: "flex", justifyContent: "space-between", gap: "8px" }}>
                           <div>
-                            <strong>{item.orderCode || item.id}</strong> — {item.service || "Setrika"}
+                            <strong>{item.orderCode || item.id}</strong> — {item.service || "Zee Trika"}
                             <div style={{ fontSize: "11px", color: "#554950" }}>
                               {item.customerName || "Pelanggan"} • {item.district || "Zona 1"} •{" "}
                               {item.schedule || "-"}
