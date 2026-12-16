@@ -1,3 +1,44 @@
+function resolveActiveSession(ctx) {
+  const obj = ctx && typeof ctx === "object" ? ctx : {};
+  const u = obj.user && typeof obj.user === "object" ? obj.user : {};
+  const p = obj.profile && typeof obj.profile === "object" ? obj.profile : {};
+  let storageHasSession = false;
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const k = window.localStorage.key(i) || "";
+        if (/authUser|firebase:authUser|zeevanna.*(user|session|auth)/i.test(k)) {
+          const raw = window.localStorage.getItem(k);
+          if (raw && raw !== "null" && raw !== "{}" && raw !== "undefined") {
+            storageHasSession = true;
+            break;
+          }
+        }
+      }
+    }
+  } catch (_) {}
+  const active = Boolean(
+    obj.isAuthenticated ||
+    obj.loggedIn ||
+    u.uid ||
+    u.email ||
+    u.displayName ||
+    p.uid ||
+    p.email ||
+    p.fullName ||
+    p.name ||
+    obj.email ||
+    obj.name ||
+    storageHasSession
+  );
+  return {
+    active,
+    email: u.email || p.email || obj.email || "",
+    name: u.displayName || p.fullName || p.name || obj.name || "",
+    phone: p.phone || p.whatsapp || u.phoneNumber || obj.phone || ""
+  };
+}
+
 export function runZeevannaAutoAudit({
   role = "customer",
   user = null,
@@ -19,7 +60,8 @@ export function runZeevannaAutoAudit({
   const steps = [];
   const issues = [];
 
-  if (!user && !email && !name) {
+  const __sess = resolveActiveSession(arguments[0] || { user, email, name, phone });
+  if (!__sess.active && !user && !email && !name) {
     steps.push("1. Masuk atau pilih akun/peran terlebih dahulu agar data tersinkron.");
     issues.push({
       id: "no-session",
