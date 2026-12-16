@@ -35,6 +35,59 @@ function buildSocialBoost(serviceKey, campaignGoal, channel) {
 }
 
 
+function syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }) {
+  const pkg = paket && typeof paket === "object" ? paket : {};
+  const ch = channel || "TikTok";
+  const svc = serviceKey || "Zee Trika";
+  const goal = campaignGoal || "Promo Lokal & Edukasi Layanan";
+  const area = "Pilot Zona 1 Kabupaten Pandeglang";
+
+  const channelAlgoMap = {
+    TikTok: "Hook 3 detik pertama, teks layar besar, audio tren lokal & CTA cepat ke pemesanan.",
+    Instagram: "Carousel/Reels visual bersih #6d1730 & blush, caption ringkas, simpan & bagikan.",
+    Facebook: "Narasi warga lokal yang jelas, detail layanan & jam operasional, ajakan komentar/DM.",
+    X: "Pernyataan singkat tajam, poin manfaat langsung, tagar lokal Pandeglang tanpa bertele-tele."
+  };
+
+  const videoHook =
+    pkg.videoHook ||
+    pkg.hook3s ||
+    pkg.script3s ||
+    `[0-3s ${ch}] Warga ${area}, ${svc} kini makin praktis untuk ${goal.toLowerCase()}.`;
+
+  const algoGuide =
+    pkg.algoGuide ||
+    pkg.algorithmGuide ||
+    pkg.seoLocal ||
+    channelAlgoMap[ch] ||
+    `Optimalkan konten ${ch} untuk ${svc} di ${area} dengan fokus ${goal}.`;
+
+  const visualPrompt =
+    pkg.visualPrompt ||
+    pkg.imagePrompt ||
+    pkg.visualDraft ||
+    `Editorial promo ${svc} di ${area}, palet burgundy (#6d1730), blush pink, dan putih tulang, pencahayaan terang, komposisi bersih siap unggah ke ${ch}.`;
+
+  const variants =
+    Array.isArray(pkg.variants) && pkg.variants.length > 0
+      ? pkg.variants
+      : [
+          { label: `Varian A (${ch} Hook Cepat)`, hook: videoHook, visual: visualPrompt },
+          { label: `Varian B (Fokus ${area})`, hook: `${svc} siap bantu kebutuhan harian di ${area}.`, visual: `${visualPrompt} — fokus detail layanan & kejelasan tarif.` }
+        ];
+
+  return {
+    ...pkg,
+    videoHook,
+    hook3s: videoHook,
+    algoGuide,
+    visualPrompt,
+    variants,
+    syncedChannel: ch,
+    syncedAt: "realtime"
+  };
+}
+
 function buildAssistantSelfAudit({ serviceKey, campaignGoal, channel, paket }) {
   const pkg = paket && typeof paket === "object" ? paket : {};
   const hasNativeHook = Boolean(pkg.videoHook || pkg.hook3s || pkg.script3s);
@@ -73,7 +126,7 @@ function buildAssistantSelfAudit({ serviceKey, campaignGoal, channel, paket }) {
 }
 
 
-function runFullAssistantInspection({ serviceKey, campaignGoal, channel, paket }) {
+function runFullAssistantInspection({ serviceKey, campaignGoal, channel, paket: syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }) }) {
   const pkg = paket && typeof paket === "object" ? paket : {};
   const hasDoc = typeof document !== "undefined";
   const hasWin = typeof window !== "undefined";
@@ -144,6 +197,15 @@ export default function AdminAiStudio() {
 
   return (
     <section
+      <div style={{ marginTop: "10px", padding: "10px 12px", borderRadius: "10px", background: "#faf7f2", border: "1px solid #6d1730", color: "#2c141b", fontSize: "11px" }}>
+        <div style={{ fontWeight: 700, color: "#6d1730", marginBottom: "4px" }}>
+          Status Sinkronisasi Draf Sosial & Variasi Visual (Tersinkron Otomatis)
+        </div>
+        <div>Kanal & Layanan: <strong>{channel || "TikTok"}</strong> • <strong>{serviceKey || "Zee Trika"}</strong> (Pilot Zona 1 Pandeglang)</div>
+        <div style={{ marginTop: "3px" }}>Hook 3s: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).videoHook}</div>
+        <div style={{ marginTop: "3px" }}>Algoritma: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).algoGuide}</div>
+        <div style={{ marginTop: "3px" }}>Variasi Visual: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).variants.map((v) => v.label).join(" | ")}</div>
+      </div>
       style={{
         background: ZEEVANNA_PROMO_CONTEXT.palette.surface,
         border: `1px solid ${ZEEVANNA_PROMO_CONTEXT.palette.primary}`,
