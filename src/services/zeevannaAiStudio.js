@@ -53,6 +53,10 @@ function ensureAndResolveCoords(ctx) {
       " " +
       (typeof document !== "undefined" && document.body ? document.body.innerText : "")
     );
+    if (__isSuperAdminSession && Array.isArray(steps)) {
+      steps = steps.filter((st) => !/koordinat|pesanan/i.test(String(st || "")));
+      if (steps.length === 0) steps.push("Sistem audit Super Admin aktif dan siap dipantau.");
+    }
     if (__isSuperAdminSession && Array.isArray(issues)) {
       issues = issues.filter((it) => {
         if (!it || typeof it !== "object") return true;
