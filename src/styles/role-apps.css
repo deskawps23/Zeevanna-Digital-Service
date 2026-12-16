@@ -1298,3 +1298,21 @@ button.zv-footer-action {
 footer.zv-site-footer ~ div[style*="justify-content: space-around"] {
   display: none !important;
 }
+
+.zv-admin-root .zv-audit-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #6d1730 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  min-height: 32px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  cursor: pointer !important;
+}
