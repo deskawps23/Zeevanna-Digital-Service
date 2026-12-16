@@ -1,3 +1,4 @@
+import RuangSantaiLive from "./RuangSantaiLive";
 import { useState } from "react";
 import CustomerOrderPreview from "../CustomerOrderPreview.jsx";
 import AppFooter from "./AppFooter.jsx";
@@ -263,6 +264,7 @@ export default function CustomerApp({ user, profile, onLogout }) {
         )}
       </main>
       <RoleNav mobile items={NAV} active={active} onSelect={setActive} />
+      <div style={{ margin: "16px 0" }}><RuangSantaiLive compact /></div>
       <AppFooter />
     </div>
   );
