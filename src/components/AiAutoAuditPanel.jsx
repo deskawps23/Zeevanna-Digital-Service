@@ -175,6 +175,7 @@ export default function AiAutoAuditPanel({
         <div style={{ marginBottom: "6px" }}>
           <strong style={{ color: "#1b5e20" }}>Sudah Ada:</strong>
           <ul style={{ margin: "3px 0 0 16px", padding: 0, textAlign: "left" }}>
+            <li>QRIS aktif: Zeevanna Digital &amp; Service, Laundry (NMID: ID1026556910978 &bull; DANA Bisnis) &bull; WA 085695272863</li>
             <li>Panel audit & panduan otomatis aktif di dashboard (Pilot Zona 1 Pandeglang)</li>
             <li>Pemisahan akses publik/mitra/pelanggan serta pembatasan info bagi hasil aktif</li>
             <li>Pemindaian status sesi, profil, koordinat, dan verifikasi mitra berjalan</li>
@@ -186,7 +187,6 @@ export default function AiAutoAuditPanel({
           <ul style={{ margin: "3px 0 0 16px", padding: 0, textAlign: "left" }}>
             <li>Persistensi draf sosial & variasi visual lintas sesi/perangkat ke database/cloud</li>
             <li>Jika tampilan live belum berubah: pastikan deploy selesai & bersihkan cache/service worker browser</li>
-            <li>QRIS aktif: Zeevanna Digital &amp; Service, Laundry (NMID: ID1026556910978 &bull; DANA Bisnis) &bull; WA 085695272863</li>
           </ul>
         </div>
       </div>

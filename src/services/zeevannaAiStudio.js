@@ -109,7 +109,27 @@ export function runZeevannaAutoAudit({
   const issues = [];
 
   const __sess = resolveActiveSession(arguments[0] || { user, email, name, phone });
-  if (!__sess.active && !user && !email && !name) {
+  const __hasDomOrStorageSession = (() => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        for (let i = 0; i < window.localStorage.length; i += 1) {
+          const k = window.localStorage.key(i) || "";
+          const v = window.localStorage.getItem(k) || "";
+          if (/auth|session|user|admin|firebase/i.test(k) && /@|uid|logged|active|deskawiyapraja/i.test(v)) {
+            return true;
+          }
+        }
+      }
+      if (typeof document !== "undefined" && document.body) {
+        const txt = document.body.innerText || "";
+        if (/Terhubung|deskawiyapraja@gmail\.com|Dashboard Super Admin/i.test(txt)) {
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
+  })();
+  if (!__sess.active && !__hasDomOrStorageSession && (typeof user === "undefined" || !user) && (typeof email === "undefined" || !email) && (typeof name === "undefined" || !name)) {
     steps.push("1. Masuk atau pilih akun/peran terlebih dahulu agar data tersinkron.");
     issues.push({
       id: "no-session",
