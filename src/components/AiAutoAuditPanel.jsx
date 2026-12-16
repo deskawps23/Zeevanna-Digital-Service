@@ -165,7 +165,7 @@ export default function AiAutoAuditPanel({
       ) : (
         <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
           {report.issues.map((item) => {
-        if (item && /panduan cepat|belum ada pesanan aktif|no-orders/i.test([item.id, item.area, item.title, item.badge, item.message, item.description].filter(Boolean).join(" "))) return null;
+        if (item && (String(item.id || "").toLowerCase() === "no-orders" || String(item.area || "").toLowerCase() === "panduan cepat" || /panduan cepat|belum ada pesanan aktif/i.test(String(item.message || "") + " " + String(item.area || "")))) return null;
 const st = badgeStyle(item.severity);
             return (
               <div
