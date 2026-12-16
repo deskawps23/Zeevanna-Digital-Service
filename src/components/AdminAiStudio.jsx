@@ -72,6 +72,58 @@ function buildAssistantSelfAudit({ serviceKey, campaignGoal, channel, paket }) {
   };
 }
 
+
+function runFullAssistantInspection({ serviceKey, campaignGoal, channel, paket }) {
+  const pkg = paket && typeof paket === "object" ? paket : {};
+  const hasDoc = typeof document !== "undefined";
+  const hasWin = typeof window !== "undefined";
+
+  const scriptsCount = hasDoc ? document.querySelectorAll("script[src]").length : 0;
+  const lastMod = hasDoc && document.lastModified ? document.lastModified : "tidak terbaca";
+  const hasSw = Boolean(hasWin && "serviceWorker" in navigator);
+  const protocolInfo = hasWin && window.location ? `${window.location.protocol}//${window.location.host}` : "non-browser";
+
+  const ada = [
+    `Komponen AdminAiStudio aktif (layanan: ${serviceKey || "-"}, tujuan: ${campaignGoal || "-"}, kanal: ${channel || "-"})`,
+    `Konteks area Pilot Zona 1 Kabupaten Pandeglang aktif`,
+    `Pemeriksaan DOM & lingkungan browser berjalan (${protocolInfo}, ${scriptsCount} tag script, lastModified: ${lastMod})`,
+  ];
+
+  if (Object.keys(pkg).length > 0) {
+    ada.push(`Objek paket terdeteksi dengan ${Object.keys(pkg).length} properti`);
+  }
+
+  const belum = [];
+  if (!pkg.videoHook && !pkg.hook3s && !pkg.script3s) {
+    belum.push("Field hook video bawaan pada objek paket belum ada (masih pakai fallback buildSocialBoost)");
+  }
+  if (!pkg.algoGuide && !pkg.algorithmGuide && !pkg.seoLocal) {
+    belum.push("Field panduan algoritma bawaan pada objek paket belum ada (masih pakai fallback buildSocialBoost)");
+  }
+  if (!pkg.visualPrompt && !pkg.imagePrompt && !pkg.visualDraft) {
+    belum.push("Field draf/prompt visual khusus per-layanan pada objek paket belum ada");
+  }
+  if (!Array.isArray(pkg.variants) || pkg.variants.length === 0) {
+    belum.push("Daftar multi-variasi draf bawaan pada objek paket belum ada");
+  }
+  if (hasSw) {
+    belum.push("Service Worker tersedia di browser: jika tampilan webapp belum berubah, cache SW/browser kemungkinan masih menyimpan versi lama");
+  }
+
+  const rawStr = JSON.stringify(pkg);
+  if (/bagi\s*hasil|revenue\s*share|komisi\s*\d+\s*%/i.test(rawStr)) {
+    belum.push("PERINGATAN: Terdeteksi kata/persentase bagi hasil di paket—wajib disembunyikan dari tampilan publik");
+  }
+
+  const diag = [
+    "1. Cek apakah GitHub Actions / Firebase Hosting sudah selesai men-deploy commit terbaru ke URL tujuan.",
+    "2. Di browser/HP, tutup tab atau lakukan clear site data / hard reload agar bundle JS baru menggantikan cache lama.",
+    "3. Pastikan rute/tab yang dibuka memang me-render komponen AdminAiStudio yang sama.",
+  ];
+
+  return { ada, belum, diag };
+}
+
 export default function AdminAiStudio() {
   const [serviceKey, setServiceKey] = useState("zeeTrika");
   const [campaignGoal, setCampaignGoal] = useState("Peluncuran Layanan");
