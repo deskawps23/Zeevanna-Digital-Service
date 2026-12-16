@@ -16,8 +16,10 @@ function __isSuperAdminGuideBlocked(item) {
   try { if (typeof currentRole !== "undefined") detected += " " + String(currentRole || ""); } catch (_) {}
   try { if (typeof sessionRole !== "undefined") detected += " " + String(sessionRole || ""); } catch (_) {}
   try { if (typeof userRole !== "undefined") detected += " " + String(userRole || ""); } catch (_) {}
+  try { if (typeof props !== "undefined" && props && props.role) detected += " " + String(props.role); } catch (_) {}
   return /super_admin|superadmin/i.test(detected);
 }
+
 
 function __shouldHideSuperAdminGuideItem(item, roleVal) {
   const r = String(roleVal || "").toLowerCase();
