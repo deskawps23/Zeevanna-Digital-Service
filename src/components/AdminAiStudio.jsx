@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
   buildCampaignPackage,
   ZEEVANNA_PROMO_CONTEXT,
 } from "../services/zeevannaAiStudio";
@@ -184,6 +185,79 @@ export default function AdminAiStudio() {
   const [copiedKey, setCopiedKey] = useState("");
 
   const paket = buildCampaignPackage({ serviceKey, campaignGoal, channel });
+  const [cloudDrafts, setCloudDrafts] = useState({});
+  const [cloudSyncStatus, setCloudSyncStatus] = useState("lokal");
+  const draftDocKey = `${serviceKey}__${campaignGoal}__${channel}`;
+  const storageKey = "zeevanna_ai_studio_drafts_v1";
+
+  useEffect(() => {
+    let active = true;
+    const loadDrafts = async () => {
+      let localMap = {};
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          const raw = window.localStorage.getItem(storageKey);
+          if (raw) localMap = JSON.parse(raw) || {};
+        }
+      } catch (_) {}
+      if (active && localMap && typeof localMap === "object") {
+        setCloudDrafts(localMap);
+      }
+      try {
+        const db = getFirestore();
+        const ref = doc(db, "zeevanna_ai_studio_drafts", "shared_studio");
+        const snap = await getDoc(ref);
+        if (active && snap.exists()) {
+          const data = snap.data() || {};
+          const remoteDrafts = data.drafts && typeof data.drafts === "object" ? data.drafts : {};
+          const merged = { ...localMap, ...remoteDrafts };
+          setCloudDrafts(merged);
+          setCloudSyncStatus("tersinkron cloud");
+          try {
+            if (typeof window !== "undefined" && window.localStorage) {
+              window.localStorage.setItem(storageKey, JSON.stringify(merged));
+            }
+          } catch (_) {}
+        } else if (active) {
+          setCloudSyncStatus("siap cloud");
+        }
+      } catch (_) {
+        if (active) setCloudSyncStatus("fallback lokal");
+      }
+    };
+    loadDrafts();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSaveCloudDraft = async () => {
+    const activeSaved = cloudDrafts[draftDocKey] || {};
+    const payloadEntry = {
+      serviceKey,
+      campaignGoal,
+      channel,
+      hook3s: activeSaved.hook3s || paket?.hook3s || paket?.hook || "",
+      caption: activeSaved.caption || paket?.caption || paket?.copy || "",
+      visualNote: activeSaved.visualNote || paket?.visual || paket?.visualPrompt || "",
+      updatedAt: new Date().toISOString(),
+    };
+    const nextDrafts = { ...cloudDrafts, [draftDocKey]: payloadEntry };
+    setCloudDrafts(nextDrafts);
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        window.localStorage.setItem(storageKey, JSON.stringify(nextDrafts));
+      }
+    } catch (_) {}
+    try {
+      const db = getFirestore();
+      const ref = doc(db, "zeevanna_ai_studio_drafts", "shared_studio");
+      await setDoc(ref, { drafts: nextDrafts, updatedAt: new Date().toISOString() }, { merge: true });
+      setCloudSyncStatus("tersimpan cloud");
+    } catch (_) {
+      setCloudSyncStatus("tersimpan lokal");
+    }
+  };
 
   const handleCopy = async (text, key) => {
     try {
