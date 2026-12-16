@@ -11,18 +11,27 @@ function __isSuperAdminGuideBlocked(item) {
   if (!/panduan cepat|belum ada pesanan aktif|no-orders/i.test(text)) return false;
   let detected = "";
   try { if (typeof isSuperAdmin !== "undefined" && isSuperAdmin) return true; } catch (_) {}
-  try { if (typeof role !== "undefined") detected += " " + String(role || ""); } catch (_) {}
-  try { if (typeof normRole !== "undefined") detected += " " + String(normRole || ""); } catch (_) {}
-  try { if (typeof currentRole !== "undefined") detected += " " + String(currentRole || ""); } catch (_) {}
-  try { if (typeof sessionRole !== "undefined") detected += " " + String(sessionRole || ""); } catch (_) {}
-  try { if (typeof userRole !== "undefined") detected += " " + String(userRole || ""); } catch (_) {}
-  try { if (typeof props !== "undefined" && props && props.role) detected += " " + String(props.role); } catch (_) {}
-  if (/super_admin|superadmin/i.test(detected)) return true;
-  if (typeof window !== "undefined" && window.location && /super|admin|dashboard/i.test(String(window.location.hash || window.location.pathname || ""))) {
-    return true;
+  for (const name of ["role", "normRole", "currentRole", "sessionRole", "userRole", "activeRole", "panelRole"]) {
+    try {
+      const val = eval(name);
+      if (val) detected += " " + (typeof val === "object" ? JSON.stringify(val) : String(val));
+    } catch (_) {}
   }
-  return false;
+  for (const objName of ["props", "session", "user", "auth", "state"]) {
+    try {
+      const obj = eval(objName);
+      if (obj && typeof obj === "object") detected += " " + JSON.stringify(obj);
+    } catch (_) {}
+  }
+  try {
+    if (typeof window !== "undefined") {
+      if (window.__ZV_ROLE__) detected += " " + String(window.__ZV_ROLE__);
+      if (window.location) detected += " " + String(window.location.href || "");
+    }
+  } catch (_) {}
+  return /super_admin|superadmin/i.test(detected);
 }
+
 
 
 
