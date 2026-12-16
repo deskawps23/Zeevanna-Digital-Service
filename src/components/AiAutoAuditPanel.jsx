@@ -2,6 +2,23 @@ import React, { useMemo, useState } from "react";
 import { runZeevannaAutoAudit } from "../services/zeevannaAiStudio.js";
 
 
+
+function __isSuperAdminGuideBlocked(item) {
+  if (!item) return false;
+  const text = [item.id, item.area, item.title, item.badge, item.message, item.description, item.actionLabel, item.ctaLabel]
+    .filter(Boolean)
+    .join(" ");
+  if (!/panduan cepat|belum ada pesanan aktif|no-orders/i.test(text)) return false;
+  let detected = "";
+  try { if (typeof isSuperAdmin !== "undefined" && isSuperAdmin) return true; } catch (_) {}
+  try { if (typeof role !== "undefined") detected += " " + String(role || ""); } catch (_) {}
+  try { if (typeof normRole !== "undefined") detected += " " + String(normRole || ""); } catch (_) {}
+  try { if (typeof currentRole !== "undefined") detected += " " + String(currentRole || ""); } catch (_) {}
+  try { if (typeof sessionRole !== "undefined") detected += " " + String(sessionRole || ""); } catch (_) {}
+  try { if (typeof userRole !== "undefined") detected += " " + String(userRole || ""); } catch (_) {}
+  return /super_admin|superadmin/i.test(detected);
+}
+
 function __shouldHideSuperAdminGuideItem(item, roleVal) {
   const r = String(roleVal || "").toLowerCase();
   if (r !== "super_admin" || !item) return false;
@@ -123,8 +140,8 @@ export default function AiAutoAuditPanel({
       ) : (
         <div style={{ marginTop: "12px", display: "flex", flexDirection: "column", gap: "10px" }}>
           {report.issues.map((item) => {
-        if (__shouldHideSuperAdminGuideItem(item, role)) return null;
-            const st = badgeStyle(item.severity);
+        if (__isSuperAdminGuideBlocked(item)) return null;
+const st = badgeStyle(item.severity);
             return (
               <div
                 key={item.id}
