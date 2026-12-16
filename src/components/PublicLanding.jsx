@@ -1,3 +1,4 @@
+import RuangSantaiLive from "./RuangSantaiLive";
 import { useEffect, useState } from "react";
 import {
   signInWithEmailAndPassword,
@@ -521,7 +522,8 @@ export default function PublicLanding({ onAuthenticated }) {
                 </section>
         )}
 
-        <AppFooter />
+        <div style={{ margin: "18px 0" }}><RuangSantaiLive compact /></div>
+      <AppFooter />
       </main>
 
       <nav className="zv-bottom-nav" aria-label="Navigasi bawah">
