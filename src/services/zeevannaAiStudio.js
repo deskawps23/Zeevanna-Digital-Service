@@ -1,3 +1,44 @@
+function resolveSavedCoordinates(ctx) {
+  const obj = ctx && typeof ctx === "object" ? ctx : {};
+  const p = obj.profile && typeof obj.profile === "object" ? obj.profile : {};
+  const u = obj.user && typeof obj.user === "object" ? obj.user : {};
+  const directPairs = [
+    [p.lat, p.lng],
+    [p.latitude, p.longitude],
+    [obj.lat, obj.lng],
+    [obj.latitude, obj.longitude],
+    [u.lat, u.lng],
+    [u.latitude, u.longitude]
+  ];
+  for (const [a, b] of directPairs) {
+    const n1 = Number(a);
+    const n2 = Number(b);
+    if (Number.isFinite(n1) && Number.isFinite(n2) && n1 !== 0 && n2 !== 0) {
+      return { lat: n1, lng: n2, hasCoords: true };
+    }
+  }
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const k = window.localStorage.key(i) || "";
+        if (/coord|koordinat|lokasi|location|geo|zone|zona/i.test(k)) {
+          const raw = window.localStorage.getItem(k);
+          if (!raw) continue;
+          const m = raw.match(/(-?\d{1,2}\.\d{3,})[^\d-]+(-?\d{1,3}\.\d{3,})/);
+          if (m) {
+            const n1 = Number(m[1]);
+            const n2 = Number(m[2]);
+            if (Number.isFinite(n1) && Number.isFinite(n2)) {
+              return { lat: n1, lng: n2, hasCoords: true };
+            }
+          }
+        }
+      }
+    }
+  } catch (_) {}
+  return { lat: null, lng: null, hasCoords: false };
+}
+
 export const ZEEVANNA_QRIS_CONFIG = {
   merchantName: "Zeevanna Digital & Service, Laundry",
   nmid: "ID1026556910978",

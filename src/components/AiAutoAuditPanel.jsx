@@ -186,6 +186,7 @@ export default function AiAutoAuditPanel({
           <ul style={{ margin: "3px 0 0 16px", padding: 0, textAlign: "left" }}>
             <li>Persistensi draf sosial & variasi visual lintas sesi/perangkat ke database/cloud</li>
             <li>Jika tampilan live belum berubah: pastikan deploy selesai & bersihkan cache/service worker browser</li>
+            <li>QRIS aktif: Zeevanna Digital &amp; Service, Laundry (NMID: ID1026556910978 &bull; DANA Bisnis) &bull; WA 085695272863</li>
           </ul>
         </div>
       </div>
