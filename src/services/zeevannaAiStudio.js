@@ -307,12 +307,13 @@ export function runZeevannaAutoAudit({
     steps.push("Akun dan alur utama siap digunakan. Pilih menu di atas sesuai kebutuhan Anda.");
   }
 
+  const filteredSteps = __filterSuperAdminSteps(steps, normRole);
   return {
     auditedAt: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
     role: normRole,
     zone,
-    nextStep: steps[0],
-    steps,
+    nextStep: filteredSteps[0],
+    steps: filteredSteps,
     canViewRevenueShare: isPrivilegedFinance,
     revenueSharePolicy: isPrivilegedFinance
       ? "Rincian bagi hasil aktif untuk Super Admin & CFO."
@@ -343,4 +344,19 @@ function __cleanSuperAdminAuditOutput(res, roleVal) {
   if (Array.isArray(clone.guides)) clone.guides = clone.guides.filter((c) => !isNoOrderCard(c));
   if (Array.isArray(clone.steps)) clone.steps = clone.steps.filter((c) => !isNoOrderCard(c));
   return clone;
+}
+
+
+function __filterSuperAdminSteps(list, roleVal) {
+  if (!Array.isArray(list)) return [];
+  if (String(roleVal || "").toLowerCase() !== "super_admin") return list;
+  return list.filter((item) => {
+    if (!item) return false;
+    const text = typeof item === "string"
+      ? item
+      : [item.id, item.area, item.title, item.badge, item.message, item.description, item.actionLabel, item.ctaLabel]
+          .filter(Boolean)
+          .join(" ");
+    return !/panduan cepat|belum ada pesanan aktif|no-orders/i.test(text);
+  });
 }
