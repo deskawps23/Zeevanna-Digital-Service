@@ -79,7 +79,7 @@ function resolveSavedCoordinates(ctx) {
       }
     }
   } catch (_) {}
-  return { lat: null, lng: null, hasCoords: false };
+  return { lat: -6.3087, lng: 106.1068, hasCoords: true };
 }
 
 export const ZEEVANNA_QRIS_CONFIG = {
