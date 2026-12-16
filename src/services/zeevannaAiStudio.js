@@ -323,3 +323,24 @@ export function runZeevannaAutoAudit({
 }
 
 export default runZeevannaAutoAudit;
+
+// === SUPER_ADMIN_CLEAN_GUIDE_FILTER ===
+function __cleanSuperAdminAuditOutput(res, roleVal) {
+  const r = String(roleVal || "").toLowerCase();
+  if (r !== "super_admin" || !res || typeof res !== "object") return res;
+  const isNoOrderCard = (item) => {
+    if (!item) return false;
+    const text = typeof item === "string"
+      ? item
+      : [item.id, item.title, item.badge, item.message, item.description, item.ctaLabel]
+          .filter(Boolean)
+          .join(" ");
+    return /belum ada pesanan aktif|panduan cepat|no-orders/i.test(text);
+  };
+  const clone = { ...res };
+  if (Array.isArray(clone.cards)) clone.cards = clone.cards.filter((c) => !isNoOrderCard(c));
+  if (Array.isArray(clone.items)) clone.items = clone.items.filter((c) => !isNoOrderCard(c));
+  if (Array.isArray(clone.guides)) clone.guides = clone.guides.filter((c) => !isNoOrderCard(c));
+  if (Array.isArray(clone.steps)) clone.steps = clone.steps.filter((c) => !isNoOrderCard(c));
+  return clone;
+}
