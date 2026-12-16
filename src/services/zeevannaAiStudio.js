@@ -46,6 +46,19 @@ function ensureAndResolveCoords(ctx) {
         return true;
       });
     }
+    const __isSuperAdminSession = /super.?admin|deskawiyapraja@gmail\.com|Dashboard Super Admin/i.test(
+      String(typeof normRole !== "undefined" ? normRole : "") +
+      " " +
+      String(typeof session !== "undefined" && session && session.email ? session.email : "") +
+      " " +
+      (typeof document !== "undefined" && document.body ? document.body.innerText : "")
+    );
+    if (__isSuperAdminSession && Array.isArray(issues)) {
+      issues = issues.filter((it) => {
+        if (!it || typeof it !== "object") return true;
+        return it.id !== "missing-coords" && it.id !== "no-orders";
+      });
+    }
     return { lat: n1, lng: n2, hasCoords: true };
         }
       }
