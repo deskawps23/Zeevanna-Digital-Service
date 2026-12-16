@@ -238,7 +238,7 @@ export function runZeevannaAutoAudit({
         targetTab: "akun",
       });
     }
-    if (!coords && (normRole === "mitra" || normRole === "provider" || normRole === "customer")) {
+    if (normRole !== "super_admin" && (!coords || coords.hasCoords === false) && (normRole === "mitra" || normRole === "provider" || normRole === "customer")) {
       steps.push("Pasang titik koordinat lokasi agar jarak layanan & penjemputan akurat.");
       issues.push({
         id: "missing-coords",
@@ -276,7 +276,7 @@ export function runZeevannaAutoAudit({
 
   if (normRole === "customer" && orderCount === 0) {
     steps.push("Pilih layanan (Zee Trika, Laundry, Cleaning, atau Vanna Jek) lalu ikuti alur pemesanan.");
-    issues.push({
+    if (normRole !== "super_admin") issues.push({
       id: "no-orders",
       severity: "info",
       area: "Panduan Cepat",
