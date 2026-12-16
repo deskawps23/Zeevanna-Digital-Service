@@ -3,37 +3,46 @@ import { runZeevannaAutoAudit } from "../services/zeevannaAiStudio.js";
 
 
 
+
+
+
+
+
 function __isSuperAdminGuideBlocked(item) {
   if (!item) return false;
-  const text = [item.id, item.area, item.title, item.badge, item.message, item.description, item.actionLabel, item.ctaLabel]
+  const text = [
+    item.id,
+    item.area,
+    item.title,
+    item.badge,
+    item.message,
+    item.description,
+    item.actionLabel,
+    item.ctaLabel
+  ]
     .filter(Boolean)
     .join(" ");
   if (!/panduan cepat|belum ada pesanan aktif|no-orders/i.test(text)) return false;
-  let detected = "";
-  try { if (typeof isSuperAdmin !== "undefined" && isSuperAdmin) return true; } catch (_) {}
-  for (const name of ["role", "normRole", "currentRole", "sessionRole", "userRole", "activeRole", "panelRole"]) {
-    try {
-      const val = eval(name);
-      if (val) detected += " " + (typeof val === "object" ? JSON.stringify(val) : String(val));
-    } catch (_) {}
-  }
-  for (const objName of ["props", "session", "user", "auth", "state"]) {
-    try {
-      const obj = eval(objName);
-      if (obj && typeof obj === "object") detected += " " + JSON.stringify(obj);
-    } catch (_) {}
-  }
   try {
-    if (typeof window !== "undefined") {
-      if (window.__ZV_ROLE__) detected += " " + String(window.__ZV_ROLE__);
-      if (window.location) detected += " " + String(window.location.href || "");
-    }
+    if (typeof isSuperAdmin !== "undefined" && isSuperAdmin) return true;
   } catch (_) {}
-  return /super_admin|superadmin/i.test(detected);
+  try {
+    if (typeof role !== "undefined" && /super_admin|superadmin/i.test(String(role || ""))) return true;
+  } catch (_) {}
+  try {
+    if (typeof normRole !== "undefined" && /super_admin|superadmin/i.test(String(normRole || ""))) return true;
+  } catch (_) {}
+  try {
+    if (typeof currentRole !== "undefined" && /super_admin|superadmin/i.test(String(currentRole || ""))) return true;
+  } catch (_) {}
+  try {
+    if (typeof userRole !== "undefined" && /super_admin|superadmin/i.test(String(userRole || ""))) return true;
+  } catch (_) {}
+  try {
+    if (typeof props !== "undefined" && props && props.role && /super_admin|superadmin/i.test(String(props.role))) return true;
+  } catch (_) {}
+  return false;
 }
-
-
-
 
 function __shouldHideSuperAdminGuideItem(item, roleVal) {
   const r = String(roleVal || "").toLowerCase();
