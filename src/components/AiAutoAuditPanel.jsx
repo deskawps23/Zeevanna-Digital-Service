@@ -168,6 +168,26 @@ export default function AiAutoAuditPanel({
           })}
         </div>
       )}
-    </section>
+          <div style={{ marginTop: "10px", padding: "10px 12px", borderRadius: "10px", background: "#faf7f2", border: "1px dashed #6d1730", color: "#2c141b", fontSize: "11px" }}>
+        <div style={{ fontWeight: 700, color: "#6d1730", marginBottom: "6px" }}>
+          Laporan Kerja Asisten AI: Sudah Ada vs Belum Ada
+        </div>
+        <div style={{ marginBottom: "6px" }}>
+          <strong style={{ color: "#1b5e20" }}>Sudah Ada:</strong>
+          <ul style={{ margin: "3px 0 0 16px", padding: 0 }}>
+            <li>Panel audit & panduan otomatis aktif di dashboard (Pilot Zona 1 Pandeglang)</li>
+            <li>Pemisahan akses publik/mitra/pelanggan serta pembatasan info bagi hasil aktif</li>
+            <li>Pemindaian status sesi, profil, koordinat, dan verifikasi mitra berjalan</li>
+          </ul>
+        </div>
+        <div>
+          <strong style={{ color: "#6d1730" }}>Belum Ada / Perlu Dicek Jika Perubahan Belum Tampil:</strong>
+          <ul style={{ margin: "3px 0 0 16px", padding: 0 }}>
+            <li>Sinkronisasi real-time otomatis ke semua field draf sosial & variasi visual pada paket AI</li>
+            <li>Jika tampilan live belum berubah: pastikan deploy selesai & bersihkan cache/service worker browser</li>
+          </ul>
+        </div>
+      </div>
+</section>
   );
 }
