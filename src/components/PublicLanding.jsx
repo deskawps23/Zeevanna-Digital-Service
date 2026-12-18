@@ -522,7 +522,7 @@ export default function PublicLanding({ onAuthenticated }) {
                 </section>
         )}
 
-        <div style={{ margin: "18px 0" }}><RuangSantaiLive compact /></div>
+        <div style={{ margin: "18px 0" }}><iframe title="Ruang Santai & Live" src="/ruang-santai.html" style={{ width: "100%", height: "780px", border: "none", borderRadius: "24px", background: "#140309" }} /></div>
       <AppFooter />
       </main>
 

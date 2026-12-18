@@ -1,0 +1,1 @@
+patch_vanna_pay_exact.cjs that matches the exact zv-go-item structure around Vanna Pay in src/components/PublicLanding.jsx and toggles a clear panel with Saldo, QRIS, and COD right below it when clicked.

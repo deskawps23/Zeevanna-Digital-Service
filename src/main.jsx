@@ -14,16 +14,16 @@ function renderFatalBox(title, detail) {
   root.innerHTML = `
     <div style="min-height:100vh;padding:24px;background:#faf7f8;color:#2b121b;font-family:system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center;">
       <div style="max-width:520px;width:100%;background:#ffffff;border:1px solid #e6d6dd;border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(74,16,38,0.08);">
-        <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#7a1c3b;text-transform:uppercase;">Deteksi Otomatis Zeevanna</div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:.04em;color:#7a1c3b;text-transform:uppercase;">Deteksi Otomatis Zeevanna
         <h2 style="margin:8px 0 6px;font-size:18px;">${title}</h2>
         <p style="margin:0 0 14px;font-size:13px;line-height:1.5;color:#523b44;">Halaman dicegah agar tidak tampil kosong. Detail kendala terdeteksi:</p>
         <pre style="white-space:pre-wrap;word-break:break-word;background:#f7f1f4;color:#4a1026;padding:12px;border-radius:10px;font-size:12px;max-height:220px;overflow:auto;">${detail}</pre>
         <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
           <button id="zv-reload-btn" style="background:#7a1c3b;color:#ffffff;background:#7a1c3b;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Muat Ulang</button>
           <button id="zv-clear-btn" style="background:#efe4e9;color:#4a1026;border:0;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Reset Penyimpanan Lokal</button>
-        </div>
-      </div>
-    </div>
+        
+      
+    
   `;
   const reloadBtn = document.getElementById("zv-reload-btn");
   const clearBtn = document.getElementById("zv-clear-btn");

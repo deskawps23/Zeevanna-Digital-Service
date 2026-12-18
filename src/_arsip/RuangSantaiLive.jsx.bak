@@ -1,0 +1,248 @@
+import React, { useEffect, useState } from 'react';
+
+const FALLBACK_FEEDS = [
+  {
+    id: 'fallback-1',
+    tag: 'HOT LIVE',
+    title: 'Setrika Rapi & Wangi Zona 1',
+    description: 'Layanan setrika rumahan Pilot Zona 1 Pandeglang - cepat, rapi, & wangi.',
+    cta: 'Pesan Setrika',
+    wa_text: 'Halo Zeevanna, saya mau pesan layanan Setrika Zona 1',
+    video_url: '',
+    youtube_id: '',
+    likes: 124,
+  },
+  {
+    id: 'fallback-2',
+    tag: 'PROMO JALAN',
+    title: 'Antar Jemput Cepat Vanna Jek',
+    description: 'Tarif per jarak, jemput maks. 2 km, tujuan bebas & siap antar cepat.',
+    cta: 'Order Vanna Jek',
+    wa_text: 'Halo Zeevanna, saya mau order Vanna Jek',
+    video_url: '',
+    youtube_id: '',
+    likes: 89,
+  },
+  {
+    id: 'fallback-3',
+    tag: 'SLOT IKLAN',
+    title: 'Promosi Usaha & UMKM Lokal',
+    description: 'Titip promosi produk atau usaha Anda untuk tampil di etalase & siaran Desk aWW STUDIO LIVE.',
+    cta: 'Pasang Iklan',
+    wa_text: 'Halo Zeevanna, saya mau titip promosi di Desk aWW STUDIO LIVE',
+    video_url: '',
+    youtube_id: '',
+    likes: 56,
+  },
+];
+
+function buildWhatsAppUrl(text) {
+  const msg = encodeURIComponent(text || 'Halo Zeevanna Digital Service, saya ingin informasi layanan.');
+  return 'https://wa.me/6285156888940?text=' + msg;
+}
+
+export default function RuangSantaiLive({ onOpenAccount, onOpenRegister }) {
+  const [feeds, setFeeds] = useState(FALLBACK_FEEDS);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [likedIds, setLikedIds] = useState({});
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
+  const [storeName, setStoreName] = useState('');
+  const [promoText, setPromoText] = useState('');
+  const [copiedId, setCopiedId] = useState('');
+
+  useEffect(() => {
+    const url = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, '');
+    const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
+    if (!url || !anonKey) return;
+    fetch(url + '/rest/v1/studio_feeds?select=*&order=created_at.desc', {
+      headers: {
+        apikey: anonKey,
+        Authorization: 'Bearer ' + anonKey,
+        'Content-Type': 'application/json',
+      },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rows) => {
+        if (Array.isArray(rows) && rows.length > 0) {
+          setFeeds(rows);
+          setActiveIndex(0);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const currentFeed = feeds[activeIndex] || FALLBACK_FEEDS[0];
+  const isLiked = Boolean(likedIds[currentFeed.id]);
+
+  function handleLike(feed) {
+    if (!feed || likedIds[feed.id]) return;
+    setLikedIds((prev) => ({ ...prev, [feed.id]: true }));
+    setFeeds((prev) =>
+      prev.map((item) =>
+        item.id === feed.id ? { ...item, likes: Number(item.likes || 0) + 1 } : item
+      )
+    );
+  }
+
+  function handleShare(feed) {
+    const txt = feed.title + ' - ' + (feed.description || '') + ' (' + window.location.href + ')';
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(() => {});
+    }
+    setCopiedId(String(feed.id));
+    setTimeout(() => setCopiedId(''), 1800);
+  }
+
+  function handleSubmitDraft(e) {
+    e.preventDefault();
+    const s = storeName.trim() || 'Usaha Baru';
+    const p = promoText.trim() || 'Titip promosi produk / layanan di Studio Live';
+    const msg = 'Halo Zeevanna, saya mau titip jualan/promosi di Desk aWW STUDIO LIVE.\nNama Usaha: ' + s + '\nProduk/Promo: ' + p;
+    window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+    setPromoOpen(false);
+    setStoreName('');
+    setPromoText('');
+  }
+
+  const circleBtn = {
+    width: '40px',
+    height: '40px',
+    minWidth: '40px',
+    maxWidth: '40px',
+    minHeight: '40px',
+    maxHeight: '40px',
+    borderRadius: '9999px',
+    border: '1px solid rgba(255,255,255,0.22)',
+    backgroundColor: 'rgba(18, 12, 18, 0.56)',
+    color: '#ffffff',
+    fontSize: '15px',
+    lineHeight: 1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 0,
+    margin: 0,
+    cursor: 'pointer',
+    boxShadow: '0 6px 16px rgba(0,0,0,0.28)',
+  };
+
+  const arrowBtn = {
+    width: '30px',
+    height: '30px',
+    minWidth: '30px',
+    maxWidth: '30px',
+    minHeight: '30px',
+    maxHeight: '30px',
+    borderRadius: '9999px',
+    border: '1px solid rgba(255,255,255,0.24)',
+    backgroundColor: 'rgba(20, 14, 20, 0.58)',
+    color: '#ffffff',
+    fontSize: '12px',
+    lineHeight: 1,
+    fontWeight: 700,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 0,
+    margin: 0,
+    cursor: 'pointer',
+  };
+
+  return (
+    <section style={{ width: '100%', padding: '18px 12px 24px', background: 'radial-gradient(circle at 12% 14%, rgba(225, 29, 72, 0.18), transparent 44%), radial-gradient(circle at 88% 84%, rgba(192, 38, 211, 0.16), transparent 48%), linear-gradient(165deg, #fdf3f7 0%, #f5e5ed 55%, #ede0e8 100%)', borderRadius: '28px', border: '1px solid rgba(225, 29, 72, 0.16)', boxShadow: '0 10px 26px rgba(97, 24, 52, 0.08)', boxSizing: 'border-box' }}>
+      <div style={{ position: 'relative', width: '100%', maxWidth: '420px', height: '76vh', minHeight: '550px', maxHeight: '740px', margin: '0 auto', borderRadius: '26px', overflow: 'hidden', background: 'linear-gradient(165deg, #4b0d2c 0%, #1d0713 54%, #09090b 100%)', color: '#ffffff', boxShadow: '0 22px 48px rgba(42, 8, 26, 0.28), 0 0 0 4px rgba(255, 255, 255, 0.55)', border: '1px solid rgba(255, 255, 255, 0.24)' }}>
+        {currentFeed.youtube_id ? (
+          <iframe style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }} src={'https://www.youtube.com/embed/' + encodeURIComponent(currentFeed.youtube_id) + '?autoplay=1&mute=1&loop=1'} title={currentFeed.title} allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture' allowFullScreen />
+        ) : currentFeed.video_url ? (
+          <video style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} src={currentFeed.video_url} autoPlay muted loop playsInline />
+        ) : (
+          <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 22% 18%, rgba(244, 63, 94, 0.42), transparent 48%), radial-gradient(circle at 82% 72%, rgba(168, 85, 247, 0.28), transparent 54%)' }} />
+        )}
+
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,4,8,0.65) 0%, rgba(10,4,8,0.16) 44%, rgba(7,6,10,0.92) 100%)', pointerEvents: 'none' }} />
+
+        <header style={{ position: 'relative', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ width: '36px', height: '36px', borderRadius: '12px', backgroundColor: '#ffffff', color: '#611834', fontWeight: 900, fontSize: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>V</div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff' }}>Desk aWW</span>
+                <span style={{ backgroundColor: '#e11d48', color: '#ffffff', fontSize: '10px', fontWeight: 800, padding: '2px 7px', borderRadius: '9999px', letterSpacing: '0.04em' }}>● LIVE</span>
+              </div>
+              <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.78)', marginTop: '1px' }}>Zeevanna Studio • Pandeglang</div>
+            </div>
+          </div>
+          <button type='button' onClick={() => setDrawerOpen(true)} aria-label='Buka Menu' style={{ width: '38px', height: '38px', minWidth: '38px', maxWidth: '38px', minHeight: '38px', maxHeight: '38px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.24)', backgroundColor: 'rgba(18, 12, 16, 0.56)', color: '#ffffff', fontSize: '16px', lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, margin: 0, cursor: 'pointer' }}>☰</button>
+        </header>
+
+        <div style={{ position: 'absolute', right: '14px', bottom: '124px', zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+          <button type='button' onClick={() => handleLike(currentFeed)} style={{ background: 'transparent', border: 0, padding: 0, color: '#ffffff', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+            <span style={{ ...circleBtn, backgroundColor: isLiked ? '#e11d48' : 'rgba(20, 14, 18, 0.58)' }}>♥</span>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: '#ffffff' }}>{Number(currentFeed.likes || 0)}</span>
+          </button>
+          <button type='button' onClick={() => setPromoOpen(true)} style={{ background: 'transparent', border: 0, padding: 0, color: '#ffffff', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+            <span style={circleBtn}>＋</span>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: '#ffffff' }}>Titip</span>
+          </button>
+          <button type='button' onClick={() => handleShare(currentFeed)} style={{ background: 'transparent', border: 0, padding: 0, color: '#ffffff', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
+            <span style={circleBtn}>↗</span>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: '#ffffff' }}>{copiedId === String(currentFeed.id) ? 'Tersalin' : 'Bagikan'}</span>
+          </button>
+        </div>
+
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 20, padding: '18px 68px 20px 18px' }}>
+          <span style={{ display: 'inline-block', backgroundColor: 'rgba(255,255,255,0.16)', color: '#ffffff', fontSize: '10px', fontWeight: 800, padding: '3px 9px', borderRadius: '9999px', letterSpacing: '0.05em', marginBottom: '8px' }}>{(currentFeed.tag || 'PROMO') + ' • ' + (activeIndex + 1) + '/' + feeds.length}</span>
+          <h2 style={{ margin: 0, fontSize: '19px', lineHeight: 1.25, fontWeight: 800, color: '#ffffff' }}>{currentFeed.title}</h2>
+          <p style={{ margin: '6px 0 12px', fontSize: '12px', lineHeight: 1.45, color: 'rgba(255,255,255,0.88)' }}>{currentFeed.description}</p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <a href={buildWhatsAppUrl(currentFeed.wa_text || currentFeed.title)} target='_blank' rel='noopener noreferrer' style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '9px 16px', borderRadius: '9999px', background: 'linear-gradient(90deg, #f43f5e 0%, #c026d3 100%)', color: '#ffffff', fontSize: '12px', fontWeight: 800, textDecoration: 'none', boxShadow: '0 8px 20px rgba(244, 63, 94, 0.35)' }}>{(currentFeed.cta || 'Pesan Sekarang') + ' →'}</a>
+            {feeds.length > 1 && (
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <button type='button' onClick={() => setActiveIndex((p) => (p === 0 ? feeds.length - 1 : p - 1))} aria-label='Slide Sebelumnya' style={arrowBtn}>↑</button>
+                <button type='button' onClick={() => setActiveIndex((p) => (p === feeds.length - 1 ? 0 : p + 1))} aria-label='Slide Berikutnya' style={arrowBtn}>↓</button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {drawerOpen && (
+          <div onClick={() => setDrawerOpen(false)} style={{ position: 'absolute', inset: 0, zIndex: 40, backgroundColor: 'rgba(0, 0, 0, 0.58)', display: 'flex', justifyContent: 'flex-end' }}>
+            <div onClick={(e) => e.stopPropagation()} style={{ width: '80%', maxWidth: '290px', height: '100%', backgroundColor: '#190911', borderLeft: '1px solid rgba(255,255,255,0.14)', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxSizing: 'border-box' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '12px', marginBottom: '14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>
+                  <div>
+                    <div style={{ fontSize: '15px', fontWeight: 800, color: '#ffffff' }}>Menu Zeevanna</div>
+                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.65)' }}>Akun, Pendaftaran & Pembayaran</div>
+                  </div>
+                  <button type='button' onClick={() => setDrawerOpen(false)} aria-label='Tutup Menu' style={{ width: '30px', height: '30px', borderRadius: '9999px', border: '1px solid rgba(255,255,255,0.18)', backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffffff', fontWeight: 700, cursor: 'pointer' }}>✕</button>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <button type='button' onClick={() => { setDrawerOpen(false); if (onOpenRegister) onOpenRegister(); else window.open(buildWhatsAppUrl('Halo Zeevanna, saya mau Daftar Akun Pelanggan.'), '_blank', 'noopener,noreferrer'); }} style={{ width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: '14px', border: 0, background: 'linear-gradient(90deg, #e11d48 0%, #db2777 100%)', color: '#ffffff', fontSize: '13px', fontWeight: 800, cursor: 'pointer' }}>Daftar / Masuk Akun</button>
+                  <button type='button' onClick={() => { setDrawerOpen(false); if (onOpenAccount) onOpenAccount(); else window.open(buildWhatsAppUrl('Halo Zeevanna, saya mau cek Vanna Pay / Pembayaran.'), '_blank', 'noopener,noreferrer'); }} style={{ width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.08)', color: '#ffffff', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>Vanna Pay & Pembayaran</button>
+                  <button type='button' onClick={() => { setDrawerOpen(false); setPromoOpen(true); }} style={{ width: '100%', textAlign: 'left', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.12)', backgroundColor: 'rgba(255,255,255,0.08)', color: '#ffffff', fontSize: '13px', fontWeight: 700, cursor: 'pointer' }}>Titip Jualan / Pasang Iklan</button>
+                  <a href={buildWhatsAppUrl('Halo Zeevanna, saya butuh bantuan layanan.')} target='_blank' rel='noopener noreferrer' style={{ display: 'block', width: '100%', boxSizing: 'border-box', textAlign: 'left', padding: '12px 14px', borderRadius: '14px', border: '1px solid rgba(255,255,255,0.08)', backgroundColor: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.9)', fontSize: '13px', fontWeight: 700, textDecoration: 'none' }}>Bantuan Admin (WhatsApp)</a>
+                </div>
+              </div>
+              <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.48)', textAlign: 'center' }}>Zeevanna Digital & Service • ASAS Group</div>
+            </div>
+          </div>
+        )}
+
+        {promoOpen && (
+          <div onClick={() => setPromoOpen(false)} style={{ position: 'absolute', inset: 0, zIndex: 50, backgroundColor: 'rgba(0, 0, 0, 0.72)', display: 'flex', alignItems: 'flex-end', padding: '14px' }}>
+            <form onClick={(e) => e.stopPropagation()} onSubmit={handleSubmitDraft} style={{ width: '100%', backgroundColor: '#ffffff', color: '#18181b', borderRadius: '22px', padding: '18px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: '15px', fontWeight: 800 }}>Titip Jualan di Studio Live</span>
+                <button type='button' onClick={() => setPromoOpen(false)} style={{ border: 0, background: 'transparent', fontSize: '15px', fontWeight: 700, color: '#71717a', cursor: 'pointer' }}>✕</button>
+              </div>
+              <input type='text' value={storeName} onChange={(e) => setStoreName(e.target.value)} placeholder='Nama toko / usaha / brand' style={{ width: '100%', boxSizing: 'border-box', borderRadius: '12px', border: '1px solid #d4d4d8', padding: '10px 12px', fontSize: '13px', color: '#18181b' }} />
+              <input type='text' value={promoText} onChange={(e) => setPromoText(e.target.value)} placeholder='Produk atau promo yang ingin dijual' style={{ width: '100%', boxSizing: 'border-box', borderRadius: '12px', border: '1px solid #d4d4d8', padding: '10px 12px', fontSize: '13px', color: '#18181b' }} />
+              <button type='submit' style={{ width: '100%', border: 0, borderRadius: '12px', padding: '11px 14px', background: 'linear-gradient(90deg, #e11d48 0%, #db2777 100%)', color: '#ffffff', fontSize: '13px', fontWeight: 800, cursor: 'pointer' }}>Kirim Draft via WhatsApp</button>
+            </form>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

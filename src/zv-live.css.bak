@@ -1,0 +1,435 @@
+
+.zv-live button {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  text-transform: none !important;
+  appearance: none !important;
+  font-family: inherit !important;
+  border-radius: 0 !important;
+}
+.zv-live .zv-tab {
+  flex: 1 !important;
+  padding: 10px 8px !important;
+  border-radius: 14px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  border: 1px solid rgba(255,255,255,0.18) !important;
+  background: rgba(255,255,255,0.06) !important;
+  color: #F6E7CB !important;
+}
+.zv-live .zv-tab.active {
+  background: linear-gradient(135deg,#D4AF37,#F6E7CB) !important;
+  color: #220818 !important;
+  border-color: #D4AF37 !important;
+}
+.zv-live .zv-rail {
+  width: 44px !important; height: 44px !important;
+  border-radius: 999px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  background: rgba(255,255,255,0.10) !important;
+  border: 1px solid rgba(212,175,55,0.45) !important;
+  color: #F6E7CB !important; font-size: 18px !important;
+  cursor: pointer !important; padding: 0 !important;
+}
+.zv-live .zv-gold-btn {
+  width: 100% !important; padding: 11px 14px !important;
+  border-radius: 999px !important; font-weight: 800 !important; font-size: 13px !important;
+  cursor: pointer !important; border: none !important;
+  background: linear-gradient(90deg,#D4AF37,#F6E7CB) !important;
+  color: #220818 !important;
+}
+.zv-live .zv-chat-input {
+  flex: 1 !important; min-width: 0 !important;
+  padding: 9px 12px !important; border-radius: 999px !important;
+  background: rgba(255,255,255,0.10) !important;
+  border: 1px solid rgba(255,255,255,0.22) !important;
+  color: #F6E7CB !important; font-size: 12px !important;
+}
+
+/* === ZEEVANNA RUANG SANTAI - GLASSMORPHISM & ANIMATION UPGRADE === */
+@keyframes zvPulseLive {
+  0% { box-shadow: 0 0 0 0 rgba(194, 24, 91, 0.78); }
+  70% { box-shadow: 0 0 0 11px rgba(194, 24, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(194, 24, 91, 0); }
+}
+
+@keyframes zvBlinkDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes zvEqBar {
+  0%, 100% { height: 6px; }
+  50% { height: 22px; }
+}
+
+@keyframes zvWaveMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes zvSoftGlow {
+  0%, 100% {
+    box-shadow: 0 6px 18px rgba(194, 24, 91, 0.35), 0 0 0 0 rgba(244, 143, 177, 0.22);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(194, 24, 91, 0.58), 0 0 14px 2px rgba(244, 143, 177, 0.42);
+  }
+}
+
+.zv-live {
+  color: #f8f4f0 !important;
+}
+
+.zv-live [class*="live-badge"],
+.zv-live [class*="badge-live"],
+.zv-live .zv-badge-live {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  animation: zvPulseLive 1.8s infinite !important;
+}
+
+.zv-live [class*="live-dot"],
+.zv-live .zv-live-dot {
+  animation: zvBlinkDot 1.4s ease-in-out infinite !important;
+}
+
+.zv-live [class*="glass"],
+.zv-live [class*="panel"],
+.zv-live [class*="card"] {
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+}
+
+.zv-live [class*="eq"] span,
+.zv-live [class*="eq"] div {
+  border-radius: 9999px;
+}
+
+.zv-live .is-playing [class*="eq-bar"],
+.zv-live .playing [class*="eq-bar"],
+.zv-live .eq-playing .eq-bar {
+  animation: zvEqBar 0.9s ease-in-out infinite !important;
+}
+
+.zv-live .is-playing [class*="eq-bar"]:nth-child(2),
+.zv-live .playing [class*="eq-bar"]:nth-child(2),
+.zv-live .eq-playing .eq-bar:nth-child(2) {
+  animation-delay: 0.2s !important;
+  animation-duration: 0.75s !important;
+}
+
+.zv-live .is-playing [class*="eq-bar"]:nth-child(3),
+.zv-live .playing [class*="eq-bar"]:nth-child(3),
+.zv-live .eq-playing .eq-bar:nth-child(3) {
+  animation-delay: 0.4s !important;
+  animation-duration: 1.05s !important;
+}
+
+.zv-live .is-playing [class*="eq-bar"]:nth-child(4),
+.zv-live .playing [class*="eq-bar"]:nth-child(4),
+.zv-live .eq-playing .eq-bar:nth-child(4) {
+  animation-delay: 0.1s !important;
+  animation-duration: 0.85s !important;
+}
+
+.zv-live [class*="progress-wave"].playing,
+.zv-live .is-playing [class*="progress-wave"] {
+  background: linear-gradient(90deg, #3b0a1a 0%, #c2185b 35%, #f8bbd0 50%, #c2185b 65%, #3b0a1a 100%) !important;
+  background-size: 200% 100% !important;
+  animation: zvWaveMove 2.5s linear infinite !important;
+}
+
+.zv-live [class*="channel"].active,
+.zv-live [class*="channel"].is-active,
+.zv-live button[aria-pressed="true"][class*="channel"] {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  border-color: #f48fb1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(244, 143, 177, 0.48), 0 6px 14px rgba(136, 14, 79, 0.4) !important;
+}
+
+.zv-live .zv-btn,
+.zv-live button[type="submit"] {
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+
+.zv-live .zv-btn:hover,
+.zv-live button[type="submit"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.zv-live .zv-btn:active,
+.zv-live button[type="submit"]:active {
+  transform: scale(0.96);
+}
+
+.zv-live .zv-btn-glow,
+.zv-live .btn-setrika-glow {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  animation: zvSoftGlow 2.4s ease-in-out infinite !important;
+}
+
+.zv-live .zv-chat-form,
+.zv-live form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.zv-live .zv-chat-input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  background: rgba(248, 244, 240, 0.96) !important;
+  color: #1c050d !important;
+  border: 1px solid rgba(244, 143, 177, 0.45) !important;
+}
+
+.zv-live .zv-chat-input::placeholder {
+  color: #6b5b63 !important;
+  opacity: 1 !important;
+}
+
+.zv-footer-attr {
+  max-width: 100%;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+/* === PERBAIKAN PRESISI MOCKUP RUANG SANTAI === */
+.zv-live h1,
+.zv-live [class*="header"] h1,
+.zv-live [class*="header"] h2 {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #f8f4f0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.zv-live [class*="controls"],
+.zv-live [class*="player-controls"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+}
+
+.zv-live [class*="channel"],
+.zv-live [class*="station-btn"],
+.zv-live [class*="radio-btn"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8f4f0 !important;
+  border: 1px solid rgba(248, 187, 208, 0.16) !important;
+  box-shadow: none !important;
+}
+
+.zv-live [class*="channel"]:hover,
+.zv-live [class*="station-btn"]:hover,
+.zv-live [class*="radio-btn"]:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(244, 143, 177, 0.42) !important;
+}
+
+.zv-live [class*="channel"].active,
+.zv-live [class*="channel"].is-active,
+.zv-live [class*="channel"][aria-pressed="true"],
+.zv-live [class*="station-btn"].active,
+.zv-live [class*="station-btn"].is-active,
+.zv-live [class*="radio-btn"].active,
+.zv-live [class*="radio-btn"].is-active {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  border-color: #f48fb1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 18px rgba(244, 143, 177, 0.5), 0 6px 14px rgba(136, 14, 79, 0.4) !important;
+}
+
+.zv-footer-attr {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+/* === OVERRIDE FINAL TAMPILAN RUANG SANTAI === */
+.zv-live .zv-title,
+.zv-live .zv-header-title,
+.zv-live h1,
+.zv-live h2 {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #f8f4f0 !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-channel-btn,
+.zv-live .zv-pill,
+.zv-live [class*="channel-btn"],
+.zv-live [class*="pill"] {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  color: #f8f4f0 !important;
+  border: 1px solid rgba(248, 187, 208, 0.18) !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-channel-btn.is-active,
+.zv-live .zv-channel-btn.active,
+.zv-live .zv-pill.is-active,
+.zv-live .zv-pill.active,
+.zv-live [class*="channel-btn"].active,
+.zv-live [class*="channel-btn"].is-active,
+.zv-live [class*="pill"].active,
+.zv-live [class*="pill"].is-active {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  border-color: #f48fb1 !important;
+  box-shadow: 0 0 18px rgba(244, 143, 177, 0.52), 0 6px 14px rgba(136, 14, 79, 0.42) !important;
+}
+
+/* === FIX .zv-head, .zv-tab & KANAL RUANG SANTAI === */
+.zv-live .zv-head,
+.zv-live .zv-head * {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-head > div:last-child {
+  color: #f8f4f0 !important;
+  font-weight: 800 !important;
+  margin-top: 2px;
+}
+
+.zv-live .zv-tab:not(.active) {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f8f4f0 !important;
+  border: 1px solid rgba(248, 187, 208, 0.22) !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-tab.active {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #f48fb1 !important;
+  box-shadow: 0 0 16px rgba(244, 143, 177, 0.45) !important;
+}
+
+/* === FIX ZV-CHIP & ZV-RAIL RUANG SANTAI === */
+.zv-live .zv-rail {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #f8f4f0 !important;
+  border: 1px solid rgba(248, 187, 208, 0.25) !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-chip {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-image: none !important;
+  color: #f8f4f0 !important;
+  border: 1px solid rgba(248, 187, 208, 0.18) !important;
+  box-shadow: none !important;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease !important;
+}
+
+.zv-live .zv-chip:hover {
+  background: rgba(244, 143, 177, 0.18) !important;
+  border-color: rgba(244, 143, 177, 0.45) !important;
+}
+
+.zv-live .zv-chip[style*="linear-gradient"],
+.zv-live .zv-chip.active,
+.zv-live .zv-chip.is-active {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #f48fb1 !important;
+  box-shadow: 0 0 18px rgba(244, 143, 177, 0.52), 0 6px 14px rgba(136, 14, 79, 0.42) !important;
+}
+.zv-live .zv-head, .zv-live .zv-head * { background: transparent !important; box-shadow: none !important; }
+.zv-live .zv-chip { background: rgba(255,255,255,0.08) !important; color: #f8f4f0 !important; border: 1px solid rgba(248,187,208,0.2) !important; box-shadow: none !important; }
+.zv-live .zv-chip[style*="linear-gradient"], .zv-live .zv-chip.active { background: linear-gradient(135deg,#c2185b,#880e4f) !important; color: #fff !important; border-color: #f48fb1 !important; box-shadow: 0 0 16px rgba(244,143,177,0.48) !important; }
+
+/* === MOCKUP RUANG SANTAI === */
+.zv-live .zv-head,
+.zv-live .zv-head > *,
+.zv-live .zv-head > * > *,
+.zv-app .zv-head,
+.zv-app .zv-head > * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+.zv-live .zv-tab,
+.zv-app .zv-tab {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  color: #f6e7cb !important;
+  border: 1px solid rgba(244, 143, 177, 0.25) !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-tab.active,
+.zv-live .zv-tab[aria-selected="true"],
+.zv-app .zv-tab.active,
+.zv-app .zv-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  background-image: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #f48fb1 !important;
+  box-shadow: 0 0 18px rgba(244, 143, 177, 0.45) !important;
+}
+
+.zv-live .zv-rail,
+.zv-app .zv-rail {
+  background: rgba(255, 255, 255, 0.1) !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  background-image: none !important;
+  color: #f6e7cb !important;
+  border: 1px solid rgba(244, 143, 177, 0.28) !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-chip,
+.zv-app .zv-chip {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  background-image: none !important;
+  color: #f6e7cb !important;
+  border: 1px solid rgba(244, 143, 177, 0.18) !important;
+  box-shadow: none !important;
+}
+
+.zv-live .zv-chip.active,
+.zv-live .zv-chip[aria-pressed="true"],
+.zv-app .zv-chip.active,
+.zv-app .zv-chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  background-image: linear-gradient(135deg, #c2185b 0%, #880e4f 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #f48fb1 !important;
+  box-shadow: 0 0 18px rgba(244, 143, 177, 0.55) !important;
+}

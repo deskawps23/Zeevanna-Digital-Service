@@ -1,5 +1,3 @@
-import AiAutoAuditPanel from "./AiAutoAuditPanel.jsx";
-import AdminAiStudio from "./AdminAiStudio.jsx";
 import { useState } from "react";
 import { isTestOrAuditRecord } from "../utils/zeevannaFilter.js";
 
@@ -38,7 +36,7 @@ export default function SuperAdminVerificationPanel({ user, onBack }) {
     filterUnit === "ALL" ? items : items.filter((row) => row.unit === filterUnit);
 
   return (
-    <section className="zv-profile-sheet" style={{ padding: "16px", borderRadius: "14px" }}>
+<section className="zv-profile-sheet" style={{ padding: "16px", borderRadius: "14px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
         <div>
           <span style={{ fontSize: "11px", fontWeight: 700, color: "#6D1D3A" }}>

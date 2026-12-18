@@ -544,10 +544,6 @@ import {
   fetchPartnerApplications,
   submitPartnerApplication,
 } from "../services/partnerPortal.js";
-import AppFooter from "./AppFooter.jsx";
-import LogoZeevanna, { RunningTextBanner } from "./LogoZeevanna.jsx";
-
-const NEXT_STATUS_FLOW = {
   "Menunggu Konfirmasi": "Diterima Mitra",
   "Diterima Mitra": "Diproses",
   "Diproses": "Selesai",

@@ -1,3 +1,4 @@
+import AdminAiConsole from "./AdminAiConsole.jsx";
 import React, { useState } from "react";
 import AiAutoAuditPanel from "./AiAutoAuditPanel.jsx";
 import AppFooter from "./AppFooter.jsx";
@@ -401,7 +402,8 @@ export default function AdminApp({ user, onLogout }) {
               <div className="zv-adm-kpi-sub">{user?.email || "Autentikasi Firebase"}</div>
             </div>
           </div>
-        </section>
+        <AdminAiConsole />
+</section>
 
         {(activeTab === "all" || activeTab === "ops") && (
           <section key="ops-card" className="zv-adm-card">
@@ -423,13 +425,13 @@ export default function AdminApp({ user, onLogout }) {
                 Keluar
               </button>
             </div>
-          </section>
+</section>
         )}
 
         {(activeTab === "all" || activeTab === "ai") && (
           <section key="ai-card" className="zv-adm-card" style={{ padding: "12px" }}>
             <AiAutoAuditPanel />
-          </section>
+</section>
         )}
       </main>
 

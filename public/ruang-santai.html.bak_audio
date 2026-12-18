@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZEEVANNA • RUANG SANTAI</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { sans: ['Inter', 'sans-serif'] },
+      colors: {
+        burgundy: { deep: '#1c050d', dark: '#3b0a1a', accent: '#880e4f' },
+        zeePink: { DEFAULT: '#c2185b', soft: '#f48fb1', pale: '#f8bbd0' },
+        bone: '#f8f4f0',
+      },
+    },
+  },
+};
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at 18% 15%, rgba(194,24,91,0.18), transparent 45%), radial-gradient(circle at 82% 25%, rgba(106,27,154,0.14), transparent 42%), radial-gradient(circle at 50% 90%, rgba(136,14,79,0.25), transparent 50%), linear-gradient(155deg, #1c050d 0%, #2b0714 48%, #140309 100%); color: #f8f4f0; min-height: 100vh; }
+.app-shell { background: linear-gradient(180deg, rgba(248,244,240,0.98) 0%, rgba(238,231,226,0.98) 100%); box-shadow: 0 30px 75px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.14); }
+.ruang-santai-card { background: radial-gradient(circle at 92% 6%, rgba(194,24,91,0.34), transparent 42%), radial-gradient(circle at 8% 92%, rgba(123,31,162,0.2), transparent 46%), linear-gradient(160deg, #3b0a1a 0%, #1c050d 100%); border: 1px solid rgba(244,143,177,0.22); box-shadow: 0 22px 48px rgba(28,5,13,0.48), inset 0 1px 0 rgba(255,255,255,0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); position: relative; overflow: hidden; }
+.ruang-santai-card::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(248,187,208,0.08) 1px, transparent 1px); background-size: 16px 16px; pointer-events: none; }
+.glass-panel { background: radial-gradient(circle at 50% 0%, rgba(194,24,91,0.16), transparent 65%), rgba(28,5,13,0.52); border: 1px solid rgba(244,143,177,0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+@keyframes pulse-live { 0% { box-shadow: 0 0 0 0 rgba(194,24,91,0.78); } 70% { box-shadow: 0 0 0 11px rgba(194,24,91,0); } 100% { box-shadow: 0 0 0 0 rgba(194,24,91,0); } }
+.badge-live { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); animation: pulse-live 1.8s infinite; }
+@keyframes blink-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+.live-dot { animation: blink-dot 1.4s ease-in-out infinite; }
+@keyframes eq-bar-anim { 0%, 100% { height: 6px; } 50% { height: 22px; } }
+.eq-container { display: flex; align-items: flex-end; gap: 4px; height: 24px; }
+.eq-bar { width: 4px; height: 6px; border-radius: 9999px; background: linear-gradient(to top, #c2185b, #f8bbd0); transition: height 0.25s ease; }
+.eq-playing .eq-bar { animation: eq-bar-anim 0.9s ease-in-out infinite; }
+.eq-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.75s; }
+.eq-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.05s; }
+.eq-playing .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.85s; }
+@keyframes wave-move { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+.progress-wave { background: linear-gradient(90deg, #3b0a1a 0%, #c2185b 35%, #f8bbd0 50%, #c2185b 65%, #3b0a1a 100%); background-size: 200% 100%; }
+.progress-wave.playing { animation: wave-move 2.5s linear infinite; }
+@keyframes panel-fade-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.tab-panel-active { animation: panel-fade-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.tab-pill { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.tab-pill.active { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); border-color: #f48fb1; color: #f8f4f0; box-shadow: 0 6px 16px rgba(194,24,91,0.42); }
+.channel-pill { background: rgba(255,255,255,0.07); border: 1px solid rgba(248,187,208,0.14); color: #f8f4f0; transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1); }
+.channel-pill:hover { background: rgba(255,255,255,0.15); border-color: rgba(244,143,177,0.4); transform: translateY(-1.5px); }
+.channel-pill:active { transform: scale(0.95); }
+.channel-pill.active { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); border-color: #f48fb1; color: #ffffff; box-shadow: 0 0 18px rgba(244,143,177,0.48), 0 6px 14px rgba(136,14,79,0.4); }
+@keyframes soft-glow { 0%, 100% { box-shadow: 0 6px 18px rgba(194,24,91,0.35), 0 0 0 0 rgba(244,143,177,0.2); } 50% { box-shadow: 0 8px 24px rgba(194,24,91,0.58), 0 0 14px 2px rgba(244,143,177,0.38); } }
+.btn-glow-soft { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); animation: soft-glow 2.4s ease-in-out infinite; }
+.custom-scroll::-webkit-scrollbar { width: 4px; }
+.custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 9999px; }
+.custom-scroll::-webkit-scrollbar-thumb { background: rgba(244,143,177,0.35); border-radius: 9999px; }
+</style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+<main class="app-shell w-full max-w-[420px] rounded-[2rem] p-3 sm:p-4 flex flex-col gap-3">
+<div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-semibold text-bone bg-burgundy-dark/95 border border-zeePink-soft/50 shadow-xl backdrop-blur-md transition-all" role="status" aria-live="polite"></div>
+<section class="ruang-santai-card rounded-[1.75rem] p-4 sm:p-5 text-bone">
+<header class="relative z-10 flex items-center justify-between gap-3 mb-4">
+<div class="min-w-0">
+<p class="text-[10px] font-bold tracking-[0.2em] text-zeePink-soft uppercase truncate">ZEEVANNA • RUANG SANTAI</p>
+<h1 class="text-xl font-extrabold text-bone leading-tight tracking-tight mt-0.5">Santai &amp; Live</h1>
+</div>
+<span class="badge-live shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-white uppercase select-none"><span class="live-dot w-2 h-2 rounded-full bg-white"></span>LIVE</span>
+</header>
+<nav class="relative z-10 grid grid-cols-3 gap-2 mb-4" aria-label="Tab Ruang Santai">
+<button type="button" data-tab="santai" class="tab-pill active px-2.5 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/10 text-bone hover:bg-white/20 active:scale-95">Santai</button>
+<button type="button" data-tab="desk" class="tab-pill px-2.5 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/10 text-bone hover:bg-white/20 active:scale-95">Desk aWW</button>
+<button type="button" data-tab="trika" class="tab-pill px-2.5 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/10 text-bone hover:bg-white/20 active:scale-95">Zee Trika</button>
+</nav>
+<div id="tab-santai" class="relative z-10 tab-panel-active space-y-4">
+<div class="glass-panel rounded-2xl p-4 text-center">
+<p class="text-[10px] font-bold tracking-[0.22em] text-zeePink-pale uppercase mb-1">RUANG SANTAI MUSIK</p>
+<div class="flex items-center justify-center gap-3 my-2">
+<div id="eqVisualizer" class="eq-container eq-playing" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+<h2 id="nowPlayingTitle" class="text-xl font-bold text-bone tracking-tight truncate max-w-[210px]">Lofi Senja</h2>
+</div>
+<p id="nowPlayingStatus" class="text-[11px] text-gray-300/85 mb-3">Sedang diputar • Streaming audio</p>
+<div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mb-4"><div id="progressWave" class="progress-wave playing h-full w-full rounded-full"></div></div>
+<div class="flex items-center justify-center gap-5">
+<button id="btnPrev" type="button" aria-label="Kanal Sebelumnya" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-bone hover:bg-white/20 active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg></button>
+<button id="btnPlayPause" type="button" aria-label="Putar atau Jeda" class="w-14 h-14 rounded-full flex items-center justify-center text-white bg-gradient-to-br from-zeePink to-burgundy-accent shadow-[0_10px_24px_rgba(194,24,91,0.48)] border border-zeePink-soft/40 hover:scale-105 active:scale-95 transition"><svg id="iconPause" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.5" /><rect x="14" y="4" width="4" height="16" rx="1.5" /></svg><svg id="iconPlay" class="w-6 h-6 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.85l11-6.86a1 1 0 000-1.7l-11-6.86A1 1 0 008 5.14z" /></svg></button>
+<button id="btnNext" type="button" aria-label="Kanal Berikutnya" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-bone hover:bg-white/20 active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg></button>
+</div>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2 px-1"><span class="text-[11px] font-semibold tracking-wider text-gray-300 uppercase">Pilih Kanal &amp; Radio</span><span class="text-[10px] font-medium text-zeePink-pale">12 kanal</span></div>
+<div id="channelGrid" class="grid grid-cols-2 gap-2.5 max-h-[245px] overflow-y-auto pr-1 custom-scroll"></div>
+</div>
+</div>
+<div id="tab-desk" class="relative z-10 hidden space-y-3.5">
+<div class="flex items-stretch gap-2.5">
+<div class="glass-panel flex-1 rounded-2xl p-4 flex flex-col items-center justify-center text-center min-h-[155px] relative overflow-hidden"><div class="absolute inset-0 bg-gradient-to-br from-zeePink/15 via-transparent to-purple-800/20 pointer-events-none"></div><span class="relative text-4xl font-extrabold tracking-widest text-amber-300 drop-shadow-md">aWW</span><p class="relative text-[11px] text-bone/90 mt-2 leading-snug">Slot video live (isi link YouTube Live)</p></div>
+<div class="flex flex-col items-center justify-center gap-3 shrink-0 w-14">
+<button id="btnLike" type="button" aria-label="Suka" class="w-12 h-12 rounded-full bg-bone/95 border border-zeePink-soft/40 text-burgundy-dark flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition"><svg id="heartIcon" class="w-5 h-5 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></button>
+<span id="likeCount" class="-mt-2 px-2 py-0.5 rounded-full bg-burgundy-deep/90 border border-zeePink-soft/30 text-[11px] font-bold text-bone shadow-sm">128</span>
+<button id="btnCart" type="button" aria-label="Keranjang" class="w-12 h-12 rounded-full bg-bone/95 border border-zeePink-soft/40 text-burgundy-dark flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 7h11L17 13M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" /></svg></button>
+</div>
+</div>
+<div class="rounded-2xl bg-bone/95 text-burgundy-deep p-4 shadow-lg border border-zeePink-pale/60 space-y-2.5">
+<p class="text-[10px] font-bold tracking-[0.2em] text-zeePink uppercase">PRODUK PINNED • LIVE</p>
+<h3 class="text-base font-extrabold text-burgundy-dark leading-tight">Parfum aWW Signature</h3>
+<div class="flex flex-wrap items-baseline gap-2"><span class="text-lg font-extrabold text-burgundy-dark">Rp 89.000</span><span class="text-xs text-gray-500 line-through">Rp 129.000</span><span class="text-[11px] font-semibold text-gray-600 bg-gray-200/80 px-2 py-0.5 rounded-full">Stok 18</span></div>
+<button id="btnBuyVanna" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-zeePink to-burgundy-accent shadow-md hover:brightness-110 active:scale-95 transition">Beli via Vanna Pay</button>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<button type="button" class="quick-chip px-2 py-2 rounded-full text-[11px] font-semibold bg-white/10 border border-zeePink-pale/25 text-bone hover:bg-white/20 active:scale-95 transition truncate">Parfum aWW</button>
+<button type="button" class="quick-chip px-2 py-2 rounded-full text-[11px] font-semibold bg-white/10 border border-zeePink-pale/25 text-bone hover:bg-white/20 active:scale-95 transition truncate">Bundling Laundry</button>
+<button type="button" class="quick-chip px-2 py-2 rounded-full text-[11px] font-semibold bg-white/10 border border-zeePink-pale/25 text-bone hover:bg-white/20 active:scale-95 transition truncate">Hijab Voal</button>
+</div>
+<form id="commentForm" class="flex items-center w-full gap-2 pt-0.5">
+<input id="commentInput" type="text" placeholder="Tulis komentar live..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-full text-xs bg-white/95 text-burgundy-deep placeholder:text-gray-400 border border-zeePink-pale/50 focus:outline-none focus:ring-2 focus:ring-zeePink" />
+<button type="submit" class="shrink-0 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-zeePink to-burgundy-accent shadow-md hover:brightness-110 active:scale-95 transition">Kirim</button>
+</form>
+</div>
+<div id="tab-trika" class="relative z-10 hidden">
+<div class="glass-panel rounded-2xl p-5 text-center space-y-3">
+<p class="text-[10px] font-bold tracking-[0.2em] text-amber-300 uppercase">HOT LIVE • ZONA 1 PANDEGLANG</p>
+<h2 class="text-xl font-extrabold text-bone tracking-tight">Setrika Rapi &amp; Wangi</h2>
+<p class="text-xs text-gray-200/90 leading-relaxed">Reguler <span class="font-semibold text-bone">Rp 6.000/kg</span> • Express <span class="font-semibold text-bone">Rp 9.000/kg</span> • Wangi premium <span class="font-semibold text-zeePink-pale">+Rp 2.000/kg</span></p>
+<div class="pt-2"><button id="btnOrderTrika" type="button" class="btn-glow-soft px-6 py-2.5 rounded-full text-xs font-bold text-white hover:brightness-110 active:scale-95 transition">Pesan Setrika</button></div>
+</div>
+</div>
+</section>
+<footer class="px-2 pt-0.5 pb-1 text-center">
+<p class="text-[10px] leading-relaxed text-gray-600 font-medium">created design &amp; development by <span class="font-bold text-burgundy-dark">deskawps</span> Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</p>
+</footer>
+</main>
+<script>
+const channels = ['Lofi Senja','Fokus Kerja','Tidur Nyenyak','Kopi Pagi','I-Radio Jakarta','Suara Giri 98.4 FM','Wijaya FM 103.5 FM','Retjo Buntung 99.4','V Radio','RRI Pro 3 KBRN','Iradio FM','SB FM tembang kena'];
+let activeChannelIndex = 0, isPlaying = true, isLiked = false, likeTotal = 128, toastTimer = null;
+const toastBanner = document.getElementById('toastBanner'), channelGrid = document.getElementById('channelGrid'), nowPlayingTitle = document.getElementById('nowPlayingTitle'), nowPlayingStatus = document.getElementById('nowPlayingStatus'), eqVisualizer = document.getElementById('eqVisualizer'), progressWave = document.getElementById('progressWave'), btnPlayPause = document.getElementById('btnPlayPause'), iconPlay = document.getElementById('iconPlay'), iconPause = document.getElementById('iconPause'), btnPrev = document.getElementById('btnPrev'), btnNext = document.getElementById('btnNext');
+function showToast(m){ toastBanner.textContent = m; toastBanner.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastBanner.classList.add('hidden'), 2200); }
+function renderChannels(){ channelGrid.innerHTML=''; channels.forEach((name, idx)=>{ const btn=document.createElement('button'); btn.type='button'; btn.className='channel-pill px-3 py-2.5 rounded-full text-[11.5px] font-semibold text-center truncate w-full '+(idx===activeChannelIndex?'active':''); btn.textContent=name; btn.title=name; btn.addEventListener('click', ()=>{ activeChannelIndex=idx; isPlaying=true; updatePlayerUI(); renderChannels(); }); channelGrid.appendChild(btn); }); }
+function updatePlayerUI(){ nowPlayingTitle.textContent=channels[activeChannelIndex]; if(isPlaying){ eqVisualizer.classList.add('eq-playing'); progressWave.classList.add('playing'); iconPause.classList.remove('hidden'); iconPlay.classList.add('hidden'); nowPlayingStatus.textContent='Sedang diputar • Streaming audio'; } else { eqVisualizer.classList.remove('eq-playing'); progressWave.classList.remove('playing'); iconPause.classList.add('hidden'); iconPlay.classList.remove('hidden'); nowPlayingStatus.textContent='Dijeda • Ketuk putar untuk melanjutkan'; } }
+btnPlayPause.addEventListener('click', ()=>{ isPlaying=!isPlaying; updatePlayerUI(); });
+btnPrev.addEventListener('click', ()=>{ activeChannelIndex=(activeChannelIndex-1+channels.length)%channels.length; isPlaying=true; updatePlayerUI(); renderChannels(); });
+btnNext.addEventListener('click', ()=>{ activeChannelIndex=(activeChannelIndex+1)%channels.length; isPlaying=true; updatePlayerUI(); renderChannels(); });
+const tabButtons=document.querySelectorAll('.tab-pill');
+const tabPanels={ santai:document.getElementById('tab-santai'), desk:document.getElementById('tab-desk'), trika:document.getElementById('tab-trika') };
+tabButtons.forEach((btn)=>{ btn.addEventListener('click', ()=>{ const target=btn.getAttribute('data-tab'); tabButtons.forEach((b)=>b.classList.remove('active')); btn.classList.add('active'); Object.entries(tabPanels).forEach(([key,panel])=>{ if(key===target){ panel.classList.remove('hidden'); panel.classList.remove('tab-panel-active'); void panel.offsetWidth; panel.classList.add('tab-panel-active'); } else { panel.classList.add('hidden'); panel.classList.remove('tab-panel-active'); } }); }); });
+const btnLike=document.getElementById('btnLike'), heartIcon=document.getElementById('heartIcon'), likeCount=document.getElementById('likeCount');
+btnLike.addEventListener('click', ()=>{ isLiked=!isLiked; likeTotal+=isLiked?1:-1; likeCount.textContent=String(likeTotal); heartIcon.classList.toggle('text-zeePink', isLiked); });
+document.getElementById('btnCart').addEventListener('click', ()=>showToast('Membuka keranjang Desk aWW'));
+document.getElementById('btnBuyVanna').addEventListener('click', ()=>showToast('Parfum aWW Signature dipilih via Vanna Pay'));
+document.querySelectorAll('.quick-chip').forEach((chip)=>chip.addEventListener('click', ()=>showToast('Produk cepat: '+chip.textContent.trim())));
+document.getElementById('commentForm').addEventListener('submit', (e)=>{ e.preventDefault(); const input=document.getElementById('commentInput'); const text=input.value.trim(); if(!text) return; showToast('Komentar terkirim: "'+text+'"'); input.value=''; });
+document.getElementById('btnOrderTrika').addEventListener('click', ()=>showToast('Membuka pesanan Setrika Rapi & Wangi'));
+renderChannels(); updatePlayerUI();
+</script>
+</body>
+</html>
