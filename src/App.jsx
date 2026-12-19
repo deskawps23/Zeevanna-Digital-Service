@@ -246,7 +246,7 @@ const activeUserEmail = String(user?.email || "").trim().toLowerCase();
 
   const [showPartnerPortal, setShowPartnerPortal] = useState(false);
   const [showDeskawpsRadio, setShowDeskawpsRadio] = React.useState(false);
-  const [tabAktif, setTabAktif] = useState('kebutuhan');
+  const [tabAktif, setTabAktif] = useState('layanan-akses');
   const [layananId, setLayananId] = useState('setrika');
   const [nama, setNama] = useState('');
   const [kontak, setKontak] = useState('');
@@ -770,6 +770,13 @@ const activeUserEmail = String(user?.email || "").trim().toLowerCase();
       
 
       <nav className="zv-tabs" aria-label="Navigasi Utama">
+          <button
+            type="button"
+            className={`zv-tab ${tabAktif === 'layanan-akses' ? 'active' : ''}`}
+            onClick={() => setTabAktif('layanan-akses')}
+          >
+            Layanan &amp; Akses
+          </button>
         <button
           type="button"
           className={`zv-tab ${tabAktif === 'kebutuhan' ? 'active' : ''}`}
@@ -815,6 +822,31 @@ const activeUserEmail = String(user?.email || "").trim().toLowerCase();
       </nav>
 
       <main className="zv-card">
+                {tabAktif === 'layanan-akses' && (
+          <div>
+            <div className="zv-card-top">
+              <span className="zv-badge-pilot">Halaman Utama</span>
+              <span className="zv-badge-zone">Pilot Zona 1 Pandeglang</span>
+            </div>
+            <h1 className="zv-heading">Layanan &amp; Akses Zeevanna</h1>
+            <p className="zv-lead">
+              Pusat layanan publik dan akses cepat Zeevanna Digital &amp; Service di Kabupaten Pandeglang — mulai dari kebutuhan layanan harian, Vanna Jek, Ruang Santai, hingga akses Mitra &amp; Pengelola.
+            </p>
+            <div className="zv-info-block">
+              <h4>Akses Cepat Layanan</h4>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "8px" }}>
+                <button type="button" className="zv-chip" onClick={() => setTabAktif('kebutuhan')}>Form Kebutuhan &amp; Layanan</button>
+                <button type="button" className="zv-chip" onClick={() => setTabAktif('jek')}>Vanna Jek</button>
+                <button type="button" className="zv-chip" onClick={() => setTabAktif('ruang-santai')}>Ruang Santai</button>
+                <button type="button" className="zv-chip" onClick={() => setTabAktif('layanan-pelanggan')}>Layanan Pelanggan</button>
+              </div>
+            </div>
+            <div className="zv-info-block">
+              <h4>Akses Akun &amp; Mitra</h4>
+              <p>Gunakan tombol menu di pojok atas atau panel mode untuk membuka menu Akun, masuk Mitra, atau Panel Verifikasi.</p>
+            </div>
+          </div>
+        )}
         {tabAktif === 'kebutuhan' && (
           <form onSubmit={handleBuatPratinjau} noValidate>
             <div className="zv-card-top">
@@ -1102,7 +1134,7 @@ const activeUserEmail = String(user?.email || "").trim().toLowerCase();
               <span className="zv-badge-pilot">Komunitas Pelanggan</span>
               <span className="zv-badge-zone">Zona 1 • Pandeglang</span>
             </div>
-            <h1 className="zv-heading">Ruang Santai Zeevanna</h1>
+            <h1 className="zv-heading">Ruang Santai • Lainufa Radio</h1>
             <p className="zv-lead">Pusat informasi pembaruan layanan Zeevanna serta aspirasi prioritas layanan lanjutan bagi pelanggan di Kabupaten Pandeglang.</p>
               <DeskawpsRadio /><div className="zv-info-block">
               <h4>Prioritas Layanan Lanjutan (Dukung Pratinjau)</h4>
@@ -1200,25 +1232,58 @@ const activeUserEmail = String(user?.email || "").trim().toLowerCase();
       )}
 
       {menuTerbuka && (
-        <div className="zv-drawer-backdrop" onClick={() => setMenuTerbuka(false)}>
-          <div className="zv-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="zv-card-top">
-              <span className="zv-badge-pilot">Profil Proyek • deskawps</span>
-              <button type="button" className="zv-chip" onClick={() => setMenuTerbuka(false)}>Tutup</button>
-            </div>
-            <h2 className="zv-heading">Zeevanna Digital & Service</h2>
-            <p className="zv-lead">Beroperasi dari Kabupaten Pandeglang, Provinsi Banten. Mengusung akurasi data wilayah lokal, tata kelola terpisah dari ASAS Group, dan layanan bertahap mulai dari Zee Trika & Vanna Jek.</p>
-            <div className="zv-info-block">
-              <h4>Super Admin & Pengawasan</h4>
-              <p>Deska Wiata Praja S, S.E. (Abah Deska) — Pengalaman penyusunan Satu Data Indonesia Provinsi Banten (2018).</p>
-            </div>
-            <div className="zv-info-block">
-              <h4>Layanan Resmi WhatsApp</h4>
-              <p>{WHATSAPP_TAMPIL}</p>
+          <div className="zv-drawer-backdrop" onClick={() => setMenuTerbuka(false)}>
+            <div className="zv-drawer" onClick={(e) => e.stopPropagation()}>
+              <div className="zv-card-top">
+                <span className="zv-badge-pilot">Menu Akun</span>
+                <button type="button" className="zv-chip" onClick={() => setMenuTerbuka(false)}>Tutup</button>
+              </div>
+              <h2 className="zv-heading">{user?.email ? user.email : "Akun Zeevanna"}</h2>
+              <p className="zv-lead">
+                {user ? "Status sesi: Terhubung ke akun Zeevanna Digital & Service." : "Belum masuk akun. Kelola akses layanan, mitra, dan verifikasi di bawah ini."}
+              </p>
+              <div className="zv-info-block">
+                <h4>Navigasi Akun &amp; Portal</h4>
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "8px" }}>
+                  <button
+                    type="button"
+                    className="zv-chip"
+                    onClick={() => {
+                      if (typeof setPortalMode === "function") setPortalMode((m) => m === "partner" ? "customer" : "partner");
+                      setMenuTerbuka(false);
+                    }}
+                  >
+                    {typeof portalMode !== "undefined" && portalMode === "partner" ? "Kembali ke Mode Pelanggan" : "Buka Portal Mitra"}
+                  </button>
+                  <button
+                    type="button"
+                    className="zv-chip"
+                    onClick={() => {
+                      if (typeof setPortalMode === "function") setPortalMode((m) => m === "verify" ? "customer" : "verify");
+                      setMenuTerbuka(false);
+                    }}
+                  >
+                    {typeof portalMode !== "undefined" && portalMode === "verify" ? "Tutup Panel Verifikasi" : "Buka Panel Verifikasi"}
+                  </button>
+                  <button
+                    type="button"
+                    className="zv-chip"
+                    onClick={() => {
+                      setTabAktif("layanan-akses");
+                      setMenuTerbuka(false);
+                    }}
+                  >
+                    Ke Halaman Utama Layanan &amp; Akses
+                  </button>
+                </div>
+              </div>
+              <div className="zv-info-block">
+                <h4>Kanal Bantuan</h4>
+                <p>{typeof WHATSAPP_TAMPIL !== "undefined" ? WHATSAPP_TAMPIL : "Layanan Resmi Zeevanna"}</p>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
       {tabAktif === 'layanan-pelanggan' && (
         <div>
           <div className="zv-card-top">

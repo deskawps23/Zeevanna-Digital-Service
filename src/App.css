@@ -1019,3 +1019,44 @@ button.zv-tab {
   padding: 3px 10px;
   display: inline-block;
 }
+
+/* === RESPONSIVE LAPTOP & MOBILE ZV-TABS === */
+@media (min-width: 768px) {
+  .zv-tabs,
+  nav.zv-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .zv-tab,
+  button.zv-tab {
+    flex: 0 1 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    padding: 8px 16px !important;
+    border-radius: 999px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .zv-tabs,
+  nav.zv-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    gap: 8px !important;
+    padding-bottom: 4px !important;
+  }
+  .zv-tab,
+  button.zv-tab {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    white-space: nowrap !important;
+    min-height: 38px !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+  }
+}
