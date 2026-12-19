@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 
 const BASE = [
+  { nama: "Prambors FM", url: "https://masima.rastream.com/pramborsfm" },
   { nama: "I-Radio Jakarta", url: "https://n02.radiojar.com/4ywdgup3bnzuv" },
   { nama: "RRI Pro 3 KBRN", url: "https://stream.radiojar.com/8s5u5tpdtwzuv" },
-  { nama: "V Radio", url: "https://n02.radiojar.com/4ywdgup3bnzuv" },
 ];
 
 export default function RuangSantaiPlayer() {
@@ -26,7 +26,7 @@ export default function RuangSantaiPlayer() {
           .slice(0, 8)
           .map((s) => ({ nama: s.name || "Radio", url: s.url_resolved }));
         if (mapped.length) {
-          const merged = [...BASE, ...mapped.filter(m => !BASE.some(b => b.nama === m.nama))];
+          const merged = [...BASE, ...mapped.filter(m => !BASE.some(b => b.nama.trim().toLowerCase() === m.nama.trim().toLowerCase()))];
           setRadios(merged);
         }
       })
