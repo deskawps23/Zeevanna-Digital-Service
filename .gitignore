@@ -10,3 +10,4 @@ dist/
 Code Key.txt
 
 node_modules/
+.npm-cache/
