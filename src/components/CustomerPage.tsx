@@ -168,6 +168,17 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
     }
   };
 
+
+  const updateMapFromInputs = () => {
+    const asal = (document.getElementById("zv-jemput-asal") as HTMLInputElement | null)?.value.trim() || "";
+    const tujuan = (document.getElementById("zv-antar-tujuan") as HTMLInputElement | null)?.value.trim() || "";
+    const iframeEl = document.getElementById("zv-gmap-frame") as HTMLIFrameElement | null;
+    if (!iframeEl) return;
+    const lokasi = tujuan || asal || "Kabupaten Pandeglang, Banten";
+    const query = encodeURIComponent(lokasi.includes("Pandeglang") ? lokasi : `${lokasi}, Pandeglang`);
+    iframeEl.src = `https://maps.google.com/maps?q=${query}&z=13&output=embed`;
+  };
+
   return (
     <div className="py-12 lg:py-16 bg-[#1c050d]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -445,6 +456,7 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                   type="text"
                   placeholder="Contoh: Alun-alun Pandeglang / Cadasari"
                   onChange={(e) => {
+                    updateMapFromInputs();
                     const tujuanEl = document.getElementById("zv-antar-tujuan") as HTMLInputElement | null;
                     const asal = e.target.value.trim();
                     const tujuan = (tujuanEl?.value || "").trim();
@@ -467,6 +479,7 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                   type="text"
                   placeholder="Contoh: Majasari, Pandeglang"
                   onChange={(e) => {
+                    updateMapFromInputs();
                     const asalEl = document.getElementById("zv-jemput-asal") as HTMLInputElement | null;
                     const asal = (asalEl?.value || "").trim();
                     const tujuan = e.target.value.trim();
