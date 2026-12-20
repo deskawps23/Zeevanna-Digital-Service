@@ -181,8 +181,92 @@ export const INITIAL_SERVICE_UNITS: ServiceUnitRecord[] = [
     status: 'Uji Coba Internal',
     stage: 'upcoming',
   },
+  {
+    no: 8,
+    name: 'Jasa laundry (Be Laundry)',
+    categoryLabel: 'Jasa Laundry',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul setelah tahap awal',
+    summary: 'Layanan cuci dan perawatan pakaian Be Laundry yang akan menyusul secara bertahap.',
+  },
 ];
 
 export function formatRupiah(amount: number): string {
   return `Rp ${Math.round(amount).toLocaleString('id-ID')}`;
 }
+
+export interface SevenServiceItem {
+  no: number;
+  name: string;
+  categoryLabel: string;
+  availability: 'Aktif' | 'Segera Hadir';
+  coverageNote: string;
+  summary: string;
+}
+
+export const SEVEN_ZEEVANNA_SERVICES: SevenServiceItem[] = [
+  {
+    no: 1,
+    name: 'Vanna Jek (Ojol)',
+    categoryLabel: 'Ojol & Mobilitas Jarak',
+    availability: 'Aktif',
+    coverageNote: 'Seluruh Kab. Pandeglang · Tarif jarak & settlement harian',
+    summary: 'Layanan ojol dan pengantaran harian dengan tarif berbasis jarak dan penyelesaian harian.',
+  },
+  {
+    no: 2,
+    name: 'Zee Trika (Jasa Setrika)',
+    categoryLabel: 'Jasa Setrika',
+    availability: 'Aktif',
+    coverageNote: 'Pilot Zona 1 Kab. Pandeglang',
+    summary: 'Layanan setrika rapi untuk area Pilot Zona 1 Kabupaten Pandeglang.',
+  },
+  {
+    no: 3,
+    name: 'BI RApi (Jasa Housekeeping)',
+    categoryLabel: 'Jasa Housekeeping',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul setelah tahap awal',
+    summary: 'Layanan kerapian rumah dan ruangan yang akan menyusul secara bertahap.',
+  },
+  {
+    no: 4,
+    name: 'Lainufa Radio (Ruang Santai)',
+    categoryLabel: 'Ruang Santai · Audio & Siaran',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul bertahap di Ruang Santai',
+    summary: 'Kanal audio dan siaran santai yang terintegrasi di dalam Ruang Santai.',
+  },
+  {
+    no: 5,
+    name: 'Lari Sambil Belanja',
+    categoryLabel: 'Jualan online di Ruang Santai',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul di Ruang Santai',
+    summary: 'Etalase belanja dan jualan online santai di dalam ekosistem Ruang Santai.',
+  },
+  {
+    no: 6,
+    name: 'Gasha nitip',
+    categoryLabel: 'Jasa Iklan, UMKM & Jualan Online Mirip TikTok',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul di Ruang Santai',
+    summary: 'Promosi UMKM, jasa nitip/iklan, dan jualan online bergaya feed interaktif mirip TikTok.',
+  },
+  {
+    no: 7,
+    name: 'Dirham Pay',
+    categoryLabel: 'Pembayaran Digital',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul pada fase berikutnya',
+    summary: 'Rencana dukungan pembayaran digital terstruktur untuk transaksi layanan.',
+  },
+  {
+    no: 8,
+    name: 'Jasa laundry (Be Laundry)',
+    categoryLabel: 'Jasa Laundry',
+    availability: 'Segera Hadir',
+    coverageNote: 'Menyusul setelah tahap awal',
+    summary: 'Layanan cuci dan perawatan pakaian Be Laundry yang akan menyusul secara bertahap.',
+  },
+];

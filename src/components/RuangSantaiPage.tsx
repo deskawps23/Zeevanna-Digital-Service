@@ -1,3 +1,4 @@
+import { RuangSantaiTikTokFeed } from './RuangSantaiTikTokFeed';
 import { useEffect, useRef, useState } from 'react';
 import {
   Play,
@@ -942,6 +943,8 @@ export function RuangSantaiPage({
           </div>
         </div>
       </div>
-    </section>
+    
+        <RuangSantaiTikTokFeed />
+      </section>
   );
 }

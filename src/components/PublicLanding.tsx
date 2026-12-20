@@ -4,6 +4,8 @@ import { HomePage } from './HomePage';
 import { CustomerPage } from './CustomerPage';
 import { MitraPage } from './MitraPage';
 import { RuangSantaiPage } from './RuangSantaiPage';
+import { LegalCompliancePage } from './LegalCompliancePage';
+import { LayananAduanPage } from './LayananAduanPage';
 import { ProviderPage } from './ProviderPage';
 import { BigDataExecutivePage } from './BigDataExecutivePage';
 import { AuthModal } from './AuthModal';
@@ -180,6 +182,14 @@ export function PublicLanding() {
             onToggleSettlement={handleToggleSettlement}
           />
         )}
+        {activePage === 'legal-compliance' && (
+          <LegalCompliancePage onNavigate={setActivePage} />
+        )}
+
+        {activePage === 'layanan-aduan' && (
+          <LayananAduanPage onNavigate={setActivePage} />
+        )}
+
         {activePage === 'ruang-santai' && (
           <RuangSantaiPage
             session={session}

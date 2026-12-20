@@ -1,3 +1,4 @@
+import { MitraOrderBoard } from './MitraOrderBoard';
 import { useState, type FormEvent } from 'react';
 import { Plus, CheckCircle2, Clock } from 'lucide-react';
 import { formatRupiah } from '../data/zeevannaData';
@@ -288,6 +289,8 @@ export function MitraPage({ logs, onAddLog, onToggleSettlement }: MitraPageProps
           </div>
         </div>
       </div>
+    
+      <MitraOrderBoard />
     </div>
   );
 }

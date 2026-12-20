@@ -58,98 +58,27 @@ function TickerArtwork({ kind }) {
   );
 }
 
+export default LogoZeevanna;
+
 export function RunningTextBanner() {
-  const repeated = [...TICKER_ITEMS, ...TICKER_ITEMS];
+  const items = [
+    "Setrika — Pilot Zona 1 Pandeglang",
+    "Zeevanna jek — tarif per jarak",
+    "Cleaning service — rapi & terjadwal",
+    "Laundry — bersih & wangi",
+  ];
   return (
-    <div className="zv-strip" role="region" aria-label="Running text layanan">
-      <div className="zv-strip-rail">
-        {repeated.map((item, idx) => (
-          <span className="zv-strip-pill" key={`${item.key}-${idx}`}>
-            <TickerArtwork kind={item.kind} />
-            <span className="zv-strip-label">{item.text}</span>
-          </span>
-        ))}
+    <div className="zv-running-banner" role="region" aria-label="Informasi layanan Zeevanna Digital & Service">
+      <div className="zv-running-track">
+        {[0, 1].map((dup) =>
+          items.map((label, idx) => (
+            <span key={`${dup}-${idx}`} className="zv-running-item" aria-hidden={dup === 1 ? true : undefined}>
+              <span>{label}</span>
+              <span className="zv-running-dot" aria-hidden="true">•</span>
+            </span>
+          ))
+        )}
       </div>
     </div>
-  );
-}
-
-export default function LogoZeevanna({ subtitle = "Digital & Service" }) {
-  const wrapRef = useRef(null);
-  const [pointerTilt, setPointerTilt] = useState(null);
-  const [showV, setShowV] = useState(false);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setShowV((prev) => !prev);
-    }, 1500);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handlePointerMove = (event) => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const nx = (event.clientX - rect.left) / rect.width - 0.5;
-    const ny = (event.clientY - rect.top) / rect.height - 0.5;
-    setPointerTilt({
-      x: Number((-ny * 18).toFixed(1)),
-      y: Number((nx * 22).toFixed(1)),
-    });
-  };
-
-  const clearPointerTilt = () => setPointerTilt(null);
-
-  const rx = pointerTilt ? pointerTilt.x : 6;
-  const ry = pointerTilt ? pointerTilt.y : showV ? 14 : -14;
-
-  return (
-    <span
-      ref={wrapRef}
-      className="zv-logo-4d"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={clearPointerTilt}
-      style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}
-    >
-      <span
-        style={{
-          position: "relative",
-          width: "42px",
-          height: "42px",
-          borderRadius: "12px",
-          background: "#F9F6F2",
-          border: "1.5px solid rgba(109, 29, 58, 0.28)",
-          boxShadow: "0 6px 14px rgba(109, 29, 58, 0.18), inset 0 1px 0 rgba(255,255,255,0.85)",
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transform: `perspective(420px) rotateX(${rx}deg) rotateY(${ry}deg)`,
-          transition: "transform 280ms ease",
-          flexShrink: 0,
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "system-ui, -apple-system, sans-serif",
-            fontWeight: 900,
-            fontSize: "22px",
-            lineHeight: 1,
-            color: showV ? "#E8B8C8" : "#6D1D3A",
-            textShadow: showV
-              ? "0 2px 6px rgba(110, 75, 139, 0.35), -1px 1px 0 #6D1D3A"
-              : "0 2px 6px rgba(109, 29, 58, 0.28), 1px 1px 0 #E8B8C8",
-            userSelect: "none",
-          }}
-        >
-          {showV ? "V" : "Z"}
-        </span>
-      </span>
-
-      <span className="zv-logo-copy">
-        <span className="zv-logo-name">Zeevanna</span>
-        {subtitle ? <span className="zv-logo-tagline">{subtitle}</span> : null}
-      </span>
-    </span>
   );
 }

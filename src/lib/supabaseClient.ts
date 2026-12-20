@@ -480,3 +480,5 @@ export async function fetchProtectedRevenueShares(
     return { rows: [], error: 'Gagal mengambil data dari Supabase.' };
   }
 }
+
+export const supabaseClient = supabase;

@@ -4,7 +4,9 @@ export type PageId =
   | 'mitra'
   | 'ruang-santai'
   | 'penyedia'
-  | 'big-data';
+  | 'big-data'
+  | 'legal-compliance'
+  | 'layanan-aduan';
 
 export type PublicAccountRole = 'pelanggan' | 'mitra' | 'penyedia';
 export type ExecutiveRole = 'super_admin' | 'cfo';
@@ -93,4 +95,17 @@ export interface UpcomingInterestOption {
 
 export function isExecutiveRole(role?: AccountRole | null): role is ExecutiveRole {
   return role === 'super_admin' || role === 'cfo';
+}
+
+export interface ComplaintRecord {
+  id: string;
+  ticket_code: string;
+  reporter_role: 'pelanggan' | 'mitra' | 'penyedia';
+  reporter_name: string;
+  contact: string;
+  service_unit: string;
+  area_zone: string;
+  summary: string;
+  status: 'active';
+  created_at: string;
 }
