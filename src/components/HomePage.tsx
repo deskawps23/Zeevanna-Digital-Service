@@ -24,15 +24,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Zeevanna Digital &amp; Service · Pilot Zona 1 Kabupaten Pandeglang
               </p>
 
-              <h1
-                className="font-display font-bold tracking-tight text-[#f8ecec] leading-[1.12] mb-5"
-                style={{
-                  fontSize: 'clamp(2.25rem, 4vw, 3.5rem)',
-                  textWrap: 'balance',
-                }}
-              >
-                Galeri Layanan &amp; Promo Terpadu Zeevanna
-              </h1>
+              <div className="w-full overflow-hidden bg-[#2a0716]/60 border border-[#5b172f] rounded-lg py-3 mb-5">
+                <div className="zv-marquee whitespace-nowrap text-[#f8ecec] font-display font-bold tracking-tight text-lg sm:text-xl">
+                  Galeri Layanan &amp; Promo Terpadu Zeevanna &nbsp;•&nbsp; Zeevanna Jek &nbsp;•&nbsp; Jasa Setrika Uap &nbsp;•&nbsp; Be Laundry &nbsp;•&nbsp; Iam Pay &nbsp;•&nbsp; Layanan Mitra Pandeglang
+                </div>
+              </div>
 
               <p className="text-base sm:text-lg text-[#d6b6c0] leading-relaxed max-w-[58ch] mb-8">
                 Jelajahi koleksi promo dan layanan aktif kami—mulai dari{' '}
