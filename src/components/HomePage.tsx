@@ -16,7 +16,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div className="bg-[#1c050d]">
       {/* Hero Editorial — Tanpa tombol Daftar/Login di badan halaman */}
-      <section className="pt-10 pb-14 lg:pt-14 lg:pb-20 bg-gradient-to-b from-[#240611] via-[#2b0815] to-[#1c050d] border-b border-[#55162b]">
+      <style>{`
+  [data-theme="night"] section:first-of-type,
+  [data-theme="night"] section:first-of-type * {
+    color: #f8ecec !important;
+  }
+  [data-theme="night"] section:first-of-type .zv-promo-box {
+    background: transparent !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+`}</style>
+
+<section className="pt-10 pb-14 lg:pt-14 lg:pb-20 bg-gradient-to-b from-[#240611] via-[#2b0815] to-[#1c050d] border-b border-[#55162b]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center py-2">
