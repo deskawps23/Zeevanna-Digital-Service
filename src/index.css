@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Unified Zeevanna Palette: Burgundy, Rose/Pink & Bone/Putih Tulang (No Green) */
+  --color-burgundy-950: #1c050d;
+  --color-burgundy-900: #240611;
+  --color-burgundy-850: #2f0916;
+  --color-burgundy-800: #3b0a1a;
+  --color-burgundy-border: #55162b;
+  --color-rose-primary: #c2185b;
+  --color-rose-vivid: #e11d48;
+  --color-rose-soft: #f48fb1;
+  --color-bone: #f8ecec;
+  --color-bone-warm: #f6e7cb;
+  --color-bone-muted: #d6b6c0;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #1c050d;
+  --surface-section: #240611;
+  --surface-card: #2f0916;
+  --surface-elevated: #3b0a1a;
+  --border-subtle: rgba(244, 143, 177, 0.18);
+  --border-strong: rgba(244, 143, 177, 0.36);
+  --accent-rose: #c2185b;
+  --accent-crimson: #e11d48;
+  --accent-pink: #f48fb1;
+  --text-bone: #f8ecec;
+  --text-cream: #f6e7cb;
+  --text-muted: #d6b6c0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--text-bone);
+    background-color: var(--surface-canvas);
+  }
+
+  body {
+    background: linear-gradient(180deg, #1c050d 0%, #240611 45%, #1c050d 100%);
+    color: var(--text-bone);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes float-brand {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-brand {
+  animation: float-brand 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-card {
+  animation: float-card 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-card-delayed {
+  animation: float-card 5.8s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
