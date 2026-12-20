@@ -437,37 +437,76 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                   />
                 </div>
 
-                <div>
-                  <label htmlFor="bk-addr" className="block text-sm font-medium text-[#f8ecec] mb-1.5">
-                    {tab === 'jek' ? 'Titik Jemput & Tujuan' : 'Alamat Lengkap Penjemputan'}
-                  </label>
-                  <textarea
-                    id="bk-addr"
-                    rows={2}
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder={
-                      tab === 'jek'
-                        ? 'Contoh: Alun-alun Pandeglang → Majasari'
-                        : 'Nama jalan, RT/RW, patokan rumah'
+                <div className="space-y-2.5">
+              <div>
+                <label className="block text-xs font-medium text-[#f5d0dc] mb-1">Titik Jemput (Asal)</label>
+                <input
+                  id="zv-jemput-asal"
+                  type="text"
+                  placeholder="Contoh: Alun-alun Pandeglang / Cadasari"
+                  onChange={(e) => {
+                    const tujuanEl = document.getElementById("zv-antar-tujuan") as HTMLInputElement | null;
+                    const asal = e.target.value.trim();
+                    const tujuan = (tujuanEl?.value || "").trim();
+                    const combined = asal && tujuan ? `${asal} → ${tujuan}` : (asal || tujuan);
+                    const targetInput = document.querySelector("input[name=\"address_or_route\"]") as HTMLInputElement | null;
+                    if (targetInput) {
+                      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+                      setter?.call(targetInput, combined);
+                      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+                      targetInput.dispatchEvent(new Event("change", { bubbles: true }));
                     }
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-[#55162b] bg-[#1c050d] text-sm text-[#f8ecec] placeholder:text-[#a8828e] focus:outline-2 focus:outline-[#f48fb1]"
-                  />
+                  }}
+                  className="w-full rounded-lg bg-[#240611] border border-[#5b172f] px-3 py-2 text-xs text-white placeholder:text-[#c79eab]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-[#f5d0dc] mb-1">Titik Antar (Tujuan)</label>
+                <input
+                  id="zv-antar-tujuan"
+                  type="text"
+                  placeholder="Contoh: Majasari, Pandeglang"
+                  onChange={(e) => {
+                    const asalEl = document.getElementById("zv-jemput-asal") as HTMLInputElement | null;
+                    const asal = (asalEl?.value || "").trim();
+                    const tujuan = e.target.value.trim();
+                    const combined = asal && tujuan ? `${asal} → ${tujuan}` : (asal || tujuan);
+                    const targetInput = document.querySelector("input[name=\"address_or_route\"]") as HTMLInputElement | null;
+                    if (targetInput) {
+                      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+                      setter?.call(targetInput, combined);
+                      targetInput.dispatchEvent(new Event("input", { bubbles: true }));
+                      targetInput.dispatchEvent(new Event("change", { bubbles: true }));
+                    }
+                  }}
+                  className="w-full rounded-lg bg-[#240611] border border-[#5b172f] px-3 py-2 text-xs text-white placeholder:text-[#c79eab]"
+                />
+              </div>
+              <div className="pt-1 space-y-2">
+                <div className="text-[11px] text-[#e7b8c8]">
+                  Peta Kabupaten Pandeglang (Kaduhejo, Cadasari, Majasari, dll)
                 </div>
-
-                <div>
-                  <label htmlFor="bk-notes" className="block text-sm font-medium text-[#f8ecec] mb-1.5">
-                    Catatan <span className="text-[#a8828e] font-normal">(Opsional)</span>
-                  </label>
-                  <input
-                    id="bk-notes"
-                    type="text"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Contoh: Hanger terpisah atau jadwal jemput sore"
-                    className="w-full h-11 px-3.5 rounded-lg border border-[#55162b] bg-[#1c050d] text-sm text-[#f8ecec] placeholder:text-[#a8828e] focus:outline-2 focus:outline-[#f48fb1]"
-                  />
+                <iframe
+                  id="zv-gmap-frame"
+                  title="Peta Kabupaten Pandeglang"
+                  src="https://maps.google.com/maps?q=Kabupaten%20Pandeglang,%20Banten&z=10&output=embed"
+                  className="w-full h-52 rounded-lg border border-[#5b172f] bg-[#1a050c]"
+                  loading="lazy"
+                />
+                <div className="flex justify-end text-[11px]">
+                  <a
+                    id="zv-gmap-link"
+                    href="https://www.google.com/maps/place/Kabupaten+Pandeglang,+Banten"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#f5d0dc] underline"
+                  >
+                    Buka di Google Maps
+                  </a>
                 </div>
+              </div>
+              </div>
+            </div>
 
                 {error && (
                   <p className="text-xs font-medium text-[#f48fb1]" role="alert">
