@@ -505,7 +505,6 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                   </a>
                 </div>
               </div>
-              </div>
             </div>
 
                 {error && (
