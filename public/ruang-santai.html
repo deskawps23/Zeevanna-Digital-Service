@@ -1,171 +1,705 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ZEEVANNA • RUANG SANTAI</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: { sans: ['Inter', 'sans-serif'] },
-      colors: {
-        burgundy: { deep: '#1c050d', dark: '#3b0a1a', accent: '#880e4f' },
-        zeePink: { DEFAULT: '#c2185b', soft: '#f48fb1', pale: '#f8bbd0' },
-        bone: '#f8f4f0',
-      },
-    },
-  },
-};
-</script>
-<style>
-body { font-family: 'Inter', sans-serif; background: radial-gradient(circle at 18% 15%, rgba(194,24,91,0.18), transparent 45%), radial-gradient(circle at 82% 25%, rgba(106,27,154,0.14), transparent 42%), radial-gradient(circle at 50% 90%, rgba(136,14,79,0.25), transparent 50%), linear-gradient(155deg, #1c050d 0%, #2b0714 48%, #140309 100%); color: #f8f4f0; min-height: 100vh; }
-.app-shell { background: linear-gradient(180deg, rgba(248,244,240,0.98) 0%, rgba(238,231,226,0.98) 100%); box-shadow: 0 30px 75px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.14); }
-.ruang-santai-card { background: radial-gradient(circle at 92% 6%, rgba(194,24,91,0.34), transparent 42%), radial-gradient(circle at 8% 92%, rgba(123,31,162,0.2), transparent 46%), linear-gradient(160deg, #3b0a1a 0%, #1c050d 100%); border: 1px solid rgba(244,143,177,0.22); box-shadow: 0 22px 48px rgba(28,5,13,0.48), inset 0 1px 0 rgba(255,255,255,0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); position: relative; overflow: hidden; }
-.ruang-santai-card::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(248,187,208,0.08) 1px, transparent 1px); background-size: 16px 16px; pointer-events: none; }
-.glass-panel { background: radial-gradient(circle at 50% 0%, rgba(194,24,91,0.16), transparent 65%), rgba(28,5,13,0.52); border: 1px solid rgba(244,143,177,0.18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
-@keyframes pulse-live { 0% { box-shadow: 0 0 0 0 rgba(194,24,91,0.78); } 70% { box-shadow: 0 0 0 11px rgba(194,24,91,0); } 100% { box-shadow: 0 0 0 0 rgba(194,24,91,0); } }
-.badge-live { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); animation: pulse-live 1.8s infinite; }
-@keyframes blink-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
-.live-dot { animation: blink-dot 1.4s ease-in-out infinite; }
-@keyframes eq-bar-anim { 0%, 100% { height: 6px; } 50% { height: 22px; } }
-.eq-container { display: flex; align-items: flex-end; gap: 4px; height: 24px; }
-.eq-bar { width: 4px; height: 6px; border-radius: 9999px; background: linear-gradient(to top, #c2185b, #f8bbd0); transition: height 0.25s ease; }
-.eq-playing .eq-bar { animation: eq-bar-anim 0.9s ease-in-out infinite; }
-.eq-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.75s; }
-.eq-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 1.05s; }
-.eq-playing .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.85s; }
-@keyframes wave-move { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-.progress-wave { background: linear-gradient(90deg, #3b0a1a 0%, #c2185b 35%, #f8bbd0 50%, #c2185b 65%, #3b0a1a 100%); background-size: 200% 100%; }
-.progress-wave.playing { animation: wave-move 2.5s linear infinite; }
-@keyframes panel-fade-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.tab-panel-active { animation: panel-fade-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.tab-pill { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-.tab-pill.active { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); border-color: #f48fb1; color: #f8f4f0; box-shadow: 0 6px 16px rgba(194,24,91,0.42); }
-.channel-pill { background: rgba(255,255,255,0.07); border: 1px solid rgba(248,187,208,0.14); color: #f8f4f0; transition: all 0.24s cubic-bezier(0.4, 0, 0.2, 1); }
-.channel-pill:hover { background: rgba(255,255,255,0.15); border-color: rgba(244,143,177,0.4); transform: translateY(-1.5px); }
-.channel-pill:active { transform: scale(0.95); }
-.channel-pill.active { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); border-color: #f48fb1; color: #ffffff; box-shadow: 0 0 18px rgba(244,143,177,0.48), 0 6px 14px rgba(136,14,79,0.4); }
-@keyframes soft-glow { 0%, 100% { box-shadow: 0 6px 18px rgba(194,24,91,0.35), 0 0 0 0 rgba(244,143,177,0.2); } 50% { box-shadow: 0 8px 24px rgba(194,24,91,0.58), 0 0 14px 2px rgba(244,143,177,0.38); } }
-.btn-glow-soft { background: linear-gradient(135deg, #c2185b 0%, #880e4f 100%); animation: soft-glow 2.4s ease-in-out infinite; }
-.custom-scroll::-webkit-scrollbar { width: 4px; }
-.custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 9999px; }
-.custom-scroll::-webkit-scrollbar-thumb { background: rgba(244,143,177,0.35); border-radius: 9999px; }
-</style>
-</head>
-<body class="flex items-center justify-center p-3 sm:p-6">
-<main class="app-shell w-full max-w-[420px] rounded-[2rem] p-3 sm:p-4 flex flex-col gap-3">
-<div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs font-semibold text-bone bg-burgundy-dark/95 border border-zeePink-soft/50 shadow-xl backdrop-blur-md transition-all" role="status" aria-live="polite"></div>
-<section class="ruang-santai-card rounded-[1.75rem] p-4 sm:p-5 text-bone">
-<header class="relative z-10 flex items-center justify-between gap-3 mb-4">
-<div class="min-w-0">
-<p class="text-[10px] font-bold tracking-[0.2em] text-zeePink-soft uppercase truncate">ZEEVANNA • RUANG SANTAI</p>
-<h1 class="text-xl font-extrabold text-bone leading-tight tracking-tight mt-0.5">Santai &amp; Live</h1>
-</div>
-<span class="badge-live shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider text-white uppercase select-none"><span class="live-dot w-2 h-2 rounded-full bg-white"></span>LIVE</span>
-</header>
-<nav class="relative z-10 grid grid-cols-3 gap-2 mb-4" aria-label="Tab Ruang Santai">
-<button type="button" data-tab="santai" class="tab-pill active px-2.5 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/10 text-bone hover:bg-white/20 active:scale-95">Santai</button>
-<button type="button" data-tab="desk" class="tab-pill px-2.5 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/10 text-bone hover:bg-white/20 active:scale-95">Desk aWW</button>
-<button type="button" data-tab="trika" class="tab-pill px-2.5 py-2 rounded-full text-xs font-semibold border border-white/15 bg-white/10 text-bone hover:bg-white/20 active:scale-95">Zee Trika</button>
-</nav>
-<div id="tab-santai" class="relative z-10 tab-panel-active space-y-4">
-<div class="glass-panel rounded-2xl p-4 text-center">
-<p class="text-[10px] font-bold tracking-[0.22em] text-zeePink-pale uppercase mb-1">RUANG SANTAI MUSIK</p>
-<div class="flex items-center justify-center gap-3 my-2">
-<div id="eqVisualizer" class="eq-container eq-playing" aria-hidden="true"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
-<h2 id="nowPlayingTitle" class="text-xl font-bold text-bone tracking-tight truncate max-w-[210px]">Lofi Senja</h2>
-</div>
-<p id="nowPlayingStatus" class="text-[11px] text-gray-300/85 mb-3">Sedang diputar • Streaming audio</p>
-<div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mb-4"><div id="progressWave" class="progress-wave playing h-full w-full rounded-full"></div></div>
-<div class="flex items-center justify-center gap-5">
-<button id="btnPrev" type="button" aria-label="Kanal Sebelumnya" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-bone hover:bg-white/20 active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg></button>
-<button id="btnPlayPause" type="button" aria-label="Putar atau Jeda" class="w-14 h-14 rounded-full flex items-center justify-center text-white bg-gradient-to-br from-zeePink to-burgundy-accent shadow-[0_10px_24px_rgba(194,24,91,0.48)] border border-zeePink-soft/40 hover:scale-105 active:scale-95 transition"><svg id="iconPause" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.5" /><rect x="14" y="4" width="4" height="16" rx="1.5" /></svg><svg id="iconPlay" class="w-6 h-6 ml-0.5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 001.52.85l11-6.86a1 1 0 000-1.7l-11-6.86A1 1 0 008 5.14z" /></svg></button>
-<button id="btnNext" type="button" aria-label="Kanal Berikutnya" class="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-bone hover:bg-white/20 active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg></button>
-</div>
-</div>
-<div>
-<div class="flex items-center justify-between mb-2 px-1"><span class="text-[11px] font-semibold tracking-wider text-gray-300 uppercase">Pilih Kanal &amp; Radio</span><span class="text-[10px] font-medium text-zeePink-pale">12 kanal</span></div>
-<div id="channelGrid" class="grid grid-cols-2 gap-2.5 max-h-[245px] overflow-y-auto pr-1 custom-scroll"></div>
-</div>
-</div>
-<div id="tab-desk" class="relative z-10 hidden space-y-3.5">
-<div class="flex items-stretch gap-2.5">
-<div class="glass-panel flex-1 rounded-2xl p-4 flex flex-col items-center justify-center text-center min-h-[155px] relative overflow-hidden"><div class="absolute inset-0 bg-gradient-to-br from-zeePink/15 via-transparent to-purple-800/20 pointer-events-none"></div><span class="relative text-4xl font-extrabold tracking-widest text-amber-300 drop-shadow-md">aWW</span><p class="relative text-[11px] text-bone/90 mt-2 leading-snug">Slot video live (isi link YouTube Live)</p></div>
-<div class="flex flex-col items-center justify-center gap-3 shrink-0 w-14">
-<button id="btnLike" type="button" aria-label="Suka" class="w-12 h-12 rounded-full bg-bone/95 border border-zeePink-soft/40 text-burgundy-dark flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition"><svg id="heartIcon" class="w-5 h-5 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></button>
-<span id="likeCount" class="-mt-2 px-2 py-0.5 rounded-full bg-burgundy-deep/90 border border-zeePink-soft/30 text-[11px] font-bold text-bone shadow-sm">128</span>
-<button id="btnCart" type="button" aria-label="Keranjang" class="w-12 h-12 rounded-full bg-bone/95 border border-zeePink-soft/40 text-burgundy-dark flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 7h11L17 13M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" /></svg></button>
-</div>
-</div>
-<div class="rounded-2xl bg-bone/95 text-burgundy-deep p-4 shadow-lg border border-zeePink-pale/60 space-y-2.5">
-<p class="text-[10px] font-bold tracking-[0.2em] text-zeePink uppercase">PRODUK PINNED • LIVE</p>
-<h3 class="text-base font-extrabold text-burgundy-dark leading-tight">Parfum aWW Signature</h3>
-<div class="flex flex-wrap items-baseline gap-2"><span class="text-lg font-extrabold text-burgundy-dark">Rp 89.000</span><span class="text-xs text-gray-500 line-through">Rp 129.000</span><span class="text-[11px] font-semibold text-gray-600 bg-gray-200/80 px-2 py-0.5 rounded-full">Stok 18</span></div>
-<button id="btnBuyVanna" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-zeePink to-burgundy-accent shadow-md hover:brightness-110 active:scale-95 transition">Beli via Vanna Pay</button>
-</div>
-<div class="grid grid-cols-3 gap-2">
-<button type="button" class="quick-chip px-2 py-2 rounded-full text-[11px] font-semibold bg-white/10 border border-zeePink-pale/25 text-bone hover:bg-white/20 active:scale-95 transition truncate">Parfum aWW</button>
-<button type="button" class="quick-chip px-2 py-2 rounded-full text-[11px] font-semibold bg-white/10 border border-zeePink-pale/25 text-bone hover:bg-white/20 active:scale-95 transition truncate">Bundling Laundry</button>
-<button type="button" class="quick-chip px-2 py-2 rounded-full text-[11px] font-semibold bg-white/10 border border-zeePink-pale/25 text-bone hover:bg-white/20 active:scale-95 transition truncate">Hijab Voal</button>
-</div>
-<form id="commentForm" class="flex items-center w-full gap-2 pt-0.5">
-<input id="commentInput" type="text" placeholder="Tulis komentar live..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-full text-xs bg-white/95 text-burgundy-deep placeholder:text-gray-400 border border-zeePink-pale/50 focus:outline-none focus:ring-2 focus:ring-zeePink" />
-<button type="submit" class="shrink-0 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-zeePink to-burgundy-accent shadow-md hover:brightness-110 active:scale-95 transition">Kirim</button>
-</form>
-</div>
-<div id="tab-trika" class="relative z-10 hidden">
-<div class="glass-panel rounded-2xl p-5 text-center space-y-3">
-<p class="text-[10px] font-bold tracking-[0.2em] text-amber-300 uppercase">HOT LIVE • ZONA 1 PANDEGLANG</p>
-<h2 class="text-xl font-extrabold text-bone tracking-tight">Setrika Rapi &amp; Wangi</h2>
-<p class="text-xs text-gray-200/90 leading-relaxed">Reguler <span class="font-semibold text-bone">Rp 6.000/kg</span> • Express <span class="font-semibold text-bone">Rp 9.000/kg</span> • Wangi premium <span class="font-semibold text-zeePink-pale">+Rp 2.000/kg</span></p>
-<div class="pt-2"><button id="btnOrderTrika" type="button" class="btn-glow-soft px-6 py-2.5 rounded-full text-xs font-bold text-white hover:brightness-110 active:scale-95 transition">Pesan Setrika</button></div>
-</div>
-</div>
-</section>
-<footer class="px-2 pt-0.5 pb-1 text-center">
-<p class="text-[10px] leading-relaxed text-gray-600 font-medium">created design &amp; development by <span class="font-bold text-burgundy-dark">deskawps</span> Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world</p>
-</footer>
-<audio id="radioAudio" preload="none" crossorigin="anonymous"></audio>
-</main>
-<script>
-const channels = [
-  { nama: "Lofi Senja", url: "https://ice1.somafm.com/groovesalad-128-mp3" },
-  { nama: "Fokus Kerja", url: "https://ice1.somafm.com/lush-128-mp3" },
-  { nama: "Tidur Nyenyak", url: "https://ice1.somafm.com/dronezone-128-mp3" },
-  { nama: "Kopi Pagi", url: "https://ice1.somafm.com/indiepop-128-mp3" },
-  { nama: "I-Radio Jakarta", url: "https://n04.radiojar.com/4ywdgup3bnzuv?rj-ttl=5&rj-tok=AAABk6fY0u0A2xYw0u3hVd8h7w" },
-  { nama: "Suara Giri 98.4 FM", url: "https://streaming.suaragiri.fm:8000/stream" },
-  { nama: "Wijaya FM 103.5 FM", url: "https://streaming.wijayafm.com:8000/stream" },
-  { nama: "Retjo Buntung 99.4", url: "https://stream.retjobuntung.co.id:8000/stream" },
-  { nama: "V Radio", url: "https://stream.radiojar.com/4ywdgup3bnzuv" },
-  { nama: "RRI Pro 3 KBRN", url: "https://streaming.rri.co.id:9012/rripro3kbrn.mp3" },
-  { nama: "Iradio FM", url: "https://stream.radiojar.com/4ywdgup3bnzuv" },
-  { nama: "SB FM tembang kena", url: "https://stream.sbfm.id:8000/stream" }
-];
-let activeChannelIndex = 0, isPlaying = true, isLiked = false, likeTotal = 128, toastTimer = null;
-const toastBanner = document.getElementById('toastBanner'), channelGrid = document.getElementById('channelGrid'), nowPlayingTitle = document.getElementById('nowPlayingTitle'), nowPlayingStatus = document.getElementById('nowPlayingStatus'), eqVisualizer = document.getElementById('eqVisualizer'), progressWave = document.getElementById('progressWave'), btnPlayPause = document.getElementById('btnPlayPause'), iconPlay = document.getElementById('iconPlay'), iconPause = document.getElementById('iconPause'), btnPrev = document.getElementById('btnPrev'), btnNext = document.getElementById('btnNext');
-function showToast(m){ toastBanner.textContent = m; toastBanner.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>toastBanner.classList.add('hidden'), 2200); }
-function renderChannels(){ channelGrid.innerHTML=''; channels.forEach((name, idx)=>{ const btn=document.createElement('button'); btn.type='button'; btn.className='channel-pill px-3 py-2.5 rounded-full text-[11.5px] font-semibold text-center truncate w-full '+(idx===activeChannelIndex?'active':''); btn.textContent=name; btn.title=name; btn.addEventListener('click', ()=>{ activeChannelIndex=idx; isPlaying=true; updatePlayerUI(); renderChannels(); }); channelGrid.appendChild(btn); }); }
-function updatePlayerUI(){ nowPlayingTitle.textContent=channels[activeChannelIndex]; if(isPlaying){ eqVisualizer.classList.add('eq-playing'); progressWave.classList.add('playing'); iconPause.classList.remove('hidden'); iconPlay.classList.add('hidden'); nowPlayingStatus.textContent='Sedang diputar • Streaming audio'; } else { eqVisualizer.classList.remove('eq-playing'); progressWave.classList.remove('playing'); iconPause.classList.add('hidden'); iconPlay.classList.remove('hidden'); nowPlayingStatus.textContent='Dijeda • Ketuk putar untuk melanjutkan'; } }
-btnPlayPause.addEventListener('click', ()=>{ isPlaying=!isPlaying; updatePlayerUI(); });
-btnPrev.addEventListener('click', ()=>{ activeChannelIndex=(activeChannelIndex-1+channels.length)%channels.length; isPlaying=true; updatePlayerUI(); renderChannels(); });
-btnNext.addEventListener('click', ()=>{ activeChannelIndex=(activeChannelIndex+1)%channels.length; isPlaying=true; updatePlayerUI(); renderChannels(); });
-const tabButtons=document.querySelectorAll('.tab-pill');
-const tabPanels={ santai:document.getElementById('tab-santai'), desk:document.getElementById('tab-desk'), trika:document.getElementById('tab-trika') };
-tabButtons.forEach((btn)=>{ btn.addEventListener('click', ()=>{ const target=btn.getAttribute('data-tab'); tabButtons.forEach((b)=>b.classList.remove('active')); btn.classList.add('active'); Object.entries(tabPanels).forEach(([key,panel])=>{ if(key===target){ panel.classList.remove('hidden'); panel.classList.remove('tab-panel-active'); void panel.offsetWidth; panel.classList.add('tab-panel-active'); } else { panel.classList.add('hidden'); panel.classList.remove('tab-panel-active'); } }); }); });
-const btnLike=document.getElementById('btnLike'), heartIcon=document.getElementById('heartIcon'), likeCount=document.getElementById('likeCount');
-btnLike.addEventListener('click', ()=>{ isLiked=!isLiked; likeTotal+=isLiked?1:-1; likeCount.textContent=String(likeTotal); heartIcon.classList.toggle('text-zeePink', isLiked); });
-document.getElementById('btnCart').addEventListener('click', ()=>showToast('Membuka keranjang Desk aWW'));
-document.getElementById('btnBuyVanna').addEventListener('click', ()=>showToast('Parfum aWW Signature dipilih via Vanna Pay'));
-document.querySelectorAll('.quick-chip').forEach((chip)=>chip.addEventListener('click', ()=>showToast('Produk cepat: '+chip.textContent.trim())));
-document.getElementById('commentForm').addEventListener('submit', (e)=>{ e.preventDefault(); const input=document.getElementById('commentInput'); const text=input.value.trim(); if(!text) return; showToast('Komentar terkirim: "'+text+'"'); input.value=''; });
-document.getElementById('btnOrderTrika').addEventListener('click', ()=>showToast('Membuka pesanan Setrika Rapi & Wangi'));
-renderChannels(); updatePlayerUI();
-</script>
-</body>
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZEEVANNA • RUANG SANTAI — Pemutar Audio &amp; Kanal Siaran Terpadu</title>
+    <meta
+      name="description"
+      content="ZEEVANNA • RUANG SANTAI (deskawpsid.web.app) dengan satu pemutar audio terpadu untuk kanal suasana lembut dan daftar kanal radio siaran."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-deep: #1c050d;
+        --bg-section: #240611;
+        --bg-card: #2f0916;
+        --bg-elevated: #3b0a1a;
+        --border-subtle: #55162b;
+        --accent-rose: #c2185b;
+        --accent-crimson: #e11d48;
+        --accent-pink: #f48fb1;
+        --text-bone: #f8ecec;
+        --text-cream: #f6e7cb;
+        --text-muted: #d6b6c0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+        color: var(--text-bone);
+        background: linear-gradient(180deg, #1c050d 0%, #240611 55%, #1c050d 100%);
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3 {
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        margin: 0;
+      }
+
+      .font-mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(28, 5, 13, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .topbar-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-cream);
+        text-decoration: none;
+      }
+
+      .nav-back {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        background: var(--accent-rose);
+        color: var(--text-bone);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .nav-back:hover {
+        background: var(--accent-crimson);
+      }
+
+      .page-wrap {
+        flex: 1;
+        width: 100%;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 2rem 1rem 3rem;
+      }
+
+      .unified-shell {
+        border: 1px solid var(--border-subtle);
+        border-radius: 1.5rem;
+        background: rgba(47, 9, 22, 0.78);
+        overflow: hidden;
+      }
+
+      .shell-header {
+        padding: 1.5rem 1.75rem;
+        border-bottom: 1px solid rgba(85, 22, 43, 0.85);
+        background: rgba(36, 6, 17, 0.75);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+      }
+
+      .kicker {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent-pink);
+        margin-bottom: 0.45rem;
+      }
+
+      .headline {
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        color: var(--text-bone);
+        line-height: 1.15;
+      }
+
+      .subhead {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        max-width: 44ch;
+        line-height: 1.55;
+      }
+
+      .shell-body {
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .player-box {
+        border: 1px solid var(--border-subtle);
+        border-radius: 1rem;
+        background: var(--bg-deep);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .player-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .meta {
+        font-size: 0.8rem;
+        color: var(--accent-pink);
+        margin-bottom: 0.35rem;
+      }
+
+      .channel-title {
+        font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+        color: var(--text-cream);
+      }
+
+      .channel-desc {
+        margin: 0.45rem 0 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        max-width: 60ch;
+        line-height: 1.55;
+      }
+
+      .state {
+        font-size: 0.8rem;
+        color: var(--accent-pink);
+      }
+
+      .equalizer {
+        height: 64px;
+        border-radius: 0.75rem;
+        background: var(--bg-section);
+        border: 1px solid var(--border-subtle);
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: flex-end;
+        gap: 0.3rem;
+      }
+
+      .eq-bar {
+        flex: 1;
+        border-radius: 2px;
+        background: var(--border-subtle);
+        height: 22%;
+        transition: height 260ms ease, background 260ms ease;
+      }
+
+      .eq-bar.active {
+        background: linear-gradient(180deg, #f48fb1 0%, #e11d48 55%, #c2185b 100%);
+      }
+
+      .notice {
+        display: none;
+        border-radius: 0.75rem;
+        border: 1px solid rgba(225, 29, 72, 0.5);
+        background: var(--bg-card);
+        padding: 0.75rem 1rem;
+        font-size: 0.82rem;
+        color: var(--text-bone);
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .notice.show {
+        display: flex;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(85, 22, 43, 0.8);
+      }
+
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 42px;
+        padding: 0 1.15rem;
+        border-radius: 0.55rem;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-section);
+        color: var(--text-cream);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background: var(--bg-elevated);
+      }
+
+      .btn-primary {
+        border: none;
+        background: var(--accent-rose);
+        color: var(--text-bone);
+        padding: 0 1.4rem;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-crimson);
+      }
+
+      .volume-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 210px;
+      }
+
+      input[type="range"] {
+        flex: 1;
+        accent-color: var(--accent-crimson);
+        cursor: pointer;
+      }
+
+      .tabs-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .tabs {
+        display: inline-flex;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-deep);
+      }
+
+      .tab-btn {
+        padding: 0.45rem 0.9rem;
+        border: none;
+        border-radius: 0.45rem;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: var(--accent-rose);
+        color: var(--text-bone);
+      }
+
+      .channel-grid {
+        display: grid;
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+
+      @media (min-width: 640px) {
+        .channel-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .channel-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      .channel-card {
+        text-align: left;
+        padding: 1rem;
+        border-radius: 0.85rem;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-section);
+        color: var(--text-muted);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.65rem;
+      }
+
+      .channel-card:hover {
+        border-color: rgba(244, 143, 177, 0.55);
+        color: var(--text-bone);
+      }
+
+      .channel-card.active {
+        background: var(--bg-elevated);
+        border-color: var(--accent-crimson);
+        color: var(--text-bone);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.74rem;
+        color: var(--accent-pink);
+      }
+
+      .card-name {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--text-cream);
+      }
+
+      .card-sub {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 0.15rem;
+      }
+
+      footer {
+        background: #16030a;
+        border-top: 1px solid var(--border-subtle);
+        padding: 1.5rem 1rem;
+        color: #d6b6c0;
+        font-size: 0.82rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="brand">Zeevanna</a>
+        <a href="/" class="nav-back">Kembali ke Halaman Utama</a>
+      </div>
+    </header>
+
+    <main class="page-wrap">
+      <section id="ruang-santai" class="unified-shell" aria-label="Zeevanna Ruang Santai Terpadu">
+        <div class="shell-header">
+          <div>
+            <div class="kicker">ZEEVANNA • RUANG SANTAI</div>
+            <h1 class="headline">Pemutar Audio &amp; Kanal Siaran Terpadu</h1>
+          </div>
+          <p class="subhead">
+            Pilih kanal suasana lembut atau daftar radio siaran dalam satu kontrol aktif yang sinkron.
+          </p>
+        </div>
+
+        <div class="shell-body">
+          <div class="player-box">
+            <div class="player-top">
+              <div>
+                <div class="meta" id="active-meta">Kanal Suasana · Akustik &amp; Lo-Fi · 74 BPM</div>
+                <h2 class="channel-title" id="active-name">Senja Hangat</h2>
+                <p class="channel-desc" id="active-desc">
+                  Alunan nada hangat untuk menemani sore sembari menunggu cucian rapi.
+                </p>
+              </div>
+              <div class="state font-mono" id="playback-state">Siap Diputar</div>
+            </div>
+
+            <div class="equalizer" id="equalizer" aria-hidden="true"></div>
+
+            <div class="notice" id="stream-notice">
+              <span id="notice-text"></span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="btn-fallback-ambient" style="height:34px;font-size:0.78rem;">Putar Suasana Serupa</button>
+                <a class="btn" id="notice-link" target="_blank" rel="noopener noreferrer" style="height:34px;font-size:0.78rem;">Siaran Resmi</a>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="btn-group">
+                <button type="button" class="btn" id="btn-prev" aria-label="Kanal sebelumnya">Sebelumnya</button>
+                <button type="button" class="btn btn-primary" id="btn-toggle-play">Putar Suasana</button>
+                <button type="button" class="btn" id="btn-next" aria-label="Kanal berikutnya">Berikutnya</button>
+              </div>
+
+              <div class="volume-wrap">
+                <button type="button" class="btn" id="btn-mute" style="height:38px;padding:0 0.75rem;font-size:0.76rem;">Bisukan</button>
+                <input type="range" id="volume-range" min="0" max="1" step="0.05" value="0.5" aria-label="Volume Ruang Santai" />
+                <span class="font-mono" id="volume-label" style="font-size:0.78rem;color:#f6e7cb;min-width:2.6rem;text-align:right;">50%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tabs-bar">
+            <h3>Pilih Kanal Suasana &amp; Radio Siaran</h3>
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-filter="all">Semua (14)</button>
+              <button type="button" class="tab-btn" data-filter="ambient">Suasana (6)</button>
+              <button type="button" class="tab-btn" data-filter="radio">Radio (8)</button>
+            </div>
+          </div>
+
+          <div class="channel-grid" id="channel-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="radio-audio" preload="none"></audio>
+
+    <footer>
+      created design &amp; development by deskawps Zeevanna digital &amp; service - ASAS, inc. - ASAS group global world
+    </footer>
+
+    <script>
+      const CHANNELS = [
+        { id: 'senja-lofi', kind: 'ambient', name: 'Senja Hangat', sub: 'Akustik & Lo-Fi', badge: '74 BPM', desc: 'Alunan nada hangat untuk menemani sore sembari menunggu cucian rapi.', freq: 196, harm: 293.66 },
+        { id: 'kopi-pagi', kind: 'ambient', name: 'Kopi Pagi', sub: 'Instrumental Tenang', badge: '82 BPM', desc: 'Harmoni lembut bernuansa pagi agar fokus bekerja dari rumah atau kedai.', freq: 220, harm: 329.63 },
+        { id: 'hujan-ringan', kind: 'ambient', name: 'Hujan Ringan', sub: 'Suasana Alam', badge: 'Ambient', desc: 'Derau hujan halus yang menenangkan pikiran setelah aktivitas padat.', freq: 146.83, harm: 220 },
+        { id: 'malam-kota', kind: 'ambient', name: 'Malam Kota', sub: 'Jazz Lembut', badge: '68 BPM', desc: 'Nuansa santai malam hari untuk menemani perjalanan pulang Zeevanna Jek.', freq: 174.61, harm: 261.63 },
+        { id: 'fokus-digital', kind: 'ambient', name: 'Ruang Kerja', sub: 'Minimal Synth', badge: '90 BPM', desc: 'Latar suara minimalis tanpa lirik untuk produktivitas & desain UMKM.', freq: 164.81, harm: 246.94 },
+        { id: 'istirahat', kind: 'ambient', name: 'Rehat Sejenak', sub: 'Relaksasi', badge: 'Slow', desc: 'Frekuensi rendah yang halus untuk melepas lelah sejenak.', freq: 130.81, harm: 196 },
+        { id: 'radio-iradio-jakarta', kind: 'radio', name: 'I-Radio Jakarta', sub: '89.6 FM · Pop Indonesia', badge: 'Live FM', desc: 'Siaran musik Indonesia terbaik menemani waktu santai.', freq: 196, harm: 293.66, streamUrl: 'https://stream.radiojar.com/4ywdgup3bnzuv', officialUrl: 'https://onlineradiobox.com/id/iradio/' },
+        { id: 'radio-suara-giri', kind: 'radio', name: 'Suara Giri 98.4 FM', sub: '98.4 FM · Gresik', badge: '98.4 FM', desc: 'Kanal hiburan dan lagu populer Jawa Timur.', freq: 185, harm: 277.18, streamUrl: 'http://streaming.girifm.com:8010/;stream.mp3', officialUrl: 'https://zeno.fm/radio/suara-giri-fm-98-4/' },
+        { id: 'radio-wijaya', kind: 'radio', name: 'Wijaya FM 103.5 FM', sub: '103.5 FM · Surabaya', badge: '103.5 FM', desc: 'Siaran musik hits dan informasi ringan dari Surabaya.', freq: 207.65, harm: 311.13, officialUrl: 'https://zeno.fm/radio/wijaya-103-5-fm-langsung/' },
+        { id: 'radio-retjo-buntung', kind: 'radio', name: 'Retjo Buntung 99.4', sub: '99.4 FM · Yogyakarta', badge: '99.4 FM', desc: 'Bincang santai, budaya, dan lagu pilihan Yogyakarta.', freq: 174.61, harm: 261.63, officialUrl: 'https://zeno.fm/radio/retjo-buntung-99-4-fm/' },
+        { id: 'radio-v-radio', kind: 'radio', name: 'V Radio', sub: '106.6 FM · Jakarta', badge: '106.6 FM', desc: 'Hiburan modern dan lagu pilihan masa kini.', freq: 220, harm: 329.63, streamUrl: 'http://202.147.199.100:8000/;stream.nsv', officialUrl: 'https://onlineradiobox.com/id/vradio/' },
+        { id: 'radio-rri-pro3', kind: 'radio', name: 'RRI Pro 3 KBRN', sub: 'Jaringan Berita Nasional', badge: 'KBRN', desc: 'Informasi nasional dan warta langsung dari RRI Pro 3.', freq: 164.81, harm: 246.94, streamUrl: 'http://pvstreaming.rri.co.id:9014/kbrn.mp3', officialUrl: 'https://rri.co.id/streaming' },
+        { id: 'radio-iradio-fm', kind: 'radio', name: 'Iradio FM', sub: 'Musik Indonesia Nonstop', badge: 'Live FM', desc: 'Pilihan lagu pop dan akustik nusantara.', freq: 196, harm: 246.94, streamUrl: 'https://stream.radiojar.com/4ywdgup3bnzuv', officialUrl: 'https://onlineradiobox.com/id/iradio/' },
+        { id: 'radio-sb-fm', kind: 'radio', name: 'SB FM tembang kena', sub: 'Parepare · Tembang Kenangan', badge: 'Kenangan', desc: 'Lagu-lagu kenangan era 80-an hingga 90-an.', freq: 146.83, harm: 220, officialUrl: 'https://onlineradiobox.com/id/sbfmparepare/' }
+      ];
+
+      let filter = 'all';
+      let active = CHANNELS[0];
+      let isPlaying = false;
+      let isMuted = false;
+      let mode = 'idle';
+      let volume = 0.5;
+      let elapsed = 0;
+      let timer = null;
+      let audioCtx = null;
+      let gainNode = null;
+      let oscs = [];
+      let noiseNode = null;
+
+      const audioEl = document.getElementById('radio-audio');
+      const eqEl = document.getElementById('equalizer');
+      const eqHeights = [38, 62, 48, 84, 54, 92, 66, 44, 78, 58, 88, 50, 72, 40, 82, 60, 74, 46, 68, 52];
+      eqHeights.forEach(() => {
+        const b = document.createElement('span');
+        b.className = 'eq-bar';
+        eqEl.appendChild(b);
+      });
+      const eqBars = Array.from(eqEl.children);
+
+      const gridEl = document.getElementById('channel-grid');
+      const metaEl = document.getElementById('active-meta');
+      const nameEl = document.getElementById('active-name');
+      const descEl = document.getElementById('active-desc');
+      const stateEl = document.getElementById('playback-state');
+      const btnPlay = document.getElementById('btn-toggle-play');
+      const btnMute = document.getElementById('btn-mute');
+      const volRange = document.getElementById('volume-range');
+      const volLabel = document.getElementById('volume-label');
+      const noticeEl = document.getElementById('stream-notice');
+      const noticeText = document.getElementById('notice-text');
+      const noticeLink = document.getElementById('notice-link');
+
+      function stopAmbient() {
+        oscs.forEach((o) => { try { o.stop(); o.disconnect(); } catch (e) {} });
+        oscs = [];
+        if (noiseNode) { try { noiseNode.stop(); noiseNode.disconnect(); } catch (e) {} noiseNode = null; }
+      }
+
+      function stopStream() {
+        try { audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load(); } catch (e) {}
+      }
+
+      function stopAll() {
+        stopAmbient();
+        stopStream();
+        if (timer) { clearInterval(timer); timer = null; }
+        isPlaying = false;
+        mode = 'idle';
+      }
+
+      function startAmbient(ch) {
+        stopStream();
+        stopAmbient();
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (!gainNode) { gainNode = audioCtx.createGain(); gainNode.connect(audioCtx.destination); }
+        gainNode.gain.setTargetAtTime(isMuted ? 0 : volume * 0.14, audioCtx.currentTime, 0.08);
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = ch.id === 'hujan-ringan' ? 900 : 480;
+        filter.connect(gainNode);
+        if (ch.id === 'hujan-ringan') {
+          const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < data.length; i++) {
+            const w = Math.random() * 2 - 1;
+            last = (last + 0.02 * w) / 1.02;
+            data[i] = last * 1.8;
+          }
+          noiseNode = audioCtx.createBufferSource();
+          noiseNode.buffer = buf;
+          noiseNode.loop = true;
+          noiseNode.connect(filter);
+          noiseNode.start();
+        }
+        const o1 = audioCtx.createOscillator(); o1.type = 'sine'; o1.frequency.value = ch.freq;
+        const o2 = audioCtx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = ch.harm;
+        const sub = audioCtx.createGain(); sub.gain.value = 0.25;
+        o1.connect(filter); o2.connect(sub); sub.connect(filter);
+        o1.start(); o2.start();
+        oscs = [o1, o2];
+        mode = 'ambient';
+        isPlaying = true;
+        elapsed = 0;
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => { elapsed += 1; updateUI(); }, 1000);
+        noticeEl.classList.remove('show');
+        updateUI();
+      }
+
+      function showNotice(msg, url) {
+        noticeText.textContent = msg;
+        if (url) { noticeLink.href = url; noticeLink.style.display = 'inline-flex'; }
+        else { noticeLink.style.display = 'none'; }
+        noticeEl.classList.add('show');
+      }
+
+      function playChannel(ch) {
+        noticeEl.classList.remove('show');
+        if (ch.kind === 'ambient') { startAmbient(ch); return; }
+        stopAll();
+        const isHttps = window.location.protocol === 'https:';
+        if (!ch.streamUrl || (isHttps && /^http:\/\//i.test(ch.streamUrl))) {
+          showNotice('Siaran ' + ch.name + ' diputar melalui tautan resmi atau suasana lembut pendamping.', ch.officialUrl);
+          updateUI();
+          return;
+        }
+        audioEl.src = ch.streamUrl;
+        audioEl.volume = isMuted ? 0 : volume;
+        audioEl.muted = isMuted;
+        audioEl.play().then(() => {
+          mode = 'stream';
+          isPlaying = true;
+          elapsed = 0;
+          timer = setInterval(() => { elapsed += 1; updateUI(); }, 1000);
+          updateUI();
+        }).catch(() => {
+          showNotice('Siaran langsung ' + ch.name + ' dibatasi browser. Buka tautan resmi atau putar suasana lembut.', ch.officialUrl);
+          updateUI();
+        });
+      }
+
+      function formatTime(s) {
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function renderChannels() {
+        const list = filter === 'all' ? CHANNELS : CHANNELS.filter((c) => c.kind === filter);
+        gridEl.innerHTML = '';
+        list.forEach((ch) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'channel-card' + (ch.id === active.id ? ' active' : '');
+          btn.innerHTML =
+            '<div class="card-top"><span>' + (ch.kind === 'radio' ? 'Radio' : 'Suasana') + '</span><span class="font-mono">' + ch.badge + '</span></div>' +
+            '<div><div class="card-name">' + ch.name + '</div><div class="card-sub">' + ch.sub + '</div></div>';
+          btn.onclick = () => { active = ch; playChannel(ch); };
+          gridEl.appendChild(btn);
+        });
+      }
+
+      function updateUI() {
+        metaEl.textContent = (active.kind === 'radio' ? 'Radio Siaran' : 'Kanal Suasana') + ' · ' + active.sub + ' · ' + active.badge;
+        nameEl.textContent = active.name;
+        descEl.textContent = active.desc;
+        stateEl.textContent = isPlaying ? (mode === 'stream' ? 'Live Siaran · ' : 'Memutar Suasana · ') + formatTime(elapsed) : 'Siap Diputar';
+        btnPlay.textContent = isPlaying ? (mode === 'stream' ? 'Hentikan Radio' : 'Jeda Suara') : (active.kind === 'radio' ? 'Putar Radio' : 'Putar Suasana');
+        btnMute.textContent = isMuted ? 'Aktifkan' : 'Bisukan';
+        volLabel.textContent = Math.round((isMuted ? 0 : volume) * 100) + '%';
+        eqBars.forEach((bar, i) => {
+          bar.classList.toggle('active', isPlaying);
+          const base = eqHeights[i];
+          bar.style.height = isPlaying ? Math.max(18, (base + ((elapsed * 19 + i * 13) % 35)) % 92) + '%' : Math.max(14, Math.round(base * 0.28)) + '%';
+        });
+        renderChannels();
+      }
+
+      btnPlay.onclick = () => { if (isPlaying) { stopAll(); updateUI(); } else { playChannel(active); } };
+      document.getElementById('btn-prev').onclick = () => {
+        const idx = CHANNELS.findIndex((c) => c.id === active.id);
+        active = CHANNELS[(idx - 1 + CHANNELS.length) % CHANNELS.length];
+        if (isPlaying) playChannel(active); else updateUI();
+      };
+      document.getElementById('btn-next').onclick = () => {
+        const idx = CHANNELS.findIndex((c) => c.id === active.id);
+        active = CHANNELS[(idx + 1) % CHANNELS.length];
+        if (isPlaying) playChannel(active); else updateUI();
+      };
+      document.getElementById('btn-fallback-ambient').onclick = () => startAmbient(active);
+      btnMute.onclick = () => {
+        isMuted = !isMuted;
+        audioEl.muted = isMuted;
+        if (gainNode && audioCtx) gainNode.gain.setTargetAtTime(isMuted ? 0 : volume * 0.14, audioCtx.currentTime, 0.06);
+        updateUI();
+      };
+      volRange.oninput = (e) => {
+        volume = Number(e.target.value);
+        if (volume > 0 && isMuted) isMuted = false;
+        audioEl.volume = isMuted ? 0 : volume;
+        audioEl.muted = isMuted;
+        if (gainNode && audioCtx) gainNode.gain.setTargetAtTime(isMuted ? 0 : volume * 0.14, audioCtx.currentTime, 0.06);
+        updateUI();
+      };
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          filter = btn.getAttribute('data-filter');
+          renderChannels();
+        };
+      });
+
+      updateUI();
+    </script>
+  </body>
 </html>

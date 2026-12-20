@@ -1,13 +1,8 @@
 node_modules/
+build/
 dist/
-.firebase/
-.vercel/
+coverage/
 .DS_Store
 *.log
 .env*
 !.env.example
-
-Code Key.txt
-
-node_modules/
-.npm-cache/
