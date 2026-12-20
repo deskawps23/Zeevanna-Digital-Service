@@ -1,82 +1,150 @@
-export interface SyncedBooking {
-  booking_code: string;
-  customer_name?: string;
-  whatsapp?: string;
-  service_category?: string;
-  address_or_route?: string;
-  zone_area?: string;
-  distance_km?: number;
-  estimated_total?: number;
-  settlement_type?: string;
-  status?: string;
-  pickup_coords?: string;
-  dropoff_coords?: string;
-  partner_coords?: string;
-  partner_updated_at?: string;
-  created_at?: string;
-  sync_source?: string;
+import {
+  ZeevannaBookingInput,
+  ZeevannaBookingRecord,
+  ZeevannaLocationSource,
+  ZeevannaSettlementType,
+} from '../types/zeevanna';
+
+const LOCAL_BOOKINGS_KEY = 'zeevanna_pending_bookings_v1';
+
+function toSafeNumberOrNull(value: unknown): number | null {
+  if (typeof value === 'number' && Number.isFinite(value)) return value;
+  if (typeof value === 'string' && value.trim() !== '') {
+    const parsed = Number(value.replace(',', '.'));
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  return null;
 }
 
-const BOOKINGS_KEY = 'zeevanna_bookings_v1';
+function normalizeSettlementType(
+  serviceKey: string,
+  settlement?: string
+): ZeevannaSettlementType {
+  if (serviceKey === 'vanna_jek' || settlement === 'harian') {
+    return 'harian';
+  }
+  return 'standar';
+}
 
-export function readLocalSyncedBookings(): SyncedBooking[] {
+function normalizeLocationSource(source?: string): ZeevannaLocationSource {
+  if (source === 'gps' || source === 'manual') return source;
+  return 'default';
+}
+
+export function normalizeBookingPayload(
+  raw: Partial<ZeevannaBookingInput> & {
+    booking_code: string;
+    service_key: string;
+    service_name: string;
+    customer_name: string;
+    customer_phone: string;
+    estimated_total: number;
+    address_text: string;
+  }
+): ZeevannaBookingInput {
+  const serviceKey = raw.service_key.trim();
+  const cleanPhone = raw.customer_phone.replace(/[^\d+]/g, '');
+
+  return {
+    booking_code: raw.booking_code.trim(),
+    service_key: serviceKey,
+    service_name: raw.service_name.trim(),
+    customer_name: raw.customer_name.trim(),
+    customer_phone: cleanPhone,
+    weight_kg: toSafeNumberOrNull(raw.weight_kg),
+    distance_km: toSafeNumberOrNull(raw.distance_km),
+    estimated_total: Math.max(0, Math.round(Number(raw.estimated_total) || 0)),
+    address_text: raw.address_text.trim(),
+    latitude: toSafeNumberOrNull(raw.latitude),
+    longitude: toSafeNumberOrNull(raw.longitude),
+    location_source: normalizeLocationSource(raw.location_source),
+    zone_label: (raw.zone_label || 'Pilot Zona 1 · Kab. Pandeglang').trim(),
+    settlement_type: normalizeSettlementType(serviceKey, raw.settlement_type),
+    status: raw.status || 'active',
+  };
+}
+
+export function saveLocalBookingFallback(record: ZeevannaBookingRecord): void {
+  if (typeof window === 'undefined') return;
   try {
-    const raw = window.localStorage.getItem(BOOKINGS_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const existingRaw = window.localStorage.getItem(LOCAL_BOOKINGS_KEY);
+    const existing: ZeevannaBookingRecord[] = existingRaw ? JSON.parse(existingRaw) : [];
+    const filtered = existing.filter((item) => item.booking_code !== record.booking_code);
+    filtered.unshift(record);
+    window.localStorage.setItem(LOCAL_BOOKINGS_KEY, JSON.stringify(filtered.slice(0, 50)));
+  } catch {
+    // Abaikan jika storage penuh atau diblokir
+  }
+}
+
+export function readLocalBookingFallback(): ZeevannaBookingRecord[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_BOOKINGS_KEY);
+    return raw ? (JSON.parse(raw) as ZeevannaBookingRecord[]) : [];
   } catch {
     return [];
   }
 }
 
-export function writeLocalSyncedBookings(items: SyncedBooking[]): void {
+export function extractCoordsPair(source: any): { lat: number; lng: number } | null {
+  if (!source || typeof source !== 'object') return null;
+  const latRaw = source.latitude ?? source.lat ?? source.pickup_lat ?? null;
+  const lngRaw = source.longitude ?? source.lng ?? source.pickup_lng ?? null;
+  const lat = typeof latRaw === 'number' ? latRaw : Number(latRaw);
+  const lng = typeof lngRaw === 'number' ? lngRaw : Number(lngRaw);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (lat === 0 && lng === 0) return null;
+  return { lat, lng };
+}
+
+export function buildPickupTrackingMapsUrl(source: any): string {
+  const pair = extractCoordsPair(source);
+  if (pair) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${pair.lat},${pair.lng}`
+    )}`;
+  }
+  const addressText = String(
+    source?.address_text || source?.address_or_route || 'Pilot Zona 1 Kabupaten Pandeglang'
+  ).trim();
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText)}`;
+}
+
+export function readLocalSyncedBookings(): ZeevannaBookingRecord[] {
+  if (typeof window === 'undefined') return [];
   try {
-    window.localStorage.setItem(BOOKINGS_KEY, JSON.stringify(items));
-    window.dispatchEvent(new Event('storage'));
+    const raw = window.localStorage.getItem(LOCAL_BOOKINGS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? (parsed as ZeevannaBookingRecord[]) : [];
   } catch {
-    // Abaikan jika storage dibatasi
+    return [];
   }
 }
 
 export function updateBookingPartnerTracking(
-  bookingCode: string,
-  patch: Partial<SyncedBooking>
-): SyncedBooking[] {
+  bookingCodeOrId: string,
+  patch: Partial<ZeevannaBookingRecord> & { tracking_note?: string }
+): ZeevannaBookingRecord[] {
   const current = readLocalSyncedBookings();
-  const next = current.map((item) =>
-    item.booking_code === bookingCode
-      ? { ...item, ...patch, partner_updated_at: new Date().toISOString() }
-      : item
-  );
-  writeLocalSyncedBookings(next);
-  return next;
-}
+  const updated = current.map((item) => {
+    const isMatch =
+      item.booking_code === bookingCodeOrId || item.id === bookingCodeOrId;
+    if (!isMatch) return item;
+    return {
+      ...item,
+      ...patch,
+      status: patch.status || item.status || 'active',
+    };
+  });
 
-export function extractCoordsPair(routeText?: string): { pickup: string; dropoff: string } {
-  if (!routeText) return { pickup: '', dropoff: '' };
-  const matches = routeText.match(/-?\d+\.\d+\s*,\s*-?\d+\.\d+/g) || [];
-  return {
-    pickup: matches[0] ? matches[0].replace(/\s+/g, '') : '',
-    dropoff: matches[1] ? matches[1].replace(/\s+/g, '') : '',
-  };
-}
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(LOCAL_BOOKINGS_KEY, JSON.stringify(updated));
+    } catch {
+      // Abaikan jika storage tidak tersedia
+    }
+  }
 
-export function buildPickupTrackingMapsUrl(booking: SyncedBooking): string {
-  const extracted = extractCoordsPair(booking.address_or_route);
-  const pickup = (booking.pickup_coords || extracted.pickup || '').trim();
-  const dropoff = (booking.dropoff_coords || extracted.dropoff || '').trim();
-  const partner = (booking.partner_coords || '').trim();
-
-  if (partner && pickup) {
-    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(partner)}&destination=${encodeURIComponent(pickup)}`;
-  }
-  if (pickup && dropoff) {
-    return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(pickup)}&destination=${encodeURIComponent(dropoff)}`;
-  }
-  if (pickup) {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pickup)}`;
-  }
-  const fallbackQuery = booking.address_or_route || booking.zone_area || 'Pandeglang, Banten';
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fallbackQuery)}`;
+  return updated;
 }

@@ -1,26 +1,11 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-
-  /* Unified Zeevanna Palette: Burgundy, Rose/Pink & Bone/Putih Tulang (No Green) */
-  --color-burgundy-950: #1c050d;
-  --color-burgundy-900: #240611;
-  --color-burgundy-850: #2f0916;
-  --color-burgundy-800: #3b0a1a;
-  --color-burgundy-border: #55162b;
-  --color-rose-primary: #c2185b;
-  --color-rose-vivid: #e11d48;
-  --color-rose-soft: #f48fb1;
-  --color-bone: #f8ecec;
-  --color-bone-warm: #f6e7cb;
-  --color-bone-muted: #d6b6c0;
-}
-
 :root {
   color-scheme: dark;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
   --surface-canvas: #1c050d;
   --surface-section: #240611;
   --surface-card: #2f0916;
@@ -35,333 +20,108 @@
   --text-muted: #d6b6c0;
 }
 
-@layer base {
-  html {
-    font-family: var(--font-sans);
-    color: var(--text-bone);
-    background-color: var(--surface-canvas);
-  }
+html {
+  font-family: var(--font-sans);
+  color: var(--text-bone);
+  background-color: var(--surface-canvas);
+}
 
-  body {
-    background: linear-gradient(180deg, #1c050d 0%, #240611 45%, #1c050d 100%);
-    color: var(--text-bone);
-  }
+body {
+  color: var(--text-bone);
+  background: linear-gradient(180deg, #1c050d 0%, #240611 45%, #1c050d 100%);
+}
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
-  }
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
 
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes zv-marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-@keyframes float-brand {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes float-card {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float-brand {
-  animation: float-brand 3.6s ease-in-out infinite;
+.zv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zv-marquee-scroll 90s linear infinite;
   will-change: transform;
 }
 
-.animate-float-card {
-  animation: float-card 5.2s ease-in-out infinite;
-  will-change: transform;
+.zv-marquee-track:hover {
+  animation-play-state: paused;
 }
 
-.animate-float-card-delayed {
-  animation: float-card 5.8s ease-in-out 0.9s infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-
-/* === MODE SIANG (MERAH/BURGUNDY -> PUTIH BERSIH & PUTIH TULANG) === */
-html[data-theme="day"] body,
-html[data-theme="day"] .min-h-screen {
-  background-color: #ffffff !important;
-  color: #2b0714 !important;
-}
-
-html[data-theme="day"] header {
-  background-color: rgba(255, 255, 255, 0.96) !important;
-  border-color: #ead6de !important;
-  color: #2b0714 !important;
-}
-
-html[data-theme="day"] header button,
-html[data-theme="day"] header span {
-  color: #2b0714 !important;
-}
-
-html[data-theme="day"] [class*="bg-[#1b030c"],
-html[data-theme="day"] [class*="bg-[#19030b"],
-html[data-theme="day"] [class*="bg-[#1d040d"],
-html[data-theme="day"] [class*="bg-[#1e050e"],
-html[data-theme="day"] [class*="bg-[#21050f"],
-html[data-theme="day"] [class*="bg-[#240611"],
-html[data-theme="day"] [class*="bg-[#260612"],
-html[data-theme="day"] [class*="bg-[#2b0815"],
-html[data-theme="day"] [class*="bg-[#2c0815"],
-html[data-theme="day"] [class*="bg-[#2f0816"],
-html[data-theme="day"] [class*="bg-[#2f0916"],
-html[data-theme="day"] [class*="bg-[#340919"],
-html[data-theme="day"] [class*="bg-[#350919"],
-html[data-theme="day"] [class*="bg-[#380a1b"],
-html[data-theme="day"] [class*="bg-[#380b1c"],
-html[data-theme="day"] [class*="bg-[#3a0b1c"],
-html[data-theme="day"] [class*="bg-[#3b0c1d"],
-html[data-theme="day"] [class*="bg-[#3c0c1d"],
-html[data-theme="day"] [class*="bg-[#490d23"],
-html[data-theme="day"] [class*="bg-[#4a0d23"],
-html[data-theme="day"] [class*="bg-[#4a0e24"],
-html[data-theme="day"] [class*="bg-[#4c0f26"],
-html[data-theme="day"] [class*="bg-[#4e1027"],
-html[data-theme="day"] [class*="bg-[#521028"] {
-  background-color: #ffffff !important;
-  color: #2b0714 !important;
-  border-color: #e6ced7 !important;
-}
-
-html[data-theme="day"] [class*="text-[#fff8fa"],
-html[data-theme="day"] [class*="text-[#f8ecec"],
-html[data-theme="day"] [class*="text-[#f6e7cb"],
-html[data-theme="day"] [class*="text-[#f3dce3"],
-html[data-theme="day"] [class*="text-[#e8c6d1"],
-html[data-theme="day"] [class*="text-[#e7cbd4"],
-html[data-theme="day"] [class*="text-[#e6cbd4"],
-html[data-theme="day"] [class*="text-[#dfc0ca"],
-html[data-theme="day"] [class*="text-[#d9b8c3"],
-html[data-theme="day"] [class*="text-[#d8b8c3"],
-html[data-theme="day"] [class*="text-[#d8b4c0"],
-html[data-theme="day"] [class*="text-[#d6b6c0"],
-html[data-theme="day"] [class*="text-[#d6aebc"] {
-  color: #2f0916 !important;
-}
-
-html[data-theme="day"] [class*="text-[#f3b6c8"],
-html[data-theme="day"] [class*="text-[#f4a8c1"],
-html[data-theme="day"] [class*="text-[#f5b4c8"],
-html[data-theme="day"] [class*="text-[#ff9bb8"],
-html[data-theme="day"] [class*="text-[#ff8fb1"],
-html[data-theme="day"] [class*="text-[#e7c9d3"] {
-  color: #8f1d45 !important;
-}
-
-html[data-theme="day"] input,
-html[data-theme="day"] select,
-html[data-theme="day"] textarea {
-  background-color: #faf6f7 !important;
-  color: #2b0714 !important;
-  border-color: #d8bcc6 !important;
-}
-
-
-/* === PENAJAMAN TEKS & KONTRAS MODE SIANG === */
-html[data-theme="day"],
-html[data-theme="day"] body,
-html[data-theme="day"] #root,
-html[data-theme="day"] main,
-html[data-theme="day"] section,
-html[data-theme="day"] article,
-html[data-theme="day"] aside {
-  background-color: #ffffff;
-  color: #19030b;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-html[data-theme="day"] h1,
-html[data-theme="day"] h2,
-html[data-theme="day"] h3,
-html[data-theme="day"] h4,
-html[data-theme="day"] strong,
-html[data-theme="day"] b {
-  color: #160209 !important;
-  font-weight: 700;
-}
-
-html[data-theme="day"] p,
-html[data-theme="day"] span,
-html[data-theme="day"] label,
-html[data-theme="day"] div,
-html[data-theme="day"] li,
-html[data-theme="day"] small {
-  color: #240611;
-}
-
-html[data-theme="day"] [class*="text-[#f3b6c8"],
-html[data-theme="day"] [class*="text-[#f4a8c1"],
-html[data-theme="day"] [class*="text-[#f5b4c8"],
-html[data-theme="day"] [class*="text-[#ff9bb8"],
-html[data-theme="day"] [class*="text-[#ff8fb1"],
-html[data-theme="day"] [class*="text-[#e7c9d3"],
-html[data-theme="day"] [class*="text-[#d8b4c0"],
-html[data-theme="day"] [class*="text-[#d6b6c0"],
-html[data-theme="day"] [class*="text-[#d6aebc"],
-html[data-theme="day"] [class*="text-[#cfa7b5"] {
-  color: #7a1336 !important;
-  font-weight: 600;
-}
-
-html[data-theme="day"] button {
-  color: #19030b;
-}
-
-html[data-theme="day"] button[class*="bg-[#e13d73"],
-html[data-theme="day"] button[class*="bg-[#f04f84"] {
-  color: #ffffff !important;
-}
-
-html[data-theme="day"] .backdrop-blur,
-html[data-theme="day"] [class*="backdrop-blur"] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-
-/* === TEKS PUTIH TAJAM PADA MODE GELAP / BURGUNDY (SAAT TOMBOL MODE MALAM TAMPIL) === */
 html:not([data-theme="day"]),
-html:not([data-theme="day"]) body,
-html:not([data-theme="day"]) main,
-html:not([data-theme="day"]) section,
-html:not([data-theme="day"]) article,
-html:not([data-theme="day"]) aside {
-  color: #ffffff;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-html:not([data-theme="day"]) h1,
-html:not([data-theme="day"]) h2,
-html:not([data-theme="day"]) h3,
-html:not([data-theme="day"]) h4,
-html:not([data-theme="day"]) p,
-html:not([data-theme="day"]) span,
-html:not([data-theme="day"]) label,
-html:not([data-theme="day"]) strong,
-html:not([data-theme="day"]) b,
-html:not([data-theme="day"]) small,
-html:not([data-theme="day"]) li {
-  color: #ffffff !important;
-  opacity: 1 !important;
-}
-
-html:not([data-theme="day"]) button {
-  color: #ffffff;
-  opacity: 1 !important;
-}
-
-
-/* === PERBAIKAN KONTRAS & KETAJAMAN MODE SIANG + MODE MALAM === */
-html[data-theme="day"],
-html[data-theme="day"] body,
-html[data-theme="day"] #root,
-html[data-theme="day"] main,
-html[data-theme="day"] section,
-html[data-theme="day"] article,
-html[data-theme="day"] aside,
-html[data-theme="day"] footer {
-  color: #19030b;
-  opacity: 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-html[data-theme="day"] footer,
-html[data-theme="day"] footer * {
-  background-color: #240611 !important;
-  color: #ffffff !important;
-  opacity: 1 !important;
-}
-
-html[data-theme="day"] [class*="opacity-"],
-html[data-theme="day"] [class*="text-white/"],
-html[data-theme="day"] [class*="text-[#"] {
-  opacity: 1 !important;
-}
-
-html:not([data-theme="day"]) footer,
-html:not([data-theme="day"]) footer * {
-  color: #ffffff !important;
-  opacity: 1 !important;
-}
-
-
-/* === KETAJAMAN TEKS PUTIH DI MODE GELAP / BURGUNDY === */
-html:not([data-theme="day"]) main,
-html:not([data-theme="day"]) main *,
-html:not([data-theme="day"]) footer,
-html:not([data-theme="day"]) footer * {
-  opacity: 1 !important;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-html:not([data-theme="day"]) main h1,
-html:not([data-theme="day"]) main h2,
-html:not([data-theme="day"]) main h3,
-html:not([data-theme="day"]) main h4,
-html:not([data-theme="day"]) main p,
-html:not([data-theme="day"]) main span,
-html:not([data-theme="day"]) main strong,
-html:not([data-theme="day"]) main label,
-html:not([data-theme="day"]) footer,
-html:not([data-theme="day"]) footer * {
-  color: #ffffff !important;
-}
-
-
-/* === TULISAN PUTIH TAJAM & JELAS PADA MODE AKTIF === */
 html:not([data-theme="day"]) body,
 html:not([data-theme="day"]) #root,
 html:not([data-theme="day"]) main,
-html:not([data-theme="day"]) section,
-html:not([data-theme="day"]) article,
-html:not([data-theme="day"]) aside,
-html:not([data-theme="day"]) h1,
-html:not([data-theme="day"]) h2,
-html:not([data-theme="day"]) h3,
-html:not([data-theme="day"]) h4,
-html:not([data-theme="day"]) p,
-html:not([data-theme="day"]) span,
-html:not([data-theme="day"]) label,
-html:not([data-theme="day"]) strong,
-html:not([data-theme="day"]) b,
-html:not([data-theme="day"]) small,
-html:not([data-theme="day"]) li,
-html:not([data-theme="day"]) a,
-html:not([data-theme="day"]) button {
-  color: #ffffff !important;
+html:not([data-theme="day"]) section {
+  color: #f8ecec;
+  background-color: #1c050d;
+}
+
+html:not([data-theme="day"]) .zv-hero,
+html:not([data-theme="day"]) .zv-hero h1,
+html:not([data-theme="day"]) .zv-hero h2,
+html:not([data-theme="day"]) .zv-hero h3,
+html:not([data-theme="day"]) .zv-hero p,
+html:not([data-theme="day"]) .zv-hero span,
+html:not([data-theme="day"]) .zv-hero label,
+html:not([data-theme="day"]) .zv-hero strong,
+html:not([data-theme="day"]) .zv-hero figcaption,
+html:not([data-theme="day"]) .zv-marquee-text {
+  color: #f8ecec !important;
   opacity: 1 !important;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
+}
+
+html:not([data-theme="day"]) .zv-hero-sub {
+  color: #f3b6c8 !important;
+  opacity: 1 !important;
+}
+
+html:not([data-theme="day"]) .zv-promo-box,
+html:not([data-theme="day"]) .zv-promo-box * {
+  background-color: #ffffff !important;
+  color: #240611 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="day"],
+html[data-theme="day"] body,
+html[data-theme="day"] #root,
+html[data-theme="day"] main,
+html[data-theme="day"] section {
+  color: #240611;
+  background-color: #ffffff;
+}
+
+html[data-theme="day"] .zv-hero,
+html[data-theme="day"] .zv-hero p,
+html[data-theme="day"] .zv-hero span,
+html[data-theme="day"] .zv-hero figcaption,
+html[data-theme="day"] .zv-marquee-text {
+  color: #240611;
+}
+
+html[data-theme="day"] .zv-hero-sub {
+  color: #8f1d45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zv-marquee-track {
+    animation: none;
+    transform: translateX(0);
+  }
 }
