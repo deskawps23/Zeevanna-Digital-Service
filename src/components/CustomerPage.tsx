@@ -169,7 +169,110 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
   };
 
 
-  const updateMapFromInputs = () => {
+  
+  const ambilLokasiGPS = (targetId: "zv-jemput-asal" | "zv-antar-tujuan") => {
+    if (!navigator.geolocation) {
+      alert("Browser tidak mendukung fitur lokasi.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        const koordinat = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+        const input = document.getElementById(targetId) as HTMLInputElement | null;
+        if (input) {
+          input.value = koordinat;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        const iframeEl = document.getElementById("zv-gmap-frame") as HTMLIFrameElement | null;
+        if (iframeEl) {
+          iframeEl.src = `https://maps.google.com/maps?q=${latitude},${longitude}&z=15&output=embed`;
+        }
+      },
+      () => alert("Izin lokasi ditolak atau gagal. Silakan ketik alamat manual.")
+    );
+  };
+
+
+  const geocodeAlamat = async (alamat: string, targetId: "zv-jemput-asal" | "zv-antar-tujuan") => {
+    if (!alamat.trim()) return;
+    const q = alamat.toLowerCase().includes("pandeglang") ? alamat : `${alamat}, Pandeglang`;
+    try {
+      // Coba Photon dulu
+      const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1`);
+      const data = await res.json();
+      let coords = data?.features?.[0]?.geometry?.coordinates;
+      // Fallback ke Nominatim jika Photon kosong
+      if (!coords) {
+        const res2 = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`, { headers: { Accept: "application/json" } });
+        const rows = await res2.json();
+        if (Array.isArray(rows) && rows[0]?.lat && rows[0]?.lon) {
+          coords = [Number(rows[0].lon), Number(rows[0].lat)];
+        }
+      }
+      if (coords) {
+        const [lon, lat] = coords;
+        const koordinat = `${Number(lat).toFixed(6)}, ${Number(lon).toFixed(6)}`;
+        const input = document.getElementById(targetId) as HTMLInputElement | null;
+        if (input) {
+          input.value = koordinat;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        const iframeEl = document.getElementById("zv-gmap-frame") as HTMLIFrameElement | null;
+        if (iframeEl) {
+          iframeEl.src = `https://maps.google.com/maps?q=${lat},${lon}&z=15&output=embed`;
+        }
+        const status = document.getElementById("zv-geo-status");
+        if (status) status.textContent = `Koordinat ditemukan: ${koordinat}`;
+      } else {
+        const status = document.getElementById("zv-geo-status");
+        if (status) status.textContent = `Lokasi "${alamat}" tidak ditemukan. Coba nama kecamatan/desa.`;
+      }
+    } catch {
+      const status = document.getElementById("zv-geo-status");
+      if (status) status.textContent = "Pencarian koordinat gagal.";
+    }
+  };
+
+  const cariTujuan = async () => {
+    const input = document.getElementById("zv-antar-tujuan") as HTMLInputElement | null;
+    const alamat = (input?.value || "").trim();
+    if (!alamat) return;
+    const q = alamat.toLowerCase().includes("pandeglang") ? alamat : `${alamat}, Pandeglang`;
+    let coords: [number, number] | null = null;
+    try {
+      const res = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=1`);
+      const data = await res.json();
+      const c = data?.features?.[0]?.geometry?.coordinates;
+      if (c) coords = [c[0], c[1]];
+    } catch {}
+    if (!coords) {
+      try {
+        const res2 = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`, { headers: { Accept: "application/json" } });
+        const rows = await res2.json();
+        if (Array.isArray(rows) && rows[0]?.lat && rows[0]?.lon) {
+          coords = [Number(rows[0].lon), Number(rows[0].lat)];
+        }
+      } catch {}
+    }
+    if (coords) {
+      const [lon, lat] = coords;
+      const koordinat = `${Number(lat).toFixed(6)}, ${Number(lon).toFixed(6)}`;
+      if (input) {
+        input.value = koordinat;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      const iframeEl = document.getElementById("zv-gmap-frame") as HTMLIFrameElement | null;
+      if (iframeEl) {
+        iframeEl.src = `https://www.openstreetmap.org/export/embed.html?bbox=${(lon-0.02).toFixed(4)}%2C${(lat-0.02).toFixed(4)}%2C${(lon+0.02).toFixed(4)}%2C${(lat+0.02).toFixed(4)}&layer=mapnik&marker=${lat.toFixed(6)}%2C${lon.toFixed(6)}`;
+      }
+    } else {
+      alert(`Lokasi "${alamat}" tidak ditemukan. Coba nama kecamatan/desa.`);
+    }
+  };
+
+const updateMapFromInputs = () => {
     const asal = (document.getElementById("zv-jemput-asal") as HTMLInputElement | null)?.value.trim() || "";
     const tujuan = (document.getElementById("zv-antar-tujuan") as HTMLInputElement | null)?.value.trim() || "";
     const iframeEl = document.getElementById("zv-gmap-frame") as HTMLIFrameElement | null;
@@ -453,6 +556,7 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                 <label className="block text-xs font-medium text-[#f5d0dc] mb-1">Titik Jemput (Asal)</label>
                 <input
                   id="zv-jemput-asal"
+                  onBlur={(e) => geocodeAlamat(e.target.value, "zv-jemput-asal")}
                   type="text"
                   placeholder="Contoh: Alun-alun Pandeglang / Cadasari"
                   onChange={(e) => {
@@ -471,11 +575,19 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                   }}
                   className="w-full rounded-lg bg-[#240611] border border-[#5b172f] px-3 py-2 text-xs text-white placeholder:text-[#c79eab]"
                 />
+                <button
+                  type="button"
+                  onClick={() => ambilLokasiGPS("zv-jemput-asal")}
+                  className="mt-1 text-[11px] px-2 py-1 rounded bg-[#5c162e] hover:bg-[#751d3b] text-[#ffe4ed]"
+                >
+                  📍 Gunakan Lokasi Saya
+                </button>
               </div>
               <div>
                 <label className="block text-xs font-medium text-[#f5d0dc] mb-1">Titik Antar (Tujuan)</label>
                 <input
                   id="zv-antar-tujuan"
+                  onBlur={(e) => geocodeAlamat(e.target.value, "zv-antar-tujuan")}
                   type="text"
                   placeholder="Contoh: Majasari, Pandeglang"
                   onChange={(e) => {
@@ -494,6 +606,20 @@ export function CustomerPage({ bookings, onBookingCreated }: CustomerPageProps) 
                   }}
                   className="w-full rounded-lg bg-[#240611] border border-[#5b172f] px-3 py-2 text-xs text-white placeholder:text-[#c79eab]"
                 />
+                <button
+                  type="button"
+                  onClick={() => ambilLokasiGPS("zv-antar-tujuan")}
+                  className="mt-1 text-[11px] px-2 py-1 rounded bg-[#5c162e] hover:bg-[#751d3b] text-[#ffe4ed]"
+                >
+                  📍 Gunakan Lokasi Saya
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { cariTujuan(); }}
+                  className="mt-1 ml-2 text-[11px] px-2 py-1 rounded bg-[#5c162e] hover:bg-[#751d3b] text-[#ffe4ed]"
+                >
+                  🔎 Cari Koordinat Tujuan
+                </button>
               </div>
               <div className="pt-1 space-y-2">
                 <div className="text-[11px] text-[#e7b8c8]">
