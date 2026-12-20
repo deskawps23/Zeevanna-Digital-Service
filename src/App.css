@@ -16,3 +16,18 @@
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+/* Mode malam: latar putih agar teks promo terbaca */
+[data-theme="night"] .zv-promo-box,
+[data-theme="dark"] .zv-promo-box,
+[data-theme="malam"] .zv-promo-box {
+  background: #ffffff !important;
+  color: #240611 !important;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+[data-theme="night"] .zv-promo-box *,
+[data-theme="dark"] .zv-promo-box *,
+[data-theme="malam"] .zv-promo-box * {
+  color: #240611 !important;
+}
