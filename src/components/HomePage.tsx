@@ -48,13 +48,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 `}</style>
               </div>
 
-              <p className="text-base sm:text-lg text-[#d6b6c0] leading-relaxed max-w-[58ch] mb-8">
+              <div className="rounded-xl bg-white/95 px-4 py-3 text-[#240611] shadow-sm">
+<p className="text-base sm:text-lg text-[#240611] leading-relaxed max-w-[58ch] mb-8">
                 Jelajahi koleksi promo dan layanan aktif kami—mulai dari{' '}
-                <span className="font-semibold text-[#f6e7cb]">Zeevanna Jek</span>{' '}
+                <span className="font-semibold text-[#9d174d] font-semibold">Zeevanna Jek</span>{' '}
                 berbasis jarak hingga{' '}
-                <span className="font-semibold text-[#f6e7cb]">Jasa Setrika Uap Pilot Zona 1</span>.
+                <span className="font-semibold text-[#9d174d] font-semibold">Jasa Setrika Uap Pilot Zona 1</span>.
                 Gunakan menu hamburger di sudut kanan atas untuk berpindah halaman atau mengakses akun Anda.
               </p>
+</div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-[#55162b]">
                 <div>
