@@ -25,9 +25,27 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </p>
 
               <div className="w-full overflow-hidden bg-[#2a0716]/60 border border-[#5b172f] rounded-lg py-3 mb-5">
-                <div className="zv-marquee whitespace-nowrap text-[#f8ecec] font-display font-bold tracking-tight text-lg sm:text-xl">
-                  Galeri Layanan &amp; Promo Terpadu Zeevanna &nbsp;•&nbsp; Zeevanna Jek &nbsp;•&nbsp; Jasa Setrika Uap &nbsp;•&nbsp; Be Laundry &nbsp;•&nbsp; Iam Pay &nbsp;•&nbsp; Layanan Mitra Pandeglang
+                <div
+                  style={{ 
+                    display: "flex",
+                    width: "max-content",
+                    animation: "zv-marquee-scroll 90s linear infinite",
+                    willChange: "transform",
+                  }}
+                >
+                  <span style={{ display: "inline-block", paddingRight: "4rem", whiteSpace: "nowrap", color: "#f8ecec", fontWeight: 600 }}>
+                    Galeri Layanan &amp; Promo Terpadu Zeevanna &nbsp;•&nbsp; Vanna Jek (Ojol) &nbsp;•&nbsp; Zee Trika (Jasa Setrika) &nbsp;•&nbsp; Bi RApi (Housekeeping) &nbsp;•&nbsp; Lainufa Radio (Ruang Santai) &nbsp;•&nbsp; Lari Sambil Belanja &nbsp;•&nbsp; Gasha Nitip &nbsp;•&nbsp; Iam Pay &nbsp;•&nbsp; Jasa Laundry (Be Laundry) &nbsp;•&nbsp; Layanan Mitra Pandeglang
+                  </span>
+                  <span aria-hidden="true" style={{ display: "inline-block", paddingRight: "4rem", whiteSpace: "nowrap", color: "#f8ecec", fontWeight: 600 }}>
+                    Galeri Layanan &amp; Promo Terpadu Zeevanna &nbsp;•&nbsp; Vanna Jek (Ojol) &nbsp;•&nbsp; Zee Trika (Jasa Setrika) &nbsp;•&nbsp; Bi RApi (Housekeeping) &nbsp;•&nbsp; Lainufa Radio (Ruang Santai) &nbsp;•&nbsp; Lari Sambil Belanja &nbsp;•&nbsp; Gasha Nitip &nbsp;•&nbsp; Iam Pay &nbsp;•&nbsp; Jasa Laundry (Be Laundry) &nbsp;•&nbsp; Layanan Mitra Pandeglang
+                  </span>
                 </div>
+                <style>{`
+                  @keyframes zv-marquee-scroll {
+                    0%   { transform: translateX(0); }
+                    100% { transform: translateX(-50%); }
+                  }
+                `}</style>
               </div>
 
               <p className="text-base sm:text-lg text-[#d6b6c0] leading-relaxed max-w-[58ch] mb-8">
