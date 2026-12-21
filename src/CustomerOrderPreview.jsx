@@ -2,7 +2,11 @@ import { useState } from "react";
 import "./App.css";
 
 const SERVICES = [
+<<<<<<< HEAD
   { id: "setrika", name: "Jasa Setrika", status: "Aktif • Pilot Zona 1" },
+=======
+  { id: "setrika", name: "Zee Trika", status: "Aktif • Pilot Zona 1" },
+>>>>>>> origin/main
   { id: "jek", name: "Vanna Jek", status: "Aktif • Kab. Pandeglang" },
 ];
 
@@ -26,12 +30,20 @@ const EMPTY_FORM = {
   contact: "",
   district: "Pandeglang",
   address: "",
+<<<<<<< HEAD
   pickup: "",
+=======
+  pickup: "-6.3087, 106.1068",
+>>>>>>> origin/main
   destination: "",
   notes: "",
 };
 
+<<<<<<< HEAD
 const BACKEND_NOTICE = "Ini hanya pratinjau; pesanan belum dikirim atau disimpan. Pengiriman pesanan akan diaktifkan setelah backend order siap.";
+=======
+const BACKEND_NOTICE = "Zee Trika: Pilot Zona 1 Kabupaten Pandeglang (berbasis koordinat lat/lng) · Vanna Jek: Seluruh Kabupaten Pandeglang (jemput maks. 2 km, jarak antar bebas, settlement harian).";
+>>>>>>> origin/main
 
 export default function CustomerOrderPreview() {
   const [serviceId, setServiceId] = useState("setrika");
@@ -59,7 +71,11 @@ export default function CustomerOrderPreview() {
       return;
     }
     if (serviceId === "setrika" && !form.notes.trim()) {
+<<<<<<< HEAD
       setError("Mohon tuliskan kebutuhan Jasa Setrika.");
+=======
+      setError("Mohon tuliskan kebutuhan Zee Trika.");
+>>>>>>> origin/main
       setPreview(null);
       return;
     }
@@ -70,7 +86,13 @@ export default function CustomerOrderPreview() {
     }
 
     setError("");
+<<<<<<< HEAD
     setPreview({ ...form, name: form.name.trim(), contact: form.contact.trim(), service: service.name });
+=======
+    const pickupCoord = form.pickup.trim() || "-6.3087, 106.1068";
+      const destCoord = form.destination.trim();
+      setPreview({ ...form, pickup: pickupCoord, destination: destCoord, name: form.name.trim(), contact: form.contact.trim(), service: service.name });
+>>>>>>> origin/main
   };
 
   return (
@@ -81,7 +103,11 @@ export default function CustomerOrderPreview() {
           <span className="zv-badge-zone">Kab. Pandeglang</span>
         </div>
         <h1 className="zv-heading">Kebutuhan Layanan Pelanggan</h1>
+<<<<<<< HEAD
         <p className="zv-lead">Isi kebutuhan Anda untuk melihat pratinjau. Form ini tidak mengirim atau menyimpan pesanan.</p>
+=======
+        <p className="zv-lead">Isi kebutuhan Anda untuk melihat pratinjau. Lengkapi detail kebutuhan layanan Anda di Kabupaten Pandeglang.</p>
+>>>>>>> origin/main
 
         <div className="zv-info-block" role="status">
           <p>{BACKEND_NOTICE}</p>
@@ -136,7 +162,11 @@ export default function CustomerOrderPreview() {
             <>
               <div className="zv-field">
                 <label className="zv-label" htmlFor="customer-order-pickup">Titik Penjemputan <span className="zv-req">*</span></label>
+<<<<<<< HEAD
                 <input id="customer-order-pickup" className="zv-input" value={form.pickup} onChange={update("pickup")} placeholder="Masukkan alamat atau koordinat" />
+=======
+                <input id="customer-order-pickup" className="zv-input" value={form.pickup} onChange={update("pickup")} placeholder="Titik koordinat penjemputan (cth: -6.3087, 106.1068)" />
+>>>>>>> origin/main
               </div>
               <div className="zv-field">
                 <label className="zv-label" htmlFor="customer-order-destination">Titik Tujuan <span className="zv-req">*</span></label>
@@ -161,7 +191,11 @@ export default function CustomerOrderPreview() {
               <div className="zv-preview-row"><span>Kontak</span><strong>{preview.contact}</strong></div>
               {serviceId === "setrika" ? (
                 <>
+<<<<<<< HEAD
                   <div className="zv-preview-row"><span>Wilayah</span><strong>Kec. {preview.district}, Pandeglang</strong></div>
+=======
+                  <div className="zv-preview-row"><span>Koordinat Acuan</span><strong>{preview.pickup || "-6.3087, 106.1068"}</strong></div>
+>>>>>>> origin/main
                   <div className="zv-preview-row"><span>Alamat</span><strong>{preview.address.trim() || "Belum diisi"}</strong></div>
                   <div className="zv-preview-row"><span>Kebutuhan</span><strong>{preview.notes}</strong></div>
                 </>

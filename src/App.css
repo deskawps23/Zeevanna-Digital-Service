@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 :root {
   --bg-tulang: #faf7f4;
   --teks-utama: #1e1719;
@@ -963,3 +964,38 @@ button.zv-tab {
 }
 
 /* Tempelkan blok CSS dari COPY FOR AI di bawah baris ini */
+=======
+.zv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zv-marquee-scroll 90s linear infinite;
+  will-change: transform;
+}
+.zv-marquee-track:hover {
+  animation-play-state: paused;
+}
+.zv-marquee-item {
+  display: inline-block;
+  padding-right: 4rem;
+  white-space: nowrap;
+}
+@keyframes zv-marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Mode malam: latar putih agar teks promo terbaca */
+[data-theme="night"] .zv-promo-box,
+[data-theme="dark"] .zv-promo-box,
+[data-theme="malam"] .zv-promo-box {
+  background: #ffffff !important;
+  color: #240611 !important;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+[data-theme="night"] .zv-promo-box *,
+[data-theme="dark"] .zv-promo-box *,
+[data-theme="malam"] .zv-promo-box * {
+  color: #240611 !important;
+}
+>>>>>>> origin/main

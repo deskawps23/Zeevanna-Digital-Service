@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -236,6 +237,54 @@ body {
 
 /* Running Text Banner Layanan Terpadu Zeevanna */
 @keyframes zvRunningText {
+=======
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --surface-canvas: #1c050d;
+  --surface-section: #240611;
+  --surface-card: #2f0916;
+  --surface-elevated: #3b0a1a;
+  --border-subtle: rgba(244, 143, 177, 0.18);
+  --border-strong: rgba(244, 143, 177, 0.36);
+  --accent-rose: #c2185b;
+  --accent-crimson: #e11d48;
+  --accent-pink: #f48fb1;
+  --text-bone: #f8ecec;
+  --text-cream: #f6e7cb;
+  --text-muted: #d6b6c0;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--text-bone);
+  background-color: var(--surface-canvas);
+}
+
+body {
+  color: var(--text-bone);
+  background: linear-gradient(180deg, #1c050d 0%, #240611 45%, #1c050d 100%);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes zv-marquee-scroll {
+>>>>>>> origin/main
   0% {
     transform: translateX(0%);
   }
@@ -244,6 +293,7 @@ body {
   }
 }
 
+<<<<<<< HEAD
 .zv-marquee-wrap {
   width: 100%;
   overflow: hidden;
@@ -462,3 +512,78 @@ body,
   font-weight: 800 !important;
   line-height: 1.25 !important;
 }
+=======
+.zv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: zv-marquee-scroll 90s linear infinite;
+  will-change: transform;
+}
+
+.zv-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+html:not([data-theme="day"]),
+html:not([data-theme="day"]) body,
+html:not([data-theme="day"]) #root,
+html:not([data-theme="day"]) main,
+html:not([data-theme="day"]) section {
+  color: #f8ecec;
+  background-color: #1c050d;
+}
+
+html:not([data-theme="day"]) .zv-hero,
+html:not([data-theme="day"]) .zv-hero h1,
+html:not([data-theme="day"]) .zv-hero h2,
+html:not([data-theme="day"]) .zv-hero h3,
+html:not([data-theme="day"]) .zv-hero p,
+html:not([data-theme="day"]) .zv-hero span,
+html:not([data-theme="day"]) .zv-hero label,
+html:not([data-theme="day"]) .zv-hero strong,
+html:not([data-theme="day"]) .zv-hero figcaption,
+html:not([data-theme="day"]) .zv-marquee-text {
+  color: #f8ecec !important;
+  opacity: 1 !important;
+}
+
+html:not([data-theme="day"]) .zv-hero-sub {
+  color: #f3b6c8 !important;
+  opacity: 1 !important;
+}
+
+html:not([data-theme="day"]) .zv-promo-box,
+html:not([data-theme="day"]) .zv-promo-box * {
+  background-color: #ffffff !important;
+  color: #240611 !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="day"],
+html[data-theme="day"] body,
+html[data-theme="day"] #root,
+html[data-theme="day"] main,
+html[data-theme="day"] section {
+  color: #240611;
+  background-color: #ffffff;
+}
+
+html[data-theme="day"] .zv-hero,
+html[data-theme="day"] .zv-hero p,
+html[data-theme="day"] .zv-hero span,
+html[data-theme="day"] .zv-hero figcaption,
+html[data-theme="day"] .zv-marquee-text {
+  color: #240611;
+}
+
+html[data-theme="day"] .zv-hero-sub {
+  color: #8f1d45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zv-marquee-track {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+>>>>>>> origin/main

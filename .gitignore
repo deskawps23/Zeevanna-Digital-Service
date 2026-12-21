@@ -1,11 +1,18 @@
 node_modules/
+<<<<<<< HEAD
 dist/
 .firebase/
 .vercel/
+=======
+build/
+dist/
+coverage/
+>>>>>>> origin/main
 .DS_Store
 *.log
 .env*
 !.env.example
+<<<<<<< HEAD
 
 Code Key.txt
 
@@ -20,3 +27,8 @@ dist/
 .env
 .env.*
 !.env.example
+=======
+*.bak
+*.swp
+.firebase/
+>>>>>>> origin/main

@@ -148,12 +148,18 @@ export default function CustomerAccount() {
               <span className="zv-account-name">{user.displayName || user.email}</span>
             </span>
             <button type="button" className="zv-account-button zv-account-logout" onClick={handleLogout}>Keluar</button>
+<<<<<<< HEAD
           </>
+=======
+>>>>>>> origin/main
         ) : (
           <>
             <button type="button" className="zv-account-button zv-account-login" onClick={() => bukaModal("login")}>Masuk</button>
             <button type="button" className="zv-account-button zv-account-register" onClick={() => bukaModal("register")}>Daftar</button>
+<<<<<<< HEAD
           </>
+=======
+>>>>>>> origin/main
         )}
       </div>
 
@@ -198,3 +204,9 @@ export default function CustomerAccount() {
     </>
   );
 }
+<<<<<<< HEAD
+=======
+
+</>
+</>
+>>>>>>> origin/main
