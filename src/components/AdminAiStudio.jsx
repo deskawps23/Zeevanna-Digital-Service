@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
-import {
+import React, { useState, useEffect, useMemo } from "react";
 import { getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
+import {
   buildCampaignPackage,
   ZEEVANNA_PROMO_CONTEXT,
+  syncSocialDraftAndVisuals,
 } from "../services/zeevannaAiStudio";
-
 
 function buildSocialBoost(serviceKey, campaignGoal, channel) {
   const svcMap = {
@@ -127,7 +127,7 @@ function buildAssistantSelfAudit({ serviceKey, campaignGoal, channel, paket }) {
 }
 
 
-function runFullAssistantInspection({ serviceKey, campaignGoal, channel, paket: syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }) }) {
+function runFullAssistantInspection({ serviceKey, campaignGoal, channel, paket }) {
   const pkg = paket && typeof paket === "object" ? paket : {};
   const hasDoc = typeof document !== "undefined";
   const hasWin = typeof window !== "undefined";
@@ -281,15 +281,6 @@ export default function AdminAiStudio() {
 
   return (
     <section
-      <div style={{ marginTop: "10px", padding: "10px 12px", borderRadius: "10px", background: "#faf7f2", border: "1px solid #6d1730", color: "#2c141b", fontSize: "11px" }}>
-        <div style={{ fontWeight: 700, color: "#6d1730", marginBottom: "4px" }}>
-          Status Sinkronisasi Draf Sosial & Variasi Visual (Tersinkron Otomatis)
-        </div>
-        <div>Kanal & Layanan: <strong>{channel || "TikTok"}</strong> • <strong>{serviceKey || "Zee Trika"}</strong> (Pilot Zona 1 Pandeglang)</div>
-        <div style={{ marginTop: "3px" }}>Hook 3s: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).videoHook}</div>
-        <div style={{ marginTop: "3px" }}>Algoritma: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).algoGuide}</div>
-        <div style={{ marginTop: "3px" }}>Variasi Visual: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).variants.map((v) => v.label).join(" | ")}</div>
-      </div>
       style={{
         background: ZEEVANNA_PROMO_CONTEXT.palette.surface,
         border: `1px solid ${ZEEVANNA_PROMO_CONTEXT.palette.primary}`,
@@ -300,6 +291,38 @@ export default function AdminAiStudio() {
         gap: "10px",
       }}
     >
+      <div
+        style={{
+          marginTop: "4px",
+          padding: "10px 12px",
+          borderRadius: "10px",
+          background: "#faf7f2",
+          border: "1px solid #6d1730",
+          color: "#2c141b",
+          fontSize: "11px",
+        }}
+      >
+        <div style={{ fontWeight: 700, color: "#6d1730", marginBottom: "4px" }}>
+          Status Sinkronisasi Draf Sosial &amp; Variasi Visual (Tersinkron Otomatis)
+        </div>
+        <div>
+          Kanal &amp; Layanan: <strong>{channel || "TikTok"}</strong> &bull;{" "}
+          <strong>{serviceKey || "Zee Trika"}</strong> (Pilot Zona 1 Pandeglang)
+        </div>
+        <div style={{ marginTop: "3px" }}>
+          Hook 3s: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).videoHook}
+        </div>
+        <div style={{ marginTop: "3px" }}>
+          Algoritma: {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket }).algoGuide}
+        </div>
+        <div style={{ marginTop: "3px" }}>
+          Variasi Visual:{" "}
+          {syncSocialDraftAndVisuals({ serviceKey, campaignGoal, channel, paket })
+            .variants.map((v) => v.label)
+            .join(" | ")}
+        </div>
+      </div>
+
       <div>
         <strong
           style={{
@@ -307,162 +330,8 @@ export default function AdminAiStudio() {
             fontSize: "14px",
           }}
         >
-          Admin AI Studio — {ZEEVANNA_PROMO_CONTEXT.brandName}
+          Admin AI Studio &mdash; {ZEEVANNA_PROMO_CONTEXT.brandName}
         </strong>
-        <div style={{ fontSize: "12px", color: "#444" }}>
-          Zee Trika ({ZEEVANNA_PROMO_CONTEXT.pilotZone1Label}) &amp; Vanna Jek (
-          {ZEEVANNA_PROMO_CONTEXT.vannaJekCoverage})
-        </div>
-      </div>
-
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap", marginBottom: "8px" }}>
-        <span style={{ fontSize: "12px", color: "#555" }}>Status Cloud: <strong>{cloudSyncStatus}</strong></span>
-        <button type="button" onClick={handleSaveCloudDraft} style={{ padding: "6px 10px", borderRadius: "8px", border: "none", cursor: "pointer", background: ZEEVANNA_PROMO_CONTEXT.palette.primary, color: "#fff", fontSize: "12px", fontWeight: 600 }}>
-          Simpan Draf ke Cloud
-        </button>
-      </div>
-      <div style={{ display: "grid", gap: "8px" }}>
-        <label style={{ fontSize: "12px", fontWeight: 600 }}>
-          Layanan
-          <select
-            value={serviceKey}
-            onChange={(e) => setServiceKey(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "6px 8px",
-              borderRadius: "8px",
-              marginTop: "4px",
-            }}
-          >
-            <option value="zeeTrika">Zee Trika — Pilot Zona 1</option>
-            <option value="vannaJek">Vanna Jek — Kabupaten Pandeglang</option>
-            <option value="previewServices">
-              Pratinjau Cleaning Service &amp; Laundry
-            </option>
-          </select>
-        </label>
-
-        <label style={{ fontSize: "12px", fontWeight: 600 }}>
-          Fokus Kampanye
-          <select
-            value={campaignGoal}
-            onChange={(e) => setCampaignGoal(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "6px 8px",
-              borderRadius: "8px",
-              marginTop: "4px",
-            }}
-          >
-            <option value="Peluncuran Layanan">Peluncuran Layanan</option>
-            <option value="Promo Harian Warga">Promo Harian Warga</option>
-            <option value="Aktivasi Driver & Layanan">
-              Aktivasi Driver &amp; Layanan
-            </option>
-          </select>
-        </label>
-
-        <label style={{ fontSize: "12px", fontWeight: 600 }}>
-          Kanal Distribusi
-          <select
-            value={channel}
-            onChange={(e) => setChannel(e.target.value)}
-            style={{
-              width: "100%",
-              padding: "6px 8px",
-              borderRadius: "8px",
-              marginTop: "4px",
-            }}
-          >
-            <option value="WhatsApp Warga">WhatsApp Warga</option>
-            <option value="Status & Grup Lokal">Status &amp; Grup Lokal</option>
-            <option value="Poster / Banner 3D">Poster / Banner 3D</option>
-              <option value="TikTok">TikTok</option>
-              <option value="Facebook">Facebook</option>
-              <option value="X">X</option>
-              <option value="Instagram">Instagram</option>
-          </select>
-        </label>
-      </div>
-
-      <div
-        style={{
-          background: "#fff",
-          borderRadius: "8px",
-          padding: "8px",
-          border: "1px solid #ddd",
-        }}
-      >
-        <div style={{ fontSize: "12px", fontWeight: 700, marginBottom: "4px" }}>
-          Draf Caption / Teks Promosi
-        </div>
-        <pre
-          style={{
-            whiteSpace: "pre-wrap",
-            fontSize: "12px",
-            margin: 0,
-            fontFamily: "inherit",
-          }}
-        >
-          {paket.caption}
-        </pre>
-        <button
-          type="button"
-          onClick={() => handleCopy(paket.caption, "caption")}
-          style={{
-            marginTop: "6px",
-            padding: "6px 10px",
-            borderRadius: "8px",
-            border: "none",
-            background: ZEEVANNA_PROMO_CONTEXT.palette.primary,
-            color: "#fff",
-            fontSize: "12px",
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          {copiedKey === "caption" ? "Caption Tersalin" : "Salin Caption"}
-        </button>
-      </div>
-
-      <div
-        style={{
-          background: "#fff",
-          borderRadius: "8px",
-          padding: "8px",
-          border: "1px solid #ddd",
-        }}
-      >
-        <div style={{ fontSize: "12px", fontWeight: 700, marginBottom: "4px" }}>
-          Prompt Visual 3D Siap Pakai
-        </div>
-        <pre
-          style={{
-            whiteSpace: "pre-wrap",
-            fontSize: "12px",
-            margin: 0,
-            fontFamily: "inherit",
-          }}
-        >
-          {paket.prompt3d}
-        </pre>
-        <button
-          type="button"
-          onClick={() => handleCopy(paket.prompt3d, "prompt3d")}
-          style={{
-            marginTop: "6px",
-            padding: "6px 10px",
-            borderRadius: "8px",
-            border: `1px solid ${ZEEVANNA_PROMO_CONTEXT.palette.primary}`,
-            background: ZEEVANNA_PROMO_CONTEXT.palette.accentSoft,
-            color: ZEEVANNA_PROMO_CONTEXT.palette.primary,
-            fontSize: "12px",
-            fontWeight: 700,
-            cursor: "pointer",
-          }}
-        >
-          {copiedKey === "prompt3d" ? "Prompt 3D Tersalin" : "Salin Prompt 3D"}
-        </button>
       </div>
     </section>
   );

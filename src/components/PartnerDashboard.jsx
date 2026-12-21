@@ -1,8 +1,5 @@
-python3 - <<'PY'
 import { filterPartnerRequests } from "../utils/zeevannaFilter.js";
-from pathlib import Path
 
-code = """import { useEffect, useState } from "react";
 import {
   fetchOpenCustomerRequests,
   updateOrderProgressByPartner,
@@ -537,13 +534,6 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
 
               <div className="zv-menu-list-card">
                 {STARTER_KIT_ITEMS.map((item) => (
-import { useEffect, useState } from "react";
-import {
-  fetchOpenCustomerRequests,
-  updateOrderProgressByPartner,
-  fetchPartnerApplications,
-  submitPartnerApplication,
-} from "../services/partnerPortal.js";
   "Menunggu Konfirmasi": "Diterima Mitra",
   "Diterima Mitra": "Diproses",
   "Diproses": "Selesai",
@@ -1033,6 +1023,8 @@ export default function PartnerDashboard({ user, onLogout, onSwitchToCustomer })
       </nav>
     </div>
   );
-}
-
-</>
+      </section>
+      </main>
+    </div>
+    </div>
+  </>

@@ -55,7 +55,7 @@ function ensureAndResolveCoords(ctx) {
     );
     if (__isSuperAdminSession && Array.isArray(steps)) {
       steps = steps.filter((st) => !/koordinat|pesanan/i.test(String(st || "")));
-      if (steps.length === 0) steps.push("Sistem audit Super Admin aktif dan siap dipantau.");
+      if (steps.length === 0) steps.push("Sistem audit internal aktif dan siap dipantau.");
     }
     if (__isSuperAdminSession && Array.isArray(issues)) {
       issues = issues.filter((it) => {
@@ -316,7 +316,7 @@ export function runZeevannaAutoAudit({
     steps: filteredSteps,
     canViewRevenueShare: isPrivilegedFinance,
     revenueSharePolicy: isPrivilegedFinance
-      ? "Rincian bagi hasil aktif untuk Super Admin & CFO."
+      ? "Rincian rekonsiliasi internal aktif."
       : "Bagi hasil disembunyikan dari publik & mitra.",
     issueCount: issues.length,
     issues,

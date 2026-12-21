@@ -1,0 +1,196 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.role == 'admin'; }
+    function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function profileExists(uid) { return exists(userPath(uid)); }
+    function profile(uid) { return get(userPath(uid)).data; }
+    function isCustomer() {
+      return signedIn() && profileExists(request.auth.uid)
+        && profile(request.auth.uid).role == 'customer'
+        && profile(request.auth.uid).accountStatus == 'active';
+    }
+    function isVerifiedPartner() {
+      return signedIn() && profileExists(request.auth.uid)
+        && profile(request.auth.uid).role == 'partner'
+        && profile(request.auth.uid).verificationStatus == 'verified'
+        && profile(request.auth.uid).accountStatus == 'active';
+    }
+    function ownsOrder() { return signedIn() && resource.data.customerUid == request.auth.uid; }
+    function assignedTask() { return signedIn() && resource.data.partnerUid == request.auth.uid; }
+    function isConversationParticipant() {
+      return signedIn() && request.auth.uid in resource.data.participantIds;
+    }
+    function validConversation(data) {
+      return data.keys().hasAll([
+          'type', 'participantIds', 'status', 'createdAt', 'updatedAt', 'lastMessageAt'
+        ])
+        && data.keys().hasOnly([
+          'type', 'participantIds', 'customerUid', 'partnerUid', 'orderId', 'taskId',
+          'status', 'createdAt', 'updatedAt', 'lastMessageAt'
+        ])
+        && data.type in ['support', 'order', 'task']
+        && data.participantIds is list
+        && data.participantIds.size() >= 1
+        && data.participantIds.size() <= 10
+        && data.participantIds.toSet().size() == data.participantIds.size()
+        && data.status in ['open', 'closed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (data.lastMessageAt == null || data.lastMessageAt is timestamp)
+        && (!('customerUid' in data) || data.customerUid is string)
+        && (!('partnerUid' in data) || data.partnerUid is string)
+        && (!('orderId' in data) || data.orderId is string)
+        && (!('taskId' in data) || data.taskId is string);
+    }
+    function canReadConversation(data) {
+      return signedIn() && request.auth.uid in data.participantIds
+        && ((isCustomer() && data.customerUid == request.auth.uid)
+          || (isVerifiedPartner() && data.type == 'task'
+            && data.taskId is string
+            && exists(/databases/$(database)/documents/tasks/$(data.taskId))
+            && get(/databases/$(database)/documents/tasks/$(data.taskId)).data.partnerUid == request.auth.uid));
+    }
+    function isAssignedTaskConversation(data) {
+      return isVerifiedPartner() && data.type == 'task'
+        && data.taskId is string
+        && exists(/databases/$(database)/documents/tasks/$(data.taskId))
+        && get(/databases/$(database)/documents/tasks/$(data.taskId)).data.partnerUid == request.auth.uid;
+    }
+    function canUseConversation(data) {
+      return signedIn() && request.auth.uid in data.participantIds
+        && ((isCustomer() && data.customerUid == request.auth.uid)
+          || isAssignedTaskConversation(data));
+    }
+    function validTextMessage(data) {
+      return data.keys().hasAll(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.keys().hasOnly(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.senderUid == request.auth.uid
+        && data.type == 'text'
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 2000
+        && data.createdAt == request.time
+        && data.readBy is list
+        && data.readBy.size() == 0;
+    }
+    function validAdminMessage(data) {
+      return data.keys().hasAll(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.keys().hasOnly(['senderUid', 'type', 'text', 'createdAt', 'readBy'])
+        && data.senderUid == request.auth.uid
+        && data.type in ['text', 'system']
+        && data.text is string
+        && data.text.size() > 0
+        && data.text.size() <= 2000
+        && data.createdAt == request.time
+        && data.readBy is list
+        && data.readBy.size() == 0;
+    }
+    function validCustomerProfile(uid) {
+      return request.resource.data.keys().hasAll(['role','displayName','email','phone','accountStatus','createdAt','updatedAt','partnerType','verificationStatus','operatingDistrict','vehicleSummary'])
+        && request.resource.data.keys().hasOnly(['role','displayName','email','phone','accountStatus','createdAt','updatedAt','partnerType','verificationStatus','operatingDistrict','vehicleSummary'])
+        && request.resource.data.role == 'customer' && request.resource.data.accountStatus == 'active'
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.partnerType == null && request.resource.data.verificationStatus == null
+        && request.resource.data.operatingDistrict == null && request.resource.data.vehicleSummary == null;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && validCustomerProfile(uid);
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','phone','updatedAt'])
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.accountStatus == resource.data.accountStatus
+        && request.resource.data.email == resource.data.email);
+      allow delete: if isAdmin();
+    }
+    match /partnerApplications/{applicationId} {
+      allow create: if signedIn() && request.resource.data.applicantUid == request.auth.uid
+        && request.resource.data.status == 'submitted' && request.resource.data.consentAccepted == true
+        && request.resource.data.keys().hasOnly(['applicantUid','fullName','phone','email','operatingDistrict','partnerType','vehicle','experienceNotes','consentAccepted','status','submittedAt','reviewedAt','reviewedBy'])
+        && request.resource.data.reviewedAt == null && request.resource.data.reviewedBy == null;
+      allow read: if signedIn() && (resource.data.applicantUid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+    match /orders/{orderId} {
+      allow read: if isAdmin() || (isCustomer() && ownsOrder());
+      allow create, update, delete: if isAdmin();
+    }
+    function validPartnerTaskTransition() {
+      return isVerifiedPartner() && assignedTask()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status != resource.data.status
+        && (
+          (resource.data.serviceType == 'setrika'
+            && ((resource.data.status == 'assigned' && request.resource.data.status == 'accepted')
+              || (resource.data.status == 'accepted' && request.resource.data.status == 'heading_to_pickup')
+              || (resource.data.status == 'heading_to_pickup' && request.resource.data.status == 'picked_up')
+              || (resource.data.status == 'picked_up' && request.resource.data.status == 'in_service')
+              || (resource.data.status == 'in_service' && request.resource.data.status == 'heading_to_delivery')
+              || (resource.data.status == 'heading_to_delivery' && request.resource.data.status == 'completed')))
+          || (resource.data.serviceType == 'jek'
+            && ((resource.data.status == 'assigned' && request.resource.data.status == 'accepted')
+              || (resource.data.status == 'accepted' && request.resource.data.status == 'heading_to_pickup')
+              || (resource.data.status == 'heading_to_pickup' && request.resource.data.status == 'picked_up')
+              || (resource.data.status == 'picked_up' && request.resource.data.status == 'completed')))
+        );
+    }
+    match /tasks/{taskId} {
+      allow read: if isAdmin()
+        || (isCustomer() && resource.data.customerUid == request.auth.uid)
+        || (isVerifiedPartner() && resource.data.partnerUid == request.auth.uid);
+      // Only trusted admin/backend assignment can create or delete tasks.
+      allow create, delete: if isAdmin();
+      // Customers cannot update task status. Partners may only advance their own
+      // assigned task through the service-specific transition graph above.
+      allow update: if isAdmin() || validPartnerTaskTransition();
+    }
+    match /conversations/{conversationId} {
+      // Only a participant or an admin can read a conversation. Customers and
+      // verified partners cannot modify/delete it or alter its participants.
+      allow read: if isAdmin() || canReadConversation(resource.data);
+      // Customers may start only a self-only support thread. Order/task threads
+      // require trusted admin/backend creation; no participant may invite others.
+      allow create: if isAdmin()
+        ? validConversation(request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+        : isCustomer()
+          && validConversation(request.resource.data)
+          && request.resource.data.type == 'support'
+          && request.resource.data.status == 'open'
+          && request.resource.data.customerUid == request.auth.uid
+          && request.resource.data.participantIds.size() == 1
+          && request.resource.data.participantIds[0] == request.auth.uid
+          && !('partnerUid' in request.resource.data)
+          && !('orderId' in request.resource.data)
+          && !('taskId' in request.resource.data)
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.lastMessageAt == null;
+      allow update, delete: if isAdmin() && validConversation(request.resource.data);
+
+      match /messages/{messageId} {
+        function parentConversation() {
+          return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+        }
+        allow read: if isAdmin() || canReadConversation(parentConversation());
+        // Client messages are text-only, immutable after creation, and attributed
+        // to auth.uid. senderRole is intentionally neither accepted nor trusted.
+        allow create: if (isAdmin() && validAdminMessage(request.resource.data))
+          || (canUseConversation(parentConversation())
+            && parentConversation().status == 'open'
+            && validTextMessage(request.resource.data));
+        allow update: if isAdmin();
+        allow delete: if isAdmin();
+      }
+    }
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create, update, delete: if isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
