@@ -1,7 +1,4 @@
-<<<<<<< HEAD
-=======
 import { PRIVILEGED_PORTAL_EMAILS, isPrivilegedPortalEmail } from "../services/roleProfile.js";
->>>>>>> origin/main
 import { resolveRole } from "../auth/resolveRole.js";
 import { buildSheetPayload } from "../finance/buildSheetPayload.js";
 import { sendToAppsScript } from "../finance/sendToAppsScript.js";
@@ -31,11 +28,7 @@ export async function recordTransactionEvent({
   const resolvedRole = roleContext || getActiveRole(user, roleMap, superAdminEmails);
 
   if (requireSuperAdmin && !canExecuteAdminControl(resolvedRole)) {
-<<<<<<< HEAD
-    throw new Error("Akses ditolak: aksi ini hanya diizinkan untuk otoritas internal terverifikasi");
-=======
     throw new Error("Akses ditolak: aksi ini hanya diizinkan untuk Super Admin ASAS");
->>>>>>> origin/main
   }
 
   const resolvedEntityId = entityId || user?.uid || user?.email || "guest";
@@ -54,8 +47,5 @@ export async function recordTransactionEvent({
   const result = await sendToAppsScript(endpointUrl, payload);
   return { payload, result };
 }
-<<<<<<< HEAD
-=======
 
 
->>>>>>> origin/main

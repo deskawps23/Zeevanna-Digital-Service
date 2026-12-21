@@ -54,21 +54,13 @@ export default function CustomerHome({ user, onLogout }) {
               <button type="button" className="zv-customer-action-card primary" onClick={() => openCatalog(true)}><span className="zv-customer-action-icon">＋</span><strong>Buat Pesanan</strong><small>Pilih layanan untuk melihat form dan pratinjau</small><span className="zv-customer-action-arrow">→</span></button>
               <button type="button" className="zv-customer-action-card" onClick={() => openCatalog(false)}><span className="zv-customer-action-icon">⌕</span><strong>Jelajahi Layanan</strong><small>Buka katalog layanan Zeevanna</small><span className="zv-customer-action-arrow">→</span></button>
             </section>
-<<<<<<< HEAD
-            <section className="zv-customer-info-card"><div><span className="zv-customer-kicker">LAYANAN ZEEVANNA</span><h2>Mulai dari kebutuhan Anda</h2><p>Jasa Setrika tersedia di Pilot Zona 1. Layanan lainnya tetap ditandai sesuai status operasionalnya.</p></div><button type="button" onClick={() => openCatalog(false)}>Lihat katalog</button></section>
-=======
             <section className="zv-customer-info-card"><div><span className="zv-customer-kicker">LAYANAN ZEEVANNA</span><h2>Mulai dari kebutuhan Anda</h2><p>Zee Trika tersedia di Pilot Zona 1. Layanan lainnya tetap ditandai sesuai status operasionalnya.</p></div><button type="button" onClick={() => openCatalog(false)}>Lihat katalog</button></section>
->>>>>>> origin/main
           </>
         )}
 
         {active === "orders" && <section className="zv-customer-empty"><span className="zv-customer-empty-icon">▤</span><span className="zv-customer-kicker">RIWAYAT PELANGGAN</span><h1>Pesanan Saya</h1><p>Belum ada riwayat pesanan yang dapat ditampilkan. Backend saat ini belum menyediakan daftar order yang dapat difilter dan diamankan berdasarkan UID akun Firebase.</p><button type="button" onClick={() => openCatalog(true)}>Jelajahi layanan</button></section>}
 
-<<<<<<< HEAD
-        {active === "payments" && <section className="zv-customer-empty"><span className="zv-customer-empty-icon">◇</span><span className="zv-customer-kicker">PEMBAYARAN</span><h1>Pembayaran</h1><p>Informasi pembayaran akan tersedia setelah ada pesanan valid yang tercatat. Belum ada pembayaran atau metode QRIS Zeevanna Digital & Service yang ditampilkan.</p><button type="button" onClick={() => setActive("orders")}>Lihat Pesanan Saya</button></section>}
-=======
         {active === "payments" && <section className="zv-customer-empty"><span className="zv-customer-empty-icon">◇</span><span className="zv-customer-kicker">PEMBAYARAN</span><h1>Pembayaran</h1><p>Informasi pembayaran akan tersedia setelah ada pesanan valid yang tercatat. Belum ada pembayaran atau metode QRIS yang ditampilkan.</p><button type="button" onClick={() => setActive("orders")}>Lihat Pesanan Saya</button></section>}
->>>>>>> origin/main
 
         {active === "account" && <section className="zv-customer-account-page"><span className="zv-customer-kicker">PENGATURAN AKUN</span><h1>Akun</h1><div className="zv-customer-account-card"><span className="zv-customer-large-avatar">{(displayName || user.email || "P").charAt(0).toUpperCase()}</span><div><strong>{displayName || "Pelanggan Zeevanna"}</strong><span>{user.email || "Email tidak tersedia"}</span><small>Akun Firebase terverifikasi untuk sesi ini</small></div></div><div className="zv-customer-account-details"><div><span>Nama profil</span><strong>{displayName || "Belum diatur"}</strong></div><div><span>Email akun</span><strong>{user.email || "Tidak tersedia"}</strong></div></div><p className="zv-customer-honest-note">Informasi akun diambil dari sesi Firebase Authentication. Profil tambahan dapat dikelola setelah backend profil tersedia.</p><button type="button" className="zv-customer-logout" onClick={onLogout}>Keluar dari akun</button></section>}
 
