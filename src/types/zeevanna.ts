@@ -142,6 +142,24 @@ export interface UmkmAdSubmission {
   syncSource: 'supabase' | 'local';
 }
 
+export type AdminNoteCategory = 'Operasional' | 'Layanan' | 'Iklan UMKM' | 'Arahan Tim';
+
+export interface AdminSessionNote {
+  id: string;
+  title: string;
+  category: AdminNoteCategory;
+  content: string;
+  author: string;
+  createdAt: string;
+}
+
+export interface AdminAssistantMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  createdAt: string;
+}
+
 export function isExecutiveRole(role?: AccountRole | null): role is ExecutiveRole {
   return role === 'super_admin' || role === 'cfo';
 }

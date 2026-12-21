@@ -366,6 +366,15 @@ export async function signInWithZeevanna(params: {
       }
 
       const verifiedRole = (profile?.role as AccountRole | undefined) ?? 'pelanggan';
+
+      if (isExecutiveRole(params.selectedRole) && !isExecutiveRole(verifiedRole)) {
+        await supabase.auth.signOut();
+        return {
+          error:
+            'Akun ini belum terdaftar dengan peran Super Admin atau CFO terverifikasi di tabel zeevanna_profiles.',
+        };
+      }
+
       const displayName =
         (profile?.full_name as string | undefined) ||
         (data.user.user_metadata?.full_name as string | undefined) ||
@@ -440,6 +449,19 @@ export async function hydrateSupabaseSession(): Promise<AuthSession | null> {
     return hydrated;
   } catch {
     return loadLocalSession();
+  }
+}
+
+/**
+ * Ambil access token sesi Supabase aktif untuk diverifikasi di route server.
+ */
+export async function getSupabaseAccessToken(): Promise<string | null> {
+  if (!supabase) return null;
+  try {
+    const { data } = await supabase.auth.getSession();
+    return data.session?.access_token ?? null;
+  } catch {
+    return null;
   }
 }
 

@@ -63,7 +63,7 @@ const BASE_PAGE_ITEMS: {
   {
     id: 'ruang-santai',
     label: 'Ruang Santai',
-    subtitle: 'Pemutar audio, UMKM & minat layanan',
+    subtitle: 'Pemutar radio, YouTube, live jualan, iklan UMKM & marketplace',
     icon: Headphones,
   },
   {

@@ -382,7 +382,15 @@ export function PublicLanding() {
           />
         )}
         {activePage === 'big-data' && (
-          <BigDataExecutivePage session={session} />
+          <BigDataExecutivePage
+            session={session}
+            onOpenAuth={() => setAuthModalOpen(true)}
+            serviceUnits={serviceUnits}
+            bookings={bookings}
+            selectedInterests={selectedInterests}
+            umkmAds={umkmAds}
+            notifications={notifications}
+          />
         )}
       </main>
 
