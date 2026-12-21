@@ -226,7 +226,7 @@ export async function fetchProtectedRevenueShares(role?: string | null) {
     return {
       authorized: false,
       rows: [],
-      error: 'Akses rincian bagi hasil hanya untuk Super Admin dan CFO terverifikasi.',
+      error: 'Akses rincian internal ditolak.',
     };
   }
 
