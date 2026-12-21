@@ -36,6 +36,7 @@ import {
   type PageId,
   type SavedLocation,
   type ServiceUnitRecord,
+  type UmkmAdSubmission,
 } from '../types/zeevanna';
 
 const STORAGE_KEYS = {
@@ -44,6 +45,7 @@ const STORAGE_KEYS = {
   theme: 'zeevanna_theme_v1',
   notifications: 'zeevanna_notifications_v1',
   location: 'zeevanna_location_v1',
+  umkmAds: 'zeevanna_umkm_ads_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -86,6 +88,9 @@ export function PublicLanding() {
   );
   const [savedLocation, setSavedLocation] = useState<SavedLocation | null>(() =>
     readStorage<SavedLocation | null>(STORAGE_KEYS.location, null)
+  );
+  const [umkmAds, setUmkmAds] = useState<UmkmAdSubmission[]>(() =>
+    readStorage<UmkmAdSubmission[]>(STORAGE_KEYS.umkmAds, [])
   );
 
   const unreadCount = notifications.filter((n) => !n.read).length;
@@ -146,6 +151,14 @@ export function PublicLanding() {
       // Ignore storage errors
     }
   }, [savedLocation]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.umkmAds, JSON.stringify(umkmAds));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [umkmAds]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -247,6 +260,32 @@ export function PublicLanding() {
     );
   };
 
+  const handleSubmitUmkmAd = async (
+    payload: Omit<UmkmAdSubmission, 'id' | 'status' | 'createdAt' | 'syncSource'>
+  ): Promise<UmkmAdSubmission> => {
+    const syncRes = await saveZeevannaServiceInterest(
+      `iklan-umkm-${Date.now()}`,
+      `Iklan UMKM: ${payload.businessName}`,
+      `${payload.adTitle} | ${payload.packageLabel} | ${payload.scheduleNote} | ${payload.adCopy}`,
+      session?.userId
+    );
+    const saved: UmkmAdSubmission = {
+      ...payload,
+      id: `ad-${Date.now()}`,
+      status: 'Menunggu Kurasi',
+      createdAt: new Date().toISOString(),
+      syncSource: syncRes.savedTo,
+    };
+    setUmkmAds((prev) => [saved, ...prev].slice(0, 30));
+    pushNotification({
+      title: `Iklan UMKM "${saved.adTitle}" Terdaftar`,
+      message: `${saved.businessName} (${saved.packageLabel}) tercatat untuk jadwal ${saved.scheduleNote}.`,
+      category: 'iklan',
+      targetPage: 'ruang-santai',
+    });
+    return saved;
+  };
+
   const handleMarkAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
@@ -310,6 +349,9 @@ export function PublicLanding() {
             onSaveInterest={handleSaveInterest}
             onRemoveInterest={handleRemoveInterest}
             onOpenVideoPreview={(unit) => setPreviewUnit(unit)}
+            onOpenCustomerTab={handleOpenCustomerTab}
+            umkmAds={umkmAds}
+            onSubmitAd={handleSubmitUmkmAd}
           />
         )}
         {activePage === 'notif' && (

@@ -136,8 +136,12 @@
   background-color: #f3e8eb !important;
 }
 [data-theme="day"] .zvn-overlay-caption.bg-\[\#1c050d\]\/85,
+[data-theme="day"] .zvn-overlay-caption .bg-\[\#1c050d\]\/85,
 [data-theme="day"] .zvn-overlay-caption .bg-\[\#1c050d\]\/75 {
   background-color: rgba(28, 5, 13, 0.85) !important;
+}
+[data-theme="day"] .zvn-overlay-caption .hover\:bg-\[\#3b0a1a\]:hover {
+  background-color: rgba(59, 10, 26, 0.92) !important;
 }
 [data-theme="day"] .placeholder\:text-\[\#a8828e\]::placeholder {
   color: #7d4a5b !important;

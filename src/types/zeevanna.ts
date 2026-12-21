@@ -8,7 +8,12 @@ export type PageId =
   | 'profil'
   | 'big-data';
 
-export type NotificationCategory = 'pesanan' | 'minat' | 'operasional' | 'lokasi';
+export type NotificationCategory =
+  | 'pesanan'
+  | 'minat'
+  | 'operasional'
+  | 'lokasi'
+  | 'iklan';
 
 export interface NotificationItem {
   id: string;
@@ -120,6 +125,21 @@ export interface UpcomingInterestOption {
   title: string;
   summary: string;
   targetArea: string;
+}
+
+export interface UmkmAdSubmission {
+  id: string;
+  businessName: string;
+  businessType: string;
+  packageLabel: string;
+  scheduleNote: string;
+  adTitle: string;
+  adCopy: string;
+  contactOrLink?: string;
+  estimatedFee: number;
+  status: 'Menunggu Kurasi' | 'Terjadwal';
+  createdAt: string;
+  syncSource: 'supabase' | 'local';
 }
 
 export function isExecutiveRole(role?: AccountRole | null): role is ExecutiveRole {

@@ -20,9 +20,34 @@ import {
   UPCOMING_INTERESTS,
   type BusinessUnitShowcase,
 } from '../data/zeevannaData';
-import type { AuthSession } from '../types/zeevanna';
+import type {
+  AuthSession,
+  CustomerServiceTab,
+  UmkmAdSubmission,
+} from '../types/zeevanna';
 import { ResilientImage } from './ResilientImage';
 import { ZeevannaLogo } from './ZeevannaLogo';
+import { YouTubePlayerSection } from './ruang-santai/YouTubePlayerSection';
+import { LiveCommerceSection } from './ruang-santai/LiveCommerceSection';
+import { UmkmAdRegistrationSection } from './ruang-santai/UmkmAdRegistrationSection';
+import { MarketplaceSection } from './ruang-santai/MarketplaceSection';
+
+type RuangSantaiTab =
+  | 'all'
+  | 'audio'
+  | 'youtube'
+  | 'live'
+  | 'iklan'
+  | 'marketplace';
+
+const MODULE_TABS: { id: RuangSantaiTab; label: string }[] = [
+  { id: 'all', label: 'Semua Modul' },
+  { id: 'audio', label: 'Radio & Audio' },
+  { id: 'youtube', label: 'YouTube' },
+  { id: 'live', label: 'Live UMKM' },
+  { id: 'iklan', label: 'Daftar Iklan' },
+  { id: 'marketplace', label: 'Marketplace' },
+];
 
 type ChannelKind = 'ambient' | 'radio';
 
@@ -211,6 +236,11 @@ interface RuangSantaiPageProps {
   onSaveInterest: (id: string, label: string, note?: string) => Promise<'supabase' | 'local'>;
   onRemoveInterest: (id: string) => void;
   onOpenVideoPreview: (unit: BusinessUnitShowcase) => void;
+  onOpenCustomerTab: (tab: CustomerServiceTab) => void;
+  umkmAds: UmkmAdSubmission[];
+  onSubmitAd: (
+    payload: Omit<UmkmAdSubmission, 'id' | 'status' | 'createdAt' | 'syncSource'>
+  ) => Promise<UmkmAdSubmission>;
 }
 
 export function RuangSantaiPage({
@@ -219,7 +249,11 @@ export function RuangSantaiPage({
   onSaveInterest,
   onRemoveInterest,
   onOpenVideoPreview,
+  onOpenCustomerTab,
+  umkmAds,
+  onSubmitAd,
 }: RuangSantaiPageProps) {
+  const [activeModule, setActiveModule] = useState<RuangSantaiTab>('all');
   const [filterKind, setFilterKind] = useState<'all' | ChannelKind>('all');
   const [activeChannelId, setActiveChannelId] = useState<string>(UNIFIED_CHANNELS[0].id);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -545,20 +579,47 @@ export function RuangSantaiPage({
               <ZeevannaLogo variant="mark" size="md" mode="alternating" className="mt-0.5 shrink-0" />
               <div>
                 <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#f48fb1] mb-2">
-                  ZEEVANNA • LAINUFA RADIO (RUANG SANTAI) · AKTIF
+                  Identitas Merek Zeevanna · Pilot Zona 1 Kabupaten Pandeglang
                 </p>
                 <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#f8ecec]">
-                  Pemutar Audio, Kanal Siaran &amp; Minat Layanan
+                  Ruang Santai Terpadu Zeevanna
                 </h1>
               </div>
             </div>
             <p className="text-sm text-[#d6b6c0] max-w-md lg:text-right leading-relaxed">
-              Seluruh kanal suasana, daftar radio siaran, serta penanda minat layanan lanjutan
-              tergabung dalam satu kontrol aktif yang sinkron.
+              Radio &amp; audio suasana, embed YouTube, jualan live vertikal, pendaftaran iklan UMKM, dan Marketplace Zeevanna dalam satu ruang terstruktur.
             </p>
           </div>
 
-          {/* Blok 1: Pemutar Utama + Daftar Kanal Sinkron */}
+          {/* Bar Navigasi Modul Ruang Santai */}
+          <div
+            role="tablist"
+            aria-label="Pilih modul Ruang Santai"
+            className="px-6 sm:px-8 py-3.5 border-b border-[#55162b] bg-[#1c050d] flex gap-2 overflow-x-auto"
+          >
+            {MODULE_TABS.map((tab) => {
+              const active = activeModule === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveModule(tab.id)}
+                  className={`px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-[#c2185b] border-[#e11d48] text-[#f8ecec]'
+                      : 'bg-[#240611] border-[#55162b] text-[#d6b6c0] hover:border-[#f48fb1]/55 hover:text-[#f8ecec]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Modul 01: Radio Streaming & Audio Suasana */}
+          {(activeModule === 'all' || activeModule === 'audio') && (
           <div className="p-6 sm:p-8 space-y-7">
             {/* Pemutar Utama Sinkron */}
             <div className="rounded-2xl border border-[#55162b] bg-[#1c050d] p-5 sm:p-7 space-y-5">
@@ -828,8 +889,46 @@ export function RuangSantaiPage({
               </div>
             </div>
           </div>
+          )}
 
-          {/* Blok 2 (Tetap Menyatu): Feed Pratinjau UMKM & Konsep Video 15 Detik */}
+          {/* Modul 02: Embed YouTube & BGM Santai */}
+          {(activeModule === 'all' || activeModule === 'youtube') && (
+            <YouTubePlayerSection />
+          )}
+
+          {/* Modul 03: Jualan Live Interaktif (Vertikal) */}
+          {(activeModule === 'all' || activeModule === 'live') && (
+            <LiveCommerceSection
+              selectedInterests={selectedInterests}
+              onOrderNow={onOpenCustomerTab}
+              onMarkInterest={async (id, label) => {
+                await onSaveInterest(id, label, 'Ditandai dari sesi Live Ruang Santai');
+              }}
+              senderName={session?.name}
+            />
+          )}
+
+          {/* Modul 04: Pendaftaran Iklan UMKM Lokal */}
+          {(activeModule === 'all' || activeModule === 'iklan') && (
+            <UmkmAdRegistrationSection
+              submissions={umkmAds}
+              onSubmitAd={onSubmitAd}
+            />
+          )}
+
+          {/* Modul 05: Marketplace Zeevanna */}
+          {(activeModule === 'all' || activeModule === 'marketplace') && (
+            <MarketplaceSection
+              selectedInterests={selectedInterests}
+              onOrderItem={onOpenCustomerTab}
+              onMarkInterest={async (id, label) => {
+                await onSaveInterest(id, label, 'Ditandai dari Marketplace Ruang Santai');
+              }}
+            />
+          )}
+
+          {/* Feed Pratinjau UMKM & Konsep Video 15 Detik */}
+          {activeModule === 'all' && (
           <div className="px-6 sm:px-8 py-8 border-t border-[#55162b] bg-[#1c050d]/85 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
               <div>
@@ -885,6 +984,7 @@ export function RuangSantaiPage({
               })}
             </div>
           </div>
+          )}
 
           {/* Blok 3 (Tetap Menyatu di Dalam Kontainer yang Sama): Pratinjau & Penanda Minat Be Laundry */}
           <div className="px-6 sm:px-8 py-8 border-t border-[#55162b] bg-[#240611]/75 space-y-6">

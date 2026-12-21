@@ -7,6 +7,7 @@ import {
   Clock,
   MapPin,
   ArrowUpRight,
+  Megaphone,
 } from 'lucide-react';
 import type {
   NotificationCategory,
@@ -29,6 +30,7 @@ const CATEGORY_META: Record<
   minat: { label: 'Minat', icon: BookmarkCheck },
   operasional: { label: 'Operasional', icon: Clock },
   lokasi: { label: 'Lokasi', icon: MapPin },
+  iklan: { label: 'Iklan UMKM', icon: Megaphone },
 };
 
 function formatTime(iso: string): string {
@@ -98,6 +100,7 @@ export function NotificationsPage({
               { id: 'minat', label: 'Minat Layanan' },
               { id: 'operasional', label: 'Operasional' },
               { id: 'lokasi', label: 'Lokasi & Zona' },
+              { id: 'iklan', label: 'Iklan UMKM' },
             ] as const
           ).map((item) => (
             <button
