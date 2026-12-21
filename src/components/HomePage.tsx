@@ -1,3 +1,4 @@
+import { recordServiceInterest } from "../integration/zeevannaSpreadsheetBridge";
 import {
   ArrowUpRight,
   Bike,
@@ -220,7 +221,15 @@ export function HomePage({
 
             <button
               type="button"
-              onClick={() => onNavigate('ruang-santai')}
+              onClick={() => {
+                void recordServiceInterest({
+                  serviceKey: "be_laundry",
+                  serviceName: "Jasa Laundry (Be Laundry)",
+                  zone: "Pilot Zona 1 - Kab. Pandeglang",
+                  source: "HomePage",
+                });
+                onNavigate('ruang-santai');
+              }}
               className="group text-left p-4 sm:p-5 rounded-2xl border border-[#55162b] bg-[#2f0916] hover:border-[#f48fb1]/70 transition-colors flex items-center justify-between gap-4 cursor-pointer"
             >
               <div className="flex items-start gap-3.5 min-w-0">

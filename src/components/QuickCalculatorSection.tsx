@@ -1,3 +1,4 @@
+import { createBookingCode, recordBookingEntry } from "../integration/zeevannaSpreadsheetBridge";
 import { useState } from 'react';
 import {
   LocateFixed,
@@ -403,7 +404,19 @@ export function QuickCalculatorSection({
 
               <button
                 type="button"
-                onClick={() => onContinueToOrder(mode)}
+                onClick={() => {
+                  const bookingCode = createBookingCode(mode === "setrika" ? "ZTR" : "VJK");
+                  const serviceUnit = mode === "setrika" ? "Zee Trika" : "Vanna Jek";
+                  void recordBookingEntry({
+                    bookingCode,
+                    serviceUnit,
+                    weightKg: mode === "setrika" ? Number(weightKg) || undefined : undefined,
+                    distanceKm: mode === "jek" ? Number(distanceKm) || undefined : undefined,
+                    zone: "Pilot Zona 1 - Kab. Pandeglang",
+                    estimatedTotal: typeof estimatedTotal === "number" ? estimatedTotal : undefined,
+                  });
+                  onContinueToOrder(mode);
+                }}
                 className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#c2185b] hover:bg-[#e11d48] text-sm font-semibold text-[#f8ecec] transition-colors cursor-pointer"
               >
                 Lanjut Buat Kode Booking
