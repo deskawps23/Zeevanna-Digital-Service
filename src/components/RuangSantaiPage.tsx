@@ -1,4 +1,3 @@
-import { RuangSantaiTikTokFeed } from './RuangSantaiTikTokFeed';
 import { useEffect, useRef, useState } from 'react';
 import {
   Play,
@@ -15,8 +14,15 @@ import {
   ExternalLink,
   AlertCircle,
 } from 'lucide-react';
-import { UPCOMING_INTERESTS } from '../data/zeevannaData';
+import {
+  BUSINESS_UNIT_SHOWCASE,
+  UMKM_PREVIEW_FEED,
+  UPCOMING_INTERESTS,
+  type BusinessUnitShowcase,
+} from '../data/zeevannaData';
 import type { AuthSession } from '../types/zeevanna';
+import { ResilientImage } from './ResilientImage';
+import { ZeevannaLogo } from './ZeevannaLogo';
 
 type ChannelKind = 'ambient' | 'radio';
 
@@ -73,7 +79,7 @@ const UNIFIED_CHANNELS: UnifiedChannel[] = [
     kind: 'ambient',
     name: 'Malam Kota',
     subtitle: 'Jazz Lembut',
-    description: 'Nuansa santai malam hari untuk menemani perjalanan pulang Zeevanna Jek.',
+    description: 'Nuansa santai malam hari untuk menemani perjalanan pulang Vanna Jek.',
     badge: '68 BPM',
     frequency: 174.61,
     harmonic: 261.63,
@@ -204,6 +210,7 @@ interface RuangSantaiPageProps {
   selectedInterests: string[];
   onSaveInterest: (id: string, label: string, note?: string) => Promise<'supabase' | 'local'>;
   onRemoveInterest: (id: string) => void;
+  onOpenVideoPreview: (unit: BusinessUnitShowcase) => void;
 }
 
 export function RuangSantaiPage({
@@ -211,6 +218,7 @@ export function RuangSantaiPage({
   selectedInterests,
   onSaveInterest,
   onRemoveInterest,
+  onOpenVideoPreview,
 }: RuangSantaiPageProps) {
   const [filterKind, setFilterKind] = useState<'all' | ChannelKind>('all');
   const [activeChannelId, setActiveChannelId] = useState<string>(UNIFIED_CHANNELS[0].id);
@@ -533,13 +541,16 @@ export function RuangSantaiPage({
         <div className="rounded-3xl border border-[#55162b] bg-[#2f0916]/75 shadow-[0_24px_64px_rgba(0,0,0,0.45)] overflow-hidden">
           {/* Header Terpadu */}
           <div className="px-6 sm:px-8 pt-7 pb-6 border-b border-[#55162b]/80 flex flex-col lg:flex-row lg:items-end justify-between gap-4 bg-[#240611]/70">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#f48fb1] mb-2">
-                ZEEVANNA • RUANG SANTAI
-              </p>
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#f8ecec]">
-                Pemutar Audio, Kanal Siaran &amp; Minat Layanan
-              </h1>
+            <div className="flex items-start gap-4">
+              <ZeevannaLogo variant="mark" size="md" mode="alternating" className="mt-0.5 shrink-0" />
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#f48fb1] mb-2">
+                  ZEEVANNA • LAINUFA RADIO (RUANG SANTAI) · AKTIF
+                </p>
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#f8ecec]">
+                  Pemutar Audio, Kanal Siaran &amp; Minat Layanan
+                </h1>
+              </div>
             </div>
             <p className="text-sm text-[#d6b6c0] max-w-md lg:text-right leading-relaxed">
               Seluruh kanal suasana, daftar radio siaran, serta penanda minat layanan lanjutan
@@ -818,24 +829,87 @@ export function RuangSantaiPage({
             </div>
           </div>
 
-          {/* Blok 2 (Tetap Menyatu di Dalam Kontainer yang Sama): Penanda Minat Layanan Lanjutan */}
+          {/* Blok 2 (Tetap Menyatu): Feed Pratinjau UMKM & Konsep Video 15 Detik */}
+          <div className="px-6 sm:px-8 py-8 border-t border-[#55162b] bg-[#1c050d]/85 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-[#f48fb1] mb-1">
+                  Feed Pratinjau UMKM &amp; Video Pendek
+                </p>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f6e7cb]">
+                  Cuplikan 15 Detik Unit Layanan Zeevanna
+                </h2>
+              </div>
+              <p className="text-xs text-[#d6b6c0] max-w-sm sm:text-right">
+                Klik salah satu kartu untuk memutar storyboard 15 detik tanpa meninggalkan Ruang Santai.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {UMKM_PREVIEW_FEED.map((item) => {
+                const targetUnit = BUSINESS_UNIT_SHOWCASE.find((u) => u.id === item.unitId);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      if (targetUnit) onOpenVideoPreview(targetUnit);
+                    }}
+                    className="group text-left rounded-2xl border border-[#55162b] bg-[#240611] hover:border-[#f48fb1]/65 overflow-hidden transition-colors flex flex-col justify-between cursor-pointer"
+                  >
+                    <div className="relative aspect-[16/9] w-full bg-[#3b0a1a] overflow-hidden border-b border-[#55162b]">
+                      <ResilientImage
+                        src={item.image}
+                        alt={item.imageAlt}
+                        fallbackLabel={item.title}
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <span className="zvn-overlay-caption absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 rounded bg-[#1c050d]/85 border border-[#f48fb1]/45 font-mono text-[11px] font-semibold text-[#f8ecec] tabular-nums">
+                        <Play className="w-3 h-3 text-[#f48fb1]" aria-hidden="true" />
+                        {item.durationLabel}
+                      </span>
+                    </div>
+                    <div className="p-4 space-y-1.5 flex-1">
+                      <div className="text-[11px] font-semibold text-[#f48fb1]">
+                        {item.tag}
+                      </div>
+                      <h3 className="font-display text-sm sm:text-base font-bold text-[#f6e7cb] leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs text-[#d6b6c0] leading-relaxed">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Blok 3 (Tetap Menyatu di Dalam Kontainer yang Sama): Pratinjau & Penanda Minat Be Laundry */}
           <div className="px-6 sm:px-8 py-8 border-t border-[#55162b] bg-[#240611]/75 space-y-6">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
               <div className="max-w-2xl">
                 <p className="text-xs font-medium text-[#f48fb1] mb-1.5">
-                  Penanda Minat Layanan Lanjutan
+                  Tahap Persiapan · Segera Hadir
                 </p>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-[#f8ecec]">
-                  Tandai Layanan yang Anda Nantikan di Zeevanna
+                  Pratinjau &amp; Penanda Minat Jasa Laundry (Be Laundry)
                 </h2>
                 <p className="text-sm text-[#d6b6c0] mt-1">
-                  Pilihan minat (<span className="text-[#f6e7cb]">Cleaning Service</span>,{' '}
-                  <span className="text-[#f6e7cb]">Laundry</span>, dan{' '}
-                  <span className="text-[#f6e7cb]">PPOB &amp; Pendukung</span>) tersimpan ke{' '}
+                  Delapan layanan utama Zeevanna (termasuk <span className="text-[#f6e7cb]">Lainufa Radio</span>,{' '}
+                  <span className="text-[#f6e7cb]">Jasa Pijat / Massage</span>,{' '}
+                  <span className="text-[#f6e7cb]">Bi RApi</span>,{' '}
+                  <span className="text-[#f6e7cb]">Lari Sambil Belanja</span>,{' '}
+                  <span className="text-[#f6e7cb]">Gasha Nitip</span>, dan{' '}
+                  <span className="text-[#f6e7cb]">Iam Pay</span>) sudah berstatus{' '}
+                  <strong className="text-[#f6e7cb]">Aktif</strong>. Saat ini hanya{' '}
+                  <strong className="text-[#f6e7cb]">Jasa Laundry (Be Laundry)</strong> yang masih
+                  dalam tahap persiapan akhir dan tersimpan ke{' '}
                   <code className="font-mono text-xs text-[#f6e7cb]">
                     zeevanna_service_interests
-                  </code>{' '}
-                  di Supabase (dengan fallback lokal aman).
+                  </code>
+                  .
                 </p>
               </div>
 
@@ -863,22 +937,24 @@ export function RuangSantaiPage({
               </p>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4">
               {UPCOMING_INTERESTS.map((item) => {
                 const marked = selectedInterests.includes(item.id);
                 const isSaving = savingInterestId === item.id;
                 return (
                   <div
                     key={item.id}
-                    className={`p-5 rounded-2xl border transition-colors flex flex-col justify-between gap-4 ${
+                    className={`p-6 rounded-2xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${
                       marked
                         ? 'bg-[#3b0a1a] border-[#e11d48]'
-                        : 'bg-[#1c050d] border-[#55162b]'
+                        : 'bg-[#1c050d] border-dashed border-[#f6e7cb]/40'
                     }`}
                   >
-                    <div>
-                      <div className="text-xs text-[#f48fb1] mb-1">{item.targetArea}</div>
-                      <h3 className="font-display text-base sm:text-lg font-bold text-[#f6e7cb]">
+                    <div className="max-w-2xl">
+                      <div className="text-xs font-medium text-[#f6e7cb] mb-1">
+                        {item.targetArea}
+                      </div>
+                      <h3 className="font-display text-lg font-bold text-[#f6e7cb]">
                         {item.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-[#d6b6c0] mt-1.5 leading-relaxed">
@@ -913,7 +989,7 @@ export function RuangSantaiPage({
                           setInterestNote('');
                         }
                       }}
-                      className={`self-start inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
+                      className={`self-start sm:self-center shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60 ${
                         marked
                           ? 'bg-[#c2185b] hover:bg-[#e11d48] text-[#f8ecec]'
                           : 'border border-[#55162b] bg-[#240611] hover:border-[#f48fb1]/60 text-[#f6e7cb]'
@@ -943,8 +1019,6 @@ export function RuangSantaiPage({
           </div>
         </div>
       </div>
-    
-        <RuangSantaiTikTokFeed />
-      </section>
+    </section>
   );
 }

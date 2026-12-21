@@ -4,15 +4,18 @@ import { HomePage } from './HomePage';
 import { CustomerPage } from './CustomerPage';
 import { MitraPage } from './MitraPage';
 import { RuangSantaiPage } from './RuangSantaiPage';
-import { LegalCompliancePage } from './LegalCompliancePage';
-import { LayananAduanPage } from './LayananAduanPage';
 import { ProviderPage } from './ProviderPage';
+import { NotificationsPage } from './NotificationsPage';
+import { ProfilePage } from './ProfilePage';
 import { BigDataExecutivePage } from './BigDataExecutivePage';
+import { UnitVideoPreviewModal } from './UnitVideoPreviewModal';
 import { AuthModal } from './AuthModal';
 import { Footer } from './Footer';
 import {
   INITIAL_MITRA_LOGS,
+  INITIAL_NOTIFICATIONS,
   INITIAL_SERVICE_UNITS,
+  type BusinessUnitShowcase,
 } from '../data/zeevannaData';
 import {
   hydrateSupabaseSession,
@@ -27,14 +30,20 @@ import {
   isExecutiveRole,
   type AuthSession,
   type BookingRecord,
+  type CustomerServiceTab,
   type MitraTripLog,
+  type NotificationItem,
   type PageId,
+  type SavedLocation,
   type ServiceUnitRecord,
 } from '../types/zeevanna';
 
 const STORAGE_KEYS = {
   mitraLogs: 'zeevanna_mitra_logs_v1',
-  units: 'zeevanna_units_v1',
+  units: 'zeevanna_units_v2',
+  theme: 'zeevanna_theme_v1',
+  notifications: 'zeevanna_notifications_v1',
+  location: 'zeevanna_location_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -48,6 +57,16 @@ function readStorage<T>(key: string, fallback: T): T {
 
 export function PublicLanding() {
   const [activePage, setActivePage] = useState<PageId>('utama');
+  const [customerTab, setCustomerTab] = useState<CustomerServiceTab>('jek');
+  const [previewUnit, setPreviewUnit] = useState<BusinessUnitShowcase | null>(null);
+  const [theme, setTheme] = useState<'night' | 'day'>(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEYS.theme);
+      return saved === 'day' ? 'day' : 'night';
+    } catch {
+      return 'night';
+    }
+  });
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const [session, setSession] = useState<AuthSession | null>(() => loadLocalSession());
@@ -62,6 +81,26 @@ export function PublicLanding() {
   const [serviceUnits, setServiceUnits] = useState<ServiceUnitRecord[]>(() =>
     readStorage<ServiceUnitRecord[]>(STORAGE_KEYS.units, INITIAL_SERVICE_UNITS)
   );
+  const [notifications, setNotifications] = useState<NotificationItem[]>(() =>
+    readStorage<NotificationItem[]>(STORAGE_KEYS.notifications, INITIAL_NOTIFICATIONS)
+  );
+  const [savedLocation, setSavedLocation] = useState<SavedLocation | null>(() =>
+    readStorage<SavedLocation | null>(STORAGE_KEYS.location, null)
+  );
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
+  const pushNotification = (
+    item: Omit<NotificationItem, 'id' | 'createdAt' | 'read'>
+  ) => {
+    const next: NotificationItem = {
+      ...item,
+      id: `notif-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      createdAt: new Date().toISOString(),
+      read: false,
+    };
+    setNotifications((prev) => [next, ...prev].slice(0, 40));
+  };
 
   // Sinkronisasi sesi Supabase aktif saat aplikasi dibuka
   useEffect(() => {
@@ -91,6 +130,32 @@ export function PublicLanding() {
     }
   }, [serviceUnits]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.notifications, JSON.stringify(notifications));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [notifications]);
+
+  useEffect(() => {
+    if (!savedLocation) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.location, JSON.stringify(savedLocation));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [savedLocation]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.theme, theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
   const handleNavigate = (page: PageId) => {
     if (page === 'big-data' && !(session && isExecutiveRole(session.role))) {
       setActivePage('utama');
@@ -101,8 +166,32 @@ export function PublicLanding() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenCustomerTab = (tab: CustomerServiceTab) => {
+    setCustomerTab(tab);
+    setActivePage('pelanggan');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSaveLocation = (loc: SavedLocation) => {
+    setSavedLocation(loc);
+    pushNotification({
+      title: loc.source === 'gps' ? 'Lokasi GPS Diperbarui' : 'Alamat Manual Disimpan',
+      message: `${loc.label} siap digunakan pada pemesanan layanan di Pilot Zona 1 Kab. Pandeglang.`,
+      category: 'lokasi',
+      targetPage: 'profil',
+    });
+  };
+
   const handleBookingCreated = (record: BookingRecord) => {
     setBookings((prev) => [record, ...prev]);
+    pushNotification({
+      title: `Kode Booking ${record.booking_code} Aktif`,
+      message: `Pesanan ${record.address_or_route} telah tercatat dengan estimasi Rp ${Math.round(
+        record.estimated_total
+      ).toLocaleString('id-ID')} (settlement harian).`,
+      category: 'pesanan',
+      targetPage: 'profil',
+    });
   };
 
   const handleAddMitraLog = (log: MitraTripLog) => {
@@ -132,6 +221,15 @@ export function PublicLanding() {
   ): Promise<'supabase' | 'local'> => {
     const result = await saveZeevannaServiceInterest(id, label, note, session?.userId);
     setSelectedInterests((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    pushNotification({
+      title: `Minat "${label}" Tercatat`,
+      message:
+        result.savedTo === 'supabase'
+          ? 'Permintaan minat Anda tersimpan ke zeevanna_service_interests dan diprioritaskan saat pembukaan.'
+          : 'Permintaan minat Anda tersimpan aman di perangkat ini.',
+      category: 'minat',
+      targetPage: 'ruang-santai',
+    });
     return result.savedTo;
   };
 
@@ -149,6 +247,16 @@ export function PublicLanding() {
     );
   };
 
+  const handleMarkAllRead = () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+  };
+
+  const handleMarkOneRead = (id: string) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    );
+  };
+
   const handleSignOut = () => {
     void signOutZeevanna();
     setSession(null);
@@ -158,21 +266,34 @@ export function PublicLanding() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#1c050d] text-[#f8ecec]">
+    <div className="min-h-screen flex flex-col bg-[#1c050d] text-[#f8ecec] pb-16 md:pb-0">
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
         session={session}
         onOpenAuth={() => setAuthModalOpen(true)}
         onSignOut={handleSignOut}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'night' ? 'day' : 'night'))}
+        unreadCount={unreadCount}
       />
 
       <main className="flex-1">
-        {activePage === 'utama' && <HomePage onNavigate={handleNavigate} />}
+        {activePage === 'utama' && (
+          <HomePage
+            onNavigate={handleNavigate}
+            onOpenCustomerTab={handleOpenCustomerTab}
+            savedLocation={savedLocation}
+            onSaveLocation={handleSaveLocation}
+            onOpenVideoPreview={(unit) => setPreviewUnit(unit)}
+          />
+        )}
         {activePage === 'pelanggan' && (
           <CustomerPage
             bookings={bookings}
+            initialTab={customerTab}
             onBookingCreated={handleBookingCreated}
+            onOpenBeLaundryPreview={() => handleNavigate('ruang-santai')}
           />
         )}
         {activePage === 'mitra' && (
@@ -182,20 +303,33 @@ export function PublicLanding() {
             onToggleSettlement={handleToggleSettlement}
           />
         )}
-        {activePage === 'legal-compliance' && (
-          <LegalCompliancePage onNavigate={setActivePage} />
-        )}
-
-        {activePage === 'layanan-aduan' && (
-          <LayananAduanPage onNavigate={setActivePage} />
-        )}
-
         {activePage === 'ruang-santai' && (
           <RuangSantaiPage
             session={session}
             selectedInterests={selectedInterests}
             onSaveInterest={handleSaveInterest}
             onRemoveInterest={handleRemoveInterest}
+            onOpenVideoPreview={(unit) => setPreviewUnit(unit)}
+          />
+        )}
+        {activePage === 'notif' && (
+          <NotificationsPage
+            notifications={notifications}
+            onMarkAllRead={handleMarkAllRead}
+            onMarkOneRead={handleMarkOneRead}
+            onNavigate={handleNavigate}
+          />
+        )}
+        {activePage === 'profil' && (
+          <ProfilePage
+            session={session}
+            onOpenAuth={() => setAuthModalOpen(true)}
+            onSignOut={handleSignOut}
+            savedLocation={savedLocation}
+            onSaveLocation={handleSaveLocation}
+            bookings={bookings}
+            selectedInterests={selectedInterests}
+            onNavigate={handleNavigate}
           />
         )}
         {activePage === 'penyedia' && (
@@ -211,6 +345,18 @@ export function PublicLanding() {
       </main>
 
       <Footer />
+
+      <UnitVideoPreviewModal
+        unit={previewUnit}
+        onClose={() => setPreviewUnit(null)}
+        onAction={(unit) => {
+          if (unit.customerTab) {
+            handleOpenCustomerTab(unit.customerTab);
+          } else {
+            handleNavigate(unit.targetPage);
+          }
+        }}
+      />
 
       <AuthModal
         open={authModalOpen}

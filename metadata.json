@@ -1,7 +1,7 @@
 {
   "name": "Zeevanna Digital & Service",
-  "description": "Layanan terpadu Zeevanna Digital dan Service (deskawpsid.web.app): jasa setrika uap, laundry kiloan & satuan, Zeevanna Jek (ojek online & kurir), serta layanan digital & PPOB.",
-  "requestFramePermissions": [],
+  "description": "Layanan terpadu Zeevanna Digital dan Service (deskawpsid.web.app): Zee Trika (Setrika), Be Laundry, Vanna Jek (Ojol & kurir lokal), serta layanan digital & PPOB.",
+  "requestFramePermissions": ["geolocation"],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

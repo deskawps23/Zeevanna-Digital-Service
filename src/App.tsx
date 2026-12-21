@@ -1,5 +1,5 @@
-import { PublicLanding } from './components/PublicLanding';
+import { HomePage } from "./components/HomePage";
 
 export default function App() {
-  return <PublicLanding />;
+  return <HomePage />;
 }

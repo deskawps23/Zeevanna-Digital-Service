@@ -1,15 +1,14 @@
 {
-  "name": "zeevanna-ui-pelanggan-mitra",
+  "name": "react-example",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
+    "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit",
-    "test:rules": "firebase emulators:exec --project demo-zeevanna-role-tests --only firestore -- \"node --test tests/rules/*.test.js\""
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -20,10 +19,9 @@
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "vite": "^8.3.0",
-    "firebase": "^12.0.0"
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
@@ -31,15 +29,9 @@
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
-    "tailwindcss": "^4.3.5",
+    "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
-    "@types/express": "^4.17.21",
-    "@firebase/rules-unit-testing": "^5.0.2",
-    "firebase-tools": "^13.26.0",
-    "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-react": "^4.7.0",
-    "esbuild-wasm": "^0.28.2",
-    "vite": "^6.4.6"
+    "@types/express": "^4.17.21"
   }
 }

@@ -1,4 +1,3 @@
-import { MitraOrderBoard } from './MitraOrderBoard';
 import { useState, type FormEvent } from 'react';
 import { Plus, CheckCircle2, Clock } from 'lucide-react';
 import { formatRupiah } from '../data/zeevannaData';
@@ -60,7 +59,7 @@ export function MitraPage({ logs, onAddLog, onToggleSettlement }: MitraPageProps
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#f48fb1] mb-2">
-              Halaman Mitra · Zeevanna Jek
+              Halaman Mitra · Vanna Jek
             </p>
             <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f8ecec]">
               Workspace Tarif Jarak &amp; Settlement Harian
@@ -74,7 +73,7 @@ export function MitraPage({ logs, onAddLog, onToggleSettlement }: MitraPageProps
             <div className="font-semibold text-[#f6e7cb] mb-1">
               Pemisahan Pencatatan Operasional
             </div>
-            Seluruh pencatatan perjalanan dan settlement harian mitra Zeevanna Jek dikelola{' '}
+            Seluruh pencatatan perjalanan dan settlement harian mitra Vanna Jek dikelola{' '}
             <span className="text-[#f8ecec] font-medium">terpisah dari pembukuan ASAS Group</span>.
             Rincian ketentuan kerja sama internal tidak ditampilkan di halaman publik.
           </div>
@@ -289,8 +288,6 @@ export function MitraPage({ logs, onAddLog, onToggleSettlement }: MitraPageProps
           </div>
         </div>
       </div>
-    
-      <MitraOrderBoard />
     </div>
   );
 }

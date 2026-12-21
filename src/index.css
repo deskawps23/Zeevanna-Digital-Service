@@ -1,11 +1,27 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+@theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  /* Unified Zeevanna Palette: Burgundy, Rose/Pink & Bone/Putih Tulang (No Green) */
+  --color-burgundy-950: #1c050d;
+  --color-burgundy-900: #240611;
+  --color-burgundy-850: #2f0916;
+  --color-burgundy-800: #3b0a1a;
+  --color-burgundy-border: #55162b;
+  --color-rose-primary: #c2185b;
+  --color-rose-vivid: #e11d48;
+  --color-rose-soft: #f48fb1;
+  --color-bone: #f8ecec;
+  --color-bone-warm: #f6e7cb;
+  --color-bone-muted: #d6b6c0;
+}
+
+:root,
+[data-theme="night"] {
+  color-scheme: dark;
   --surface-canvas: #1c050d;
   --surface-section: #240611;
   --surface-card: #2f0916;
@@ -20,108 +36,415 @@
   --text-muted: #d6b6c0;
 }
 
-html {
-  font-family: var(--font-sans);
-  color: var(--text-bone);
-  background-color: var(--surface-canvas);
+[data-theme="day"] {
+  color-scheme: light;
+  --surface-canvas: #faf5f6;
+  --surface-section: #f3e8eb;
+  --surface-card: #fffbfc;
+  --surface-elevated: #f5eaed;
+  --border-subtle: rgba(143, 29, 69, 0.2);
+  --border-strong: rgba(143, 29, 69, 0.38);
+  --accent-rose: #a81c4c;
+  --accent-crimson: #8f1d45;
+  --accent-pink: #8f1d45;
+  --text-bone: #240611;
+  --text-cream: #3b0a1a;
+  --text-muted: #5c2b3c;
 }
 
-body {
-  color: var(--text-bone);
-  background: linear-gradient(180deg, #1c050d 0%, #240611 45%, #1c050d 100%);
-}
-
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-family: var(--font-display);
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-@keyframes zv-marquee-scroll {
-  0% {
-    transform: translateX(0%);
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--text-bone);
+    background-color: var(--surface-canvas);
   }
-  100% {
-    transform: translateX(-50%);
+
+  body {
+    background: linear-gradient(180deg, #1c050d 0%, #240611 45%, #1c050d 100%);
+    color: var(--text-bone);
+  }
+
+  [data-theme="day"] body {
+    background: linear-gradient(180deg, #faf5f6 0%, #f5eaed 50%, #faf5f6 100%);
+    color: #240611;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-.zv-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: zv-marquee-scroll 90s linear infinite;
+/* Adaptasi kontras tinggi otomatis untuk Mode Siang [data-theme="day"] */
+[data-theme="day"] .bg-\[\#1c050d\],
+[data-theme="day"] .bg-\[\#1c050d\]\/95 {
+  background-color: #faf5f6 !important;
+}
+[data-theme="day"] .bg-\[\#240611\],
+[data-theme="day"] .bg-\[\#240611\]\/70,
+[data-theme="day"] .bg-\[\#240611\]\/75 {
+  background-color: #f3e8eb !important;
+}
+[data-theme="day"] .bg-\[\#2f0916\],
+[data-theme="day"] .bg-\[\#2f0916\]\/75 {
+  background-color: #fffbfc !important;
+}
+[data-theme="day"] .bg-\[\#3b0a1a\],
+[data-theme="day"] .bg-\[\#3b0a1a\]\/50 {
+  background-color: #f2dfe5 !important;
+}
+[data-theme="day"] .bg-\[\#16030a\] {
+  background-color: #efe2e6 !important;
+}
+[data-theme="day"] .bg-gradient-to-b {
+  background-image: linear-gradient(180deg, #f3e8eb 0%, #f7eef0 50%, #faf5f6 100%) !important;
+}
+[data-theme="day"] .border-\[\#55162b\],
+[data-theme="day"] .border-\[\#55162b\]\/80,
+[data-theme="day"] .border-\[\#55162b\]\/70 {
+  border-color: rgba(143, 29, 69, 0.22) !important;
+}
+[data-theme="day"] .divide-\[\#55162b\]\/70 > :not(:last-child) {
+  border-color: rgba(143, 29, 69, 0.16) !important;
+}
+[data-theme="day"] .text-\[\#f8ecec\],
+[data-theme="day"] .text-\[\#f8ecec\]\/90 {
+  color: #240611 !important;
+}
+[data-theme="day"] .text-\[\#f6e7cb\] {
+  color: #3b0a1a !important;
+}
+[data-theme="day"] .text-\[\#d6b6c0\],
+[data-theme="day"] .text-\[\#a8828e\] {
+  color: #5c2b3c !important;
+}
+[data-theme="day"] .text-\[\#f48fb1\] {
+  color: #8f1d45 !important;
+}
+[data-theme="day"] .bg-\[\#c2185b\],
+[data-theme="day"] .bg-\[\#c2185b\] .text-\[\#f8ecec\],
+[data-theme="day"] .bg-\[\#c2185b\].text-\[\#f8ecec\],
+[data-theme="day"] .bg-\[\#e11d48\],
+[data-theme="day"] .bg-\[\#e11d48\] .text-\[\#f8ecec\],
+[data-theme="day"] .bg-\[\#e11d48\].text-\[\#f8ecec\] {
+  color: #f8ecec !important;
+}
+[data-theme="day"] .bg-\[\#1c050d\]\/85 {
+  background-color: #f3e8eb !important;
+}
+[data-theme="day"] .zvn-overlay-caption.bg-\[\#1c050d\]\/85,
+[data-theme="day"] .zvn-overlay-caption .bg-\[\#1c050d\]\/75 {
+  background-color: rgba(28, 5, 13, 0.85) !important;
+}
+[data-theme="day"] .placeholder\:text-\[\#a8828e\]::placeholder {
+  color: #7d4a5b !important;
+}
+[data-theme="day"] .hover\:bg-\[\#3b0a1a\]:hover {
+  background-color: #ead3da !important;
+}
+[data-theme="day"] .hover\:bg-\[\#3b0a1a\]\/50:hover {
+  background-color: rgba(143, 29, 69, 0.06) !important;
+}
+[data-theme="day"] .hover\:text-\[\#f8ecec\]:hover {
+  color: #8f1d45 !important;
+}
+[data-theme="day"] .bg-\[\#c2185b\]:hover {
+  background-color: #a81c4c !important;
+  color: #f8ecec !important;
+}
+[data-theme="day"] .zvn-overlay-caption,
+[data-theme="day"] .zvn-overlay-caption * {
+  color: #f8ecec !important;
+}
+[data-theme="day"] .zvn-overlay-caption .zvn-overlay-accent {
+  color: #f48fb1 !important;
+}
+
+@keyframes float-brand {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-brand {
+  animation: float-brand 3.6s ease-in-out infinite;
   will-change: transform;
 }
 
-.zv-marquee-track:hover {
-  animation-play-state: paused;
+.animate-float-card {
+  animation: float-card 5.2s ease-in-out infinite;
+  will-change: transform;
 }
 
-html:not([data-theme="day"]),
-html:not([data-theme="day"]) body,
-html:not([data-theme="day"]) #root,
-html:not([data-theme="day"]) main,
-html:not([data-theme="day"]) section {
-  color: #f8ecec;
-  background-color: #1c050d;
-}
-
-html:not([data-theme="day"]) .zv-hero,
-html:not([data-theme="day"]) .zv-hero h1,
-html:not([data-theme="day"]) .zv-hero h2,
-html:not([data-theme="day"]) .zv-hero h3,
-html:not([data-theme="day"]) .zv-hero p,
-html:not([data-theme="day"]) .zv-hero span,
-html:not([data-theme="day"]) .zv-hero label,
-html:not([data-theme="day"]) .zv-hero strong,
-html:not([data-theme="day"]) .zv-hero figcaption,
-html:not([data-theme="day"]) .zv-marquee-text {
-  color: #f8ecec !important;
-  opacity: 1 !important;
-}
-
-html:not([data-theme="day"]) .zv-hero-sub {
-  color: #f3b6c8 !important;
-  opacity: 1 !important;
-}
-
-html:not([data-theme="day"]) .zv-promo-box,
-html:not([data-theme="day"]) .zv-promo-box * {
-  background-color: #ffffff !important;
-  color: #240611 !important;
-  opacity: 1 !important;
-}
-
-html[data-theme="day"],
-html[data-theme="day"] body,
-html[data-theme="day"] #root,
-html[data-theme="day"] main,
-html[data-theme="day"] section {
-  color: #240611;
-  background-color: #ffffff;
-}
-
-html[data-theme="day"] .zv-hero,
-html[data-theme="day"] .zv-hero p,
-html[data-theme="day"] .zv-hero span,
-html[data-theme="day"] .zv-hero figcaption,
-html[data-theme="day"] .zv-marquee-text {
-  color: #240611;
-}
-
-html[data-theme="day"] .zv-hero-sub {
-  color: #8f1d45;
+.animate-float-card-delayed {
+  animation: float-card 5.8s ease-in-out 0.9s infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zv-marquee-track {
-    animation: none;
-    transform: translateX(0);
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Zeevanna Running Text / Marquee Layanan (Night & Day Theme Safe)
+   ========================================================================== */
+
+:root,
+[data-theme="night"] {
+  --zvn-marquee-bg: #240611;
+  --zvn-marquee-border: rgba(244, 143, 177, 0.22);
+  --zvn-marquee-text: #f8ecec;
+  --zvn-marquee-label: #f3b6c8;
+  --zvn-marquee-hover-bg: rgba(244, 143, 177, 0.12);
+  --zvn-marquee-dot: #f48fb1;
+  --zvn-marquee-chip-bg: rgba(194, 24, 91, 0.28);
+  --zvn-marquee-chip-border: rgba(244, 143, 177, 0.42);
+  --zvn-marquee-chip-text: #f8ecec;
+  --zvn-marquee-up-bg: rgba(246, 231, 203, 0.1);
+  --zvn-marquee-up-border: rgba(246, 231, 203, 0.35);
+  --zvn-marquee-up-text: #f6e7cb;
+  --zvn-marquee-btn-bg: #2f0916;
+  --zvn-marquee-btn-border: rgba(244, 143, 177, 0.28);
+  --zvn-marquee-btn-text: #f48fb1;
+}
+
+[data-theme="day"] {
+  --zvn-marquee-bg: #f7eef0;
+  --zvn-marquee-border: rgba(143, 29, 69, 0.2);
+  --zvn-marquee-text: #240611;
+  --zvn-marquee-label: #8f1d45;
+  --zvn-marquee-hover-bg: rgba(143, 29, 69, 0.08);
+  --zvn-marquee-dot: #8f1d45;
+  --zvn-marquee-chip-bg: rgba(143, 29, 69, 0.11);
+  --zvn-marquee-chip-border: rgba(143, 29, 69, 0.3);
+  --zvn-marquee-chip-text: #8f1d45;
+  --zvn-marquee-up-bg: rgba(92, 43, 60, 0.07);
+  --zvn-marquee-up-border: rgba(92, 43, 60, 0.28);
+  --zvn-marquee-up-text: #4d182b;
+  --zvn-marquee-btn-bg: #fbf6f7;
+  --zvn-marquee-btn-border: rgba(143, 29, 69, 0.26);
+  --zvn-marquee-btn-text: #8f1d45;
+}
+
+.zvn-marquee-root {
+  background-color: var(--zvn-marquee-bg);
+  border-color: var(--zvn-marquee-border);
+  color: var(--zvn-marquee-text);
+}
+
+.zvn-marquee-label {
+  color: var(--zvn-marquee-label);
+  border-color: var(--zvn-marquee-border);
+}
+
+.zvn-marquee-sep-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: var(--zvn-marquee-dot);
+  opacity: 0.7;
+}
+
+.zvn-marquee-item {
+  color: var(--zvn-marquee-text);
+}
+
+button.zvn-marquee-item:hover,
+button.zvn-marquee-item:focus-visible {
+  background-color: var(--zvn-marquee-hover-bg);
+  outline: none;
+}
+
+.zvn-marquee-chip {
+  background-color: var(--zvn-marquee-chip-bg);
+  border: 1px solid var(--zvn-marquee-chip-border);
+  color: var(--zvn-marquee-chip-text);
+}
+
+.zvn-marquee-chip-upcoming {
+  background-color: var(--zvn-marquee-up-bg);
+  border: 1px dashed var(--zvn-marquee-up-border);
+  color: var(--zvn-marquee-up-text);
+}
+
+.zvn-marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--zvn-marquee-dot);
+  opacity: 0.75;
+}
+
+.zvn-marquee-toggle {
+  background-color: var(--zvn-marquee-btn-bg);
+  border-color: var(--zvn-marquee-btn-border);
+  color: var(--zvn-marquee-btn-text);
+}
+
+.zvn-marquee-toggle:hover,
+.zvn-marquee-toggle:focus-visible {
+  background-color: var(--zvn-marquee-hover-bg);
+  outline: none;
+}
+
+/* Memastikan teks awal di sisi kiri utuh & tidak terpotong */
+.zvn-marquee-viewport {
+  padding-inline-start: 0.125rem;
+}
+
+.zvn-marquee-track {
+  animation: zvn-marquee-scroll 90s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.zvn-marquee-viewport:hover .zvn-marquee-track,
+.zvn-marquee-viewport:focus-within .zvn-marquee-track,
+.zvn-marquee-viewport[data-paused="true"] .zvn-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes zvn-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zvn-marquee-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .zvn-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .zvn-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Zeevanna Alternating Z ↔ V Monogram Logo (Night & Day Theme Safe)
+   ========================================================================== */
+
+:root,
+[data-theme="night"] {
+  --zvn-logo-bg-start: #8f1d45;
+  --zvn-logo-bg-end: #1c050d;
+  --zvn-logo-border: rgba(244, 143, 177, 0.52);
+  --zvn-logo-inner: rgba(246, 231, 203, 0.2);
+  --zvn-logo-accent: #f48fb1;
+  --zvn-logo-z: #f6e7cb;
+  --zvn-logo-v: #f48fb1;
+}
+
+[data-theme="day"] {
+  --zvn-logo-bg-start: #fffbfc;
+  --zvn-logo-bg-end: #f3dfe5;
+  --zvn-logo-border: #8f1d45;
+  --zvn-logo-inner: rgba(143, 29, 69, 0.22);
+  --zvn-logo-accent: #8f1d45;
+  --zvn-logo-z: #240611;
+  --zvn-logo-v: #8f1d45;
+}
+
+.zvn-logo-svg .zvn-logo-static-pair {
+  display: none;
+}
+
+.zvn-logo-svg .zvn-logo-letter-z,
+.zvn-logo-svg .zvn-logo-letter-v {
+  transform-box: view-box;
+  transform-origin: 32px 32px;
+  will-change: transform, opacity;
+}
+
+.zvn-logo-animated .zvn-logo-letter-z {
+  animation: zvn-logo-swap-z 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.zvn-logo-animated .zvn-logo-letter-v {
+  animation: zvn-logo-swap-v 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.zvn-logo-mode-static .zvn-logo-static-pair {
+  display: inline;
+}
+
+.zvn-logo-mode-z .zvn-logo-letter-z,
+.zvn-logo-mode-v .zvn-logo-letter-v {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@keyframes zvn-logo-swap-z {
+  0%, 40% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  46%, 94% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes zvn-logo-swap-v {
+  0%, 44% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.86);
+  }
+  50%, 90% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: translateY(4px) scale(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zvn-logo-animated .zvn-logo-letter-z,
+  .zvn-logo-animated .zvn-logo-letter-v {
+    display: none;
+    animation: none !important;
+  }
+  .zvn-logo-animated .zvn-logo-static-pair {
+    display: inline;
+  }
+}
+
+

@@ -51,8 +51,8 @@ export function ProviderPage({
             Kontrol Unit Layanan Aktif &amp; Persiapan
           </h1>
           <p className="text-sm sm:text-base text-[#d6b6c0] mt-2 leading-relaxed">
-            Kelola status operasional <span className="text-[#f6e7cb] font-medium">Jasa Setrika Zona 1</span>,{' '}
-            <span className="text-[#f6e7cb] font-medium">Zeevanna Jek</span>, serta pantau kesiapan layanan lanjutan.
+            Kelola status operasional <span className="text-[#f6e7cb] font-medium">Zee Trika (Zona 1)</span>,{' '}
+            <span className="text-[#f6e7cb] font-medium">Vanna Jek</span>, serta pantau kesiapan layanan lanjutan.
           </p>
         </div>
 

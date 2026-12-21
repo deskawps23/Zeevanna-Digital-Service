@@ -1,13 +1,14 @@
 import { useState } from 'react';
+import { ZeevannaLogo } from './ZeevannaLogo';
 
 interface OwnerPhotoSlotProps {
   className?: string;
 }
 
 /**
- * Slot foto khusus milik pemilik Zeevanna (/foto-profil-zeevanna.jpg).
+ * Slot foto & emblem identitas resmi pemilik Zeevanna (/foto-profil-zeevanna.jpg).
  * Jika file foto belum diunggah ke folder public/, otomatis menampilkan
- * monogram tipografis "Z" tanpa gambar rusak dan tanpa sosok orang lain.
+ * emblem monogram resmi Z ↔ V Zeevanna yang tajam dan bergantian halus.
  */
 export function OwnerPhotoSlot({ className = '' }: OwnerPhotoSlotProps) {
   const [hasError, setHasError] = useState(false);
@@ -27,13 +28,11 @@ export function OwnerPhotoSlot({ className = '' }: OwnerPhotoSlotProps) {
       ) : (
         <div
           role="img"
-          aria-label="Monogram resmi Zeevanna — slot foto pemilik siap diisi di /foto-profil-zeevanna.jpg"
-          className="w-full h-full flex flex-col items-center justify-center text-center px-3 select-none"
+          aria-label="Emblem resmi Zeevanna Digital & Service (Z V)"
+          className="w-full h-full flex flex-col items-center justify-center text-center p-2 select-none"
         >
-          <span className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#f6e7cb] leading-none">
-            Z
-          </span>
-          <span className="text-[10px] font-medium tracking-wide text-[#f48fb1] mt-1.5">
+          <ZeevannaLogo variant="mark" size="md" mode="alternating" />
+          <span className="text-[10px] font-semibold tracking-wide text-[#f48fb1] mt-1">
             Zeevanna
           </span>
         </div>

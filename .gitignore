@@ -1,34 +1,8 @@
 node_modules/
-<<<<<<< HEAD
-dist/
-.firebase/
-.vercel/
-=======
 build/
 dist/
 coverage/
->>>>>>> origin/main
 .DS_Store
 *.log
 .env*
 !.env.example
-<<<<<<< HEAD
-
-Code Key.txt
-
-node_modules/
-
-# Berkas & folder cadangan lokal
-*.bak
-Zeevanna-Digital-Service.bak/
-src_backup_*
-src_lama_backup_*
-dist/
-.env
-.env.*
-!.env.example
-=======
-*.bak
-*.swp
-.firebase/
->>>>>>> origin/main
