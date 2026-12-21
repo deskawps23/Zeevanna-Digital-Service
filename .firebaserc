@@ -1,14 +1,5 @@
 {
   "projects": {
-    "default": "deskawps"
-  },
-  "targets": {
-    "deskawps": {
-      "hosting": {
-        "zeevanna": [
-          "deskawps"
-        ]
-      }
-    }
+    "default": "deskawps-70537"
   }
 }
