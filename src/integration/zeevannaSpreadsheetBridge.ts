@@ -39,23 +39,37 @@ function writeList<T>(key: string, items: T[]): void {
 }
 
 async function postToZeevannaSheet(record: Record<string, unknown>): Promise<boolean> {
-  const endpoint = import.meta.env.VITE_ZEEVANNA_SHEET_WEBHOOK_URL as string | undefined;
-  const spreadsheetId = import.meta.env.VITE_ZEEVANNA_SPREADSHEET_ID as string | undefined;
+  const endpoint = (import.meta.env.VITE_ZEEVANNA_SHEET_WEBHOOK_URL as string | undefined)?.trim();
+  const spreadsheetId = (import.meta.env.VITE_ZEEVANNA_SPREADSHEET_ID as string | undefined)?.trim();
 
   if (!endpoint) {
     return false;
   }
 
+  const body = JSON.stringify({
+    brand: 'Zeevanna Digital & Service',
+    spreadsheetId: spreadsheetId || undefined,
+    recordedAt: new Date().toISOString(),
+    ...record,
+  });
+
+  const isAppsScript = /script\.google\.com\/macros\/s\//i.test(endpoint);
+
   try {
+    if (isAppsScript) {
+      await fetch(endpoint, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body,
+      });
+      return true;
+    }
+
     const res = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        brand: 'Zeevanna Digital & Service',
-        spreadsheetId: spreadsheetId || undefined,
-        recordedAt: new Date().toISOString(),
-        ...record,
-      }),
+      body,
     });
     return res.ok;
   } catch {
