@@ -1,0 +1,10 @@
+[
+  {
+    "band": "Nama Band Indie Anda",
+    "album": "Nama Album / Single",
+    "title": "Judul Lagu",
+    "genre": "Indie / Alternative",
+    "durationSec": 210,
+    "audioUrl": "/audio/track-01.mp3"
+  }
+]

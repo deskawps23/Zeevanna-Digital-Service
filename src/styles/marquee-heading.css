@@ -1,0 +1,39 @@
+/* Share the existing marquee motion with the form heading while retaining its heading styles. */
+main.zv-card > form > h1.zv-heading {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0;
+}
+
+main.zv-card > form > h1.zv-heading::before {
+  content: "Kebutuhan Layanan Pelanggan     Kebutuhan Layanan Pelanggan";
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(23px, 7vw, 27px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--burgundy-gelap);
+  animation: zvRunningText 12s linear infinite;
+}
+
+.zv-portal-intro {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.zv-portal-pilot-badge {
+  display: table !important;
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main.zv-card > form > h1.zv-heading::before {
+    content: "Kebutuhan Layanan Pelanggan";
+    width: 100%;
+    animation: none;
+    text-align: center;
+  }
+}

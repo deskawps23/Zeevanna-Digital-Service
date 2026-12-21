@@ -1,0 +1,42 @@
+name: Deploy to Firebase Hosting (deskawps)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Verify Zeevanna footer and rules
+        run: |
+          grep -rni "created design &.*development by deskawps" src/
+          grep -rni "Zeevanna digital &.*service.*ASAS, inc. - ASAS group global world" src/
+          if grep -rn "allow read, write: if true" firestore.rules; then
+            echo "Found unsafe rule in firestore.rules"
+            exit 1
+          fi
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_DESKAWPS }}
+          projectId: deskawps-70537
+          site: deskawpsid
+          channelId: live
