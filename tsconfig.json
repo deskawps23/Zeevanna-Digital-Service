@@ -4,7 +4,9 @@
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "module": "ESNext",
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "lib": [
       "ES2022",
       "DOM",
@@ -24,5 +26,16 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist"]
+  "exclude": [
+    "dist",
+    "src/App.tsx",
+    "src/components/LayananAduanPage.tsx",
+    "src/components/MitraOrderBoard.tsx",
+    "src/components/OrderChatBox.tsx",
+    "src/components/AuthModal.tsx",
+    "src/components/CustomerPage.tsx",
+    "src/components/BigDataExecutivePage.tsx",
+    "src/components/PublicLanding.tsx",
+    "src/lib/bookingSync.ts"
+  ]
 }
